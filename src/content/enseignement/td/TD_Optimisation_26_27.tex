@@ -1,0 +1,591 @@
+%% titre: TD d'Optimisation
+%% matiere: Optimisation
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 2
+%% description: TD d'optimisation licence 3 2026-2027.
+
+	\subsection*{Exercice 1.}
+	Soit \(S\) un ensemble convexe de \(\mathbb{R}^n\) et \(f\) une fonction convexe sur \(S\).
+	
+	\begin{enumerate}
+		\item Montrer que si \(x^*,y^*\) sont deux minima de \(f\) sur \(S\), alors
+		\[
+		\forall \lambda\in[0,1],\quad \lambda x^*+(1-\lambda)y^*
+		\]
+		est un minimum global de \(f\) sur \(S\).
+		
+		\item Supposons maintenant que \(f\) est strictement convexe. Montrer que \(f\) admet au plus un minimum global sur \(S\).
+	\end{enumerate}
+	
+	\section*{Exercice 2.*}
+	
+	On considère la fonction $f$ définie sur $\mathbb{R}^2$ par 
+	\[
+	f(x, y) = x^4 + y^4 - 2(x - y)^2.
+	\]
+	
+	\begin{enumerate}[label=\arabic*)]
+		\item Montrer qu'il existe $(\alpha, \beta)$ (et les déterminer) tels que
+		\[
+		f(x, y) \ge \alpha \|(x, y)\|^2 + \beta, \quad \forall (x, y) \in \mathbb{R}^2.
+		\]
+		En déduire que le problème $\inf\limits_{(x, y) \in \mathbb{R}^2} f(x, y)$ possède au moins une solution.
+		\item La fonction $f$ est-elle convexe sur $\mathbb{R}^2$ ?
+		\item Déterminer les points critiques de $f$ et préciser leur nature. \\
+		Résoudre alors le problème.
+	\end{enumerate}
+	
+	\subsection*{Exercice 3.}
+	On considère le problème suivant :
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min_{x} & x^2+y^2\\
+		\text{s.c.} & (x-1)^3-y^2=0.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Montrer que la contrainte est qualifiée en tout point sauf \((1,0)\).
+		
+		
+		\item Montrer qu'aucun point ne satisfait les conditions nécessaires de KKT.
+		
+		\item Le problème \((P)\) admet-il une solution ?
+	\end{enumerate}
+	
+	\section*{Exercice 4.*}
+	
+	Soit $a \in \mathbb{R}$. On définit $f_a : (x, y) \mapsto x^2 + y^2 + axy - 2x - 2y$.
+	
+	\begin{enumerate}[label=\arabic*)]
+		\item Pour quelles valeurs de $a$, la fonction $f_a$ est-elle convexe ? et strictement convexe ?
+		\item Discuter, en fonction des valeurs du paramètre $a$, de l'existence de solution au problème d'optimisation
+		\[
+		\min_{(x, y) \in \mathbb{R}^2} f_a(x, y).
+		\]
+		\item Lorsque $a \in \, ]-2, 2[$, résoudre le problème précédent.
+	\end{enumerate}
+	
+	\subsection*{Exercice 5.}
+	Soit \(f\) une fonction définie sur \(\mathbb{R}^2\) par
+	\[
+	f(x,y)=x^2+y^2,
+	\]
+	et soit
+	\[
+	S=\{(x,y)\in\mathbb{R}^2\mid xy=1\}.
+	\]
+	
+	\begin{enumerate}
+		\item Trouver graphiquement les optima de \(f\) sur \(S\).
+		
+		\item Retrouver le résultat en utilisant le théorème de KKT.
+	\end{enumerate}
+	
+	\subsection*{Exercice 5.}
+	Soit le problème
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min & f(x)=-x_1-x_2-x_2x_3-x_1x_3\\
+		\text{s.c.} & x_1+x_2+x_3-3=0.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Montrer que la fonction \(f\) n'est pas coercive.
+		
+		\item La fonction \(f\) est-elle convexe ?
+		
+		\item Déterminer les points vérifiant les conditions nécessaires de KKT.
+		
+		\item Montrer que pour tout \(x\in\mathbb{R}^3\) vérifiant \(x_1+x_2+x_3-3=0\), on a
+		\[
+		f(x)=(x_1+x_2-2)^2-4.
+		\]
+		
+		\item En déduire les solutions optimales du problème \((P)\).
+	\end{enumerate}
+	
+	\section*{Exercice 6.*}
+	
+	Soit $A\in S_n^+(\mathbb{R})$. On considère la fonction
+	\[
+	f:\mathbb{R}^n\setminus\{0_{\mathbb{R}^n}\}
+	\longrightarrow\mathbb{R}
+	\]
+	définie par
+	\[
+	f(x)=\frac{\langle Ax,x\rangle}{\|x\|^2},
+	\]
+	où $\langle\cdot,\cdot\rangle$ est le produit scalaire euclidien
+	de $\mathbb{R}^n$ et $\|\cdot\|$ la norme induite.
+	
+	
+	où $\langle \cdot, \cdot \rangle$ est le produit scalaire euclidien de $\mathbb{R}^n$ et $\|\cdot\|$ la norme induite.
+	
+	\begin{enumerate}
+		\item Montrer que $f$ est $\mathcal{C}^\infty$ sur son ensemble de définition.
+		\item Montrer que les problèmes d'optimisation
+		\[
+		\inf_{x \in \mathbb{R}^n \setminus \{0_{\mathbb{R}^n}\}} f(x) \quad \text{et} \quad \sup_{x \in \mathbb{R}^n \setminus \{0_{\mathbb{R}^n}\}} f(x)
+		\]
+		possèdent une solution.
+		\item Déterminer l'ensemble des points critiques de la fonction $f$.
+		\item Résoudre les deux problèmes ci-dessus.
+		\item Démontrer que la matrice hessienne de $f$ en un point critique $x^* \in \mathbb{R}^n \setminus \{0_{\mathbb{R}^n}\}$ est
+		\[
+		\operatorname{Hess} f(x^*) = \frac{2}{\|x^*\|^2} (A - f(x^*) I_n),
+		\]
+		où $I_n$ désigne la matrice identité de taille $n$.
+		\item En déduire que tous les points critiques qui ne sont pas solution d'un des problèmes ci-dessus sont des points-selles.
+	\end{enumerate}
+	
+	\section*{Exercice 7.*}
+	
+	Soit le problème $(P)$ :
+	\[
+	\min_{x} f(x) = (x_1 - 3)^2 + (x_2 - 2)^2
+	\]
+	sous les contraintes
+	\[
+	\begin{cases}
+		g_1(x_1, x_2) = x_1^2 + x_2^2 - 4 \le 0 \\
+		g_2(x_1, x_2) = x_1 + 2x_2 - 2 \le 0 \\
+		g_3(x_1, x_2) = -x_1 \le 0 \\
+		x_1, x_2 \in \mathbb{R}
+	\end{cases}
+	\]
+	On note $S$ l'ensemble des solutions réalisables de $(P)$. Soit $x^* = \begin{pmatrix} 2 \\ 0 \end{pmatrix} \in S$.
+	
+	\begin{enumerate}[label=\arabic*°]
+		\item $x^*$ est-il qualifié ? Donner $F(x^*)$ le cône polyédrique qui est égal à $T(S, x^*)$ le cône tangent à $S$ au point $x^*$.
+		\item $x^*$ vérifie-t-il les conditions de KKT ?
+		\item $x^*$ est-il solution de $(P)$ i.e. optimum global ? On pensera aux conditions suffisantes à l'ordre 1.
+		%		\item Représenter le problème graphiquement et vérifier les résultats.
+	\end{enumerate}
+	
+	\subsection*{Exercice 8.}
+	On considère le problème d'optimisation :
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min & x_1^4+3x_2^4\\
+		\text{s.c.} & x_1^2+x_2^2\ge1.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Montrer que \((P)\) admet au moins une solution optimale.
+		
+		\item Vérifier que la contrainte est qualifiée en tout point.
+		
+		\item Soit \(x^*\) une solution optimale de \((P)\). Montrer que
+		\[
+		x_1^{*2}+x_2^{*2}=1.
+		\]
+		
+		\item Résoudre le problème \((P)\).
+	\end{enumerate}
+	
+	\subsection*{Exercice 9.}
+	Soit le problème
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \max & -(x-4)^2-(y-4)^2\\
+		\text{s.c.} & x+y\le4,\\
+		& x+3y\le9.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Justifier l'existence et l'unicité de la solution du problème \((P)\).
+		
+		\item Appliquer le théorème de Kuhn-Tucker pour la détermination de cette solution.
+	\end{enumerate}
+	
+	\subsection*{Exercice 10.*}
+	Soit \(\mathbb{R}^n\) muni de son produit scalaire usuel et de la norme euclidienne \(\|\cdot\|\) associée. Étant donné \(a\in\mathbb{R}^n\), on considère le problème d'optimisation suivant :
+	\[
+	(P_a)
+	\begin{cases}
+		\displaystyle \min & f_a(x)\\
+		\text{s.c.} & \|x\|^2\le\frac14,\\
+		& a^Tx\le0,
+	\end{cases}
+	\]
+	où
+	\[
+	f_a(x)=-\ln(1-\|x\|^2)+a^Tx
+	\qquad
+	\forall x\in\mathbb{R}^n \text{ tel que } \|x\|<1.
+	\]
+	
+	\begin{enumerate}
+		\item Vérifier que le problème \((P_a)\) admet une solution unique.
+		
+		\item Résoudre \((P_a)\) pour \(a=0\).
+		
+		On suppose maintenant que \(a\neq0\).
+		
+		\item On désigne par \(x^*\) la solution de \((P_a)\). Montrer que \(a^Tx^*<0\).
+		
+		\item En distinguant selon que la contrainte \(\|x\|^2\le\frac14\) est active ou pas en \(x^*\), montrer que
+		\[
+		x^*=
+		\begin{cases}
+			-\dfrac{a}{\|a\|^2}\left(\sqrt{1+\|a\|^2}-1\right)
+			& \text{si } 0<\|a\|<\dfrac43,\\[1.2em]
+			-\dfrac{a}{2\|a\|}
+			& \text{si } \|a\|\ge\dfrac43.
+		\end{cases}
+		\]
+	\end{enumerate}
+	
+	\subsection*{Exercice 11.}
+	On considère le problème \((P)\) suivant :
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min & x_1^2+\frac13x_2^2+x_1x_2+x_1\\
+		\text{s.c.} & x_1+x_2-1\le0.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Vérifier que pour tout \(\mu\in\mathbb{R}\), la fonction \(x\mapsto L(x,\mu)\) est strictement convexe sur \(\mathbb{R}^2\), où \(L\) est la fonction de Lagrange associée à \((P)\).
+		
+		\item Déterminer explicitement le problème dual \((D)\) de \((P)\).
+		
+		\item Résoudre le problème \((D)\).
+		
+		\item Utiliser les résultats précédents pour résoudre \((P)\).
+	\end{enumerate}
+	
+	\subsection*{Exercice 12.}
+	Soient \(A\) une matrice de \(\mathbb{R}^{n\times n}\) symétrique définie positive, \(a,b\in\mathbb{R}^n\) avec \(a\neq0\), et \(c\in\mathbb{R}\). On considère le problème
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min & \frac12x^TAx-b^Tx\\
+		\text{s.c.} & a^Tx-c\le0.
+	\end{cases}
+	\]
+	Soit \(L\) la fonction de Lagrange associée à \((P)\).
+	
+	\begin{enumerate}
+		\item Vérifier que la fonction \(x\mapsto L(x,\mu)\) est strictement convexe sur \(\mathbb{R}^n\).
+		
+		\item Déterminer la fonction duale.
+		
+		\item Résoudre le problème dual \((D)\) de \((P)\).
+		
+		\item Montrer que les problèmes \((P)\) et \((D)\) ont la même valeur optimale.
+	\end{enumerate}
+	
+	\subsection*{Exercice 13.}
+	Soit \(a\in\mathbb{R}_+^*\). On considère le problème d'optimisation suivant :
+	\[
+	(P)
+	\begin{cases}
+		\displaystyle \min & f(x)=\sum_{i=1}^nx_i\\
+		\text{s.c.} & \|x\|^2\le a.
+	\end{cases}
+	\]
+	
+	\begin{enumerate}
+		\item Vérifier que pour tout \(\mu>0\), la fonction \(x\mapsto L(x,\mu)\) est strictement convexe sur \(\mathbb{R}^n\), où \(L\) est la fonction de Lagrange associée à \((P)\).
+		
+		\item Montrer que la fonction duale est définie par
+		\[
+		\theta(\mu)=
+		\begin{cases}
+			-\dfrac{n}{4\mu}-a\mu & \text{si } \mu>0,\\[1em]
+			-\infty & \text{si } \mu\le0.
+		\end{cases}
+		\]
+		
+		\item Trouver la solution optimale et la valeur optimale du problème dual \((D)\) de \((P)\).
+		
+		\item En déduire la solution optimale du problème \((P)\).
+	\end{enumerate}
+	
+	\section*{Exercice 14.}
+	
+	Soit le problème $(P)$ :
+	\[
+	\min_{x, y} f(x, y) = x + y
+	\]
+	sous la contrainte
+	\[
+	\begin{cases}
+		g(x, y) = xy - 1 \le 0 \\
+		x, y \in \mathbb{R}
+	\end{cases}
+	\]
+	On note $S$ l'ensemble des solutions réalisables de $(P)$.
+	
+	\begin{enumerate}[label=\arabic*°]
+		\item Montrer que tous les points de $S$ sont qualifiés.
+		\item Trouver les points de $S$ qui satisfont les conditions de KKT.
+		\item Montrer que le point trouvé à la question précédente ne satisfait pas les conditions nécessaires du second ordre.
+		%		\item Vérifier graphiquement que le problème $(P)$ n'a pas de solution optimale.
+	\end{enumerate}
+	
+		\begin{center}
+		\textbf{{\large Programmation linéaire: modélisation}}
+	\end{center}
+	
+%	\begin{multicols}{2}
+			\begin{enumerate}[label=\textbf{Exercice \arabic*.},leftmargin=*,itemsep=0.55em]
+			\item* 
+			Une entreprise attribue des camions à trois itinéraires. Coûts :
+			\begin{center}
+				\begin{tabular}{c|ccc}
+					& Itinéraire 1 & Itinéraire 2 & Itinéraire 3 \\
+					\hline
+					Camion A & 50 & 60 & 70 \\
+					Camion B & 55 & 58 & 65 \\
+				\end{tabular}
+			\end{center}
+			Variables : \(x_{ij} = 1\) si camion \(i\) est affecté à l'itinéraire \(j\), 0 sinon. Capacités : 100 (Itinéraire 1), 120 (Itinéraire 2), 80 (Itinéraire 3).
+			Modélisation :
+			\[
+			\text{Minimiser } Z = 50x_{A1} + 60x_{A2} + 70x_{A3} + 55x_{B1} + 58x_{B2} + 65x_{B3}
+			\]
+			\[
+			\text{Sous } \begin{cases}
+				x_{A1} + x_{A2} + x_{A3} \leq 1 \\
+				x_{B1} + x_{B2} + x_{B3} \leq 1 \\
+				x_{A1} + x_{B1} \leq 100 \\
+				x_{A2} + x_{B2} \leq 120 \\
+				x_{A3} + x_{B3} \leq 80 \\
+				x_{ij} \in \{0,1\}
+			\end{cases}
+			\]
+			Résolvez pour minimiser les coûts.
+			
+			\item
+			Une usine produit deux produits chimiques (\(x_1, x_2\)). Profits : 25 euros (\(x_1\)), 30 euros (\(x_2\)). Contraintes :
+			\begin{itemize}
+				\item Matière X : \(2x_1 + x_2 \leq 80\).
+				\item Matière Y : \(x_1 + 3x_2 \leq 120\).
+				\item Non-négativité : \(x_1, x_2 \geq 0\).
+			\end{itemize}
+			Modélisation :
+			\[
+			\text{Maximiser } Z = 25x_1 + 30x_2
+			\]
+			\[
+			\text{Sous } \begin{cases}
+				2x_1 + x_2 \leq 80 \\
+				x_1 + 3x_2 \leq 120 \\
+				x_1, x_2 \geq 0
+			\end{cases}
+			\]
+			Résolvez et analysez l'effet d'une augmentation de 10 unités de matière X.
+			
+			\item*   Résoudre par la méthode du simplexe les programmes suivants
+			\[
+			\renewcommand{\arraystretch}{1.3}
+			\begin{array}{cc}
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=3x_1+3x_2+4x_3\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							x_1+x_2+2x_3 &\leq 4,\\
+							2x_1+3x_3 &\leq 5,\\
+							2x_1+x_2+3x_3 &\leq 7,\\
+							x_1, x_2, x_3 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				&
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=5x_1+6x_2+9x_3+8x_4\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							x_1+2x_2+3x_3+x_4 &\leq 5,\\
+							x_1+x_2+2x_3+3x_4 &\leq 3,\\
+							x_1, x_2, x_3, x_4 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				\\[2em]
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=2x_1+x_2\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							2x_1+3x_2 &\leq 3,\\
+							x_1+5x_2 &\leq 1,\\
+							2x_1+x_2 &\leq 4,\\
+							4x_1+x_2 &\leq 5,\\
+							x_1, x_2 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				&
+			\end{array}
+			\]
+			
+			\item* En utilisant la méthode à deux phases , vérifié, si les programmes linéaires suivants admettent des solutions optimales :  
+			\[
+			\renewcommand{\arraystretch}{1.3}
+			\begin{array}{cc}
+				%				\boxed{
+					\begin{minipage}{0.42\textwidth}
+						\[
+						\begin{aligned}
+							\text{Max}\quad & Z=2x_1+3x_2\\
+							\text{S.C.}\quad &
+							\left\{
+							\begin{aligned}
+								3x_1+4x_2 &\geq 12,\\
+								x_1-x_2 &\leq 3,\\
+								4x_1-x_2 &\geq 4,\\
+								x_1&\geq 0,\\
+								x_2&\geq 0.
+							\end{aligned}
+							\right.
+						\end{aligned}
+						\]
+					\end{minipage}
+					%				}
+				&
+				%				\boxed{
+					\begin{minipage}{0.42\textwidth}
+						\[
+						\begin{aligned}
+							\text{Min}\quad & Z=2x_1-x_2\\
+							\text{S.C.}\quad &
+							\left\{
+							\begin{aligned}
+								2x_1+x_2 &\geq 8,\\
+								6x_1-3x_2 &\geq 18,\\
+								2x_1+5x_2 &\leq 20,\\
+								x_1+x_2 &\leq 2,\\
+								x_1&\geq 0,\\
+								x_2&\geq 0.
+							\end{aligned}
+							\right.
+						\end{aligned}
+						\]
+					\end{minipage}
+					%				}
+			\end{array}
+			\]
+			
+			\[
+			\renewcommand{\arraystretch}{1.3}
+			\begin{array}{cc}
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=3x_1+x_2\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							x_1-x_2 &\leq -1,\\
+							-x_1-x_2 &\leq -3,\\
+							2x_1+x_2 &\leq 2,\\
+							x_1, x_2 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				&
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=3x_1+x_2\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							x_1-x_2 &\leq -1,\\
+							-x_1-x_2 &\leq -3,\\
+							2x_1-x_2 &\leq 2,\\
+							x_1, x_2 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				\\[2em]
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=-x_1-3x_2-x_3\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							2x_1-5x_2+x_3 &\leq -5,\\
+							2x_1-x_2+2x_3 &\leq 4,\\
+							x_1, x_2, x_3 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+				&
+				\begin{minipage}{0.45\textwidth}
+					\[
+					\begin{aligned}
+						\text{Max}\quad & Z=-x_1-2x_2\\
+						\text{S.C.}\quad &
+						\left\{
+						\begin{aligned}
+							-3x_1+x_2 &\leq -1,\\
+							x_1-x_2 &\leq 1,\\
+							-2x_1+7x_2 &\leq 6,\\
+							9x_1-4x_2 &\leq 6,\\
+							-5x_1+2x_2 &\leq -3,\\
+							7x_1-3x_2 &\leq 6,\\
+							x_1, x_2 &\geq 0.
+						\end{aligned}
+						\right.
+					\end{aligned}
+					\]
+				\end{minipage}
+			\end{array}
+			\]
+			
+			\item*
+			Une usine produit des chemises (\(x_1\)) et des pantalons (\(x_2\)). Profits : 12 euros (chemise), 18 euros (pantalon). Contraintes :
+			\begin{itemize}
+				\item Tissu : \(2x_1 + 3x_2 \leq 150\).
+				\item Couture : \(x_1 + 2x_2 \leq 100\).
+				\item Non-négativité : \(x_1, x_2 \geq 0\).
+			\end{itemize}
+			Modélisation :
+			\[
+			\text{Maximiser } Z = 12x_1 + 18x_2
+			\]
+			\[
+			\text{Sous } \begin{cases}
+				2x_1 + 3x_2 \leq 150 \\
+				x_1 + 2x_2 \leq 100 \\
+				x_1, x_2 \geq 0
+			\end{cases}
+			\]
+			Résolvez et analysez l'effet d'une augmentation de 20 unités de tissu.
+		\end{enumerate}
+%	\end{multicols}

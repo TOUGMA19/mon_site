@@ -1,0 +1,2663 @@
+%% titre: Cours d'Analyse SVT
+%% matiere: Analyse
+%% niveau: Licence 1
+%% annee: 2026-2027
+%% ordre: 1
+%% description: Cours d'analyse licence 1 SVT 2026-2027.
+\documentclass[11pt,a4paper,openany]{book}
+
+%==================== ENCODAGE ET LANGUE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%==================== MISE EN PAGE ====================
+\usepackage[a4paper,margin=1.5cm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%==================== COULEURS ====================
+\usepackage{xcolor}
+
+\definecolor{defc}{RGB}{30,90,160}
+\definecolor{thmc}{RGB}{160,30,60}
+\definecolor{propc}{RGB}{30,120,60}
+\definecolor{exc}{RGB}{200,100,20}
+\definecolor{methc}{RGB}{110,50,150}
+\definecolor{remc}{RGB}{90,90,90}
+
+\definecolor{maincolor}{RGB}{41,128,185}
+\definecolor{accentcolor}{RGB}{236,240,241}
+\definecolor{darkcolor}{RGB}{44,62,80}
+\definecolor{titlecolor}{RGB}{0,51,102}
+\definecolor{linecolor}{RGB}{70,130,180}
+\definecolor{titleblue}{RGB}{0,70,140}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{keywordred}{RGB}{180,0,0}
+\definecolor{vargreen}{RGB}{0,120,0}
+\definecolor{mathblue}{RGB}{0,0,120}
+\definecolor{headerbg}{RGB}{0,84,159}
+\definecolor{rowbg}{RGB}{240,247,255}
+
+\definecolor{bleu}{RGB}{0,65,145}
+\definecolor{rouge}{RGB}{210,25,20}
+\definecolor{vert}{RGB}{0,105,35}
+\definecolor{or}{RGB}{235,150,0}
+
+%==================== NUMÉROTATION ====================
+\usepackage{titlesec}
+
+% Chapitres : Chapitre I, Chapitre II, ...
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+% Sections : 1, 2, 3, ...
+\renewcommand{\thesection}{\arabic{section}}
+
+% Sous-sections : a), b), c), ...
+\renewcommand{\thesubsection}{\alph{subsection}}
+
+% Sous-sous-sections : i), ii), iii), ...
+\renewcommand{\thesubsubsection}{\roman{subsubsection}}
+
+% Réinitialisation des sections à chaque chapitre
+\makeatletter
+\@addtoreset{section}{chapter}
+\makeatother
+
+% Profondeur de numérotation
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+%==================== FORMAT DES CHAPITRES ====================
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\color{defc}}
+{\filright\Large Chapitre \thechapter :}
+{1ex}
+{\titlerule\vspace{1ex}\filleft\Huge}
+[\vspace{1ex}\titlerule]
+
+\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+
+%==================== FORMAT DES SECTIONS ====================
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{defc}}
+{\thesection.}{1em}{}
+
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+%==================== FORMAT DES SOUS-SECTIONS ====================
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{defc!80!black}}
+{\thesubsection)}{1em}{}
+
+%==================== FORMAT DES SOUS-SOUS-SECTIONS ====================
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries\color{defc!60!black}}
+{\thesubsubsection)}{1em}{}
+
+%==================== MATHÉMATIQUES ====================
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\suite}[1]{(#1_n)}
+
+\renewcommand{\proofname}{Preuve}
+
+%==================== LISTES ====================
+\usepackage{enumitem}
+
+\setlist[itemize]{
+	leftmargin=*,
+	topsep=3pt,
+	itemsep=2pt
+}
+
+\setlist[enumerate]{
+	leftmargin=*,
+	topsep=3pt,
+	itemsep=2pt
+}
+
+%==================== TABLEAUX ====================
+\usepackage{booktabs}
+\usepackage{array}
+
+\renewcommand{\arraystretch}{1.15}
+
+%==================== GRAPHIQUES ====================
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+% ========================================
+% FILIGRANE
+% ========================================
+\usepackage{draftwatermark}
+\SetWatermarkText{Dr. TOUGMA}
+\SetWatermarkScale{0.8}
+\SetWatermarkColor[gray]{0.9}
+%
+%==================== BOÎTES THÉORÈMES ====================
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,breakable,skins}
+
+\tcbset{
+	boxbase/.style={
+		enhanced,
+		breakable,
+		arc=3pt,
+		boxrule=0.8pt,
+		left=8pt,
+		right=8pt,
+		top=6pt,
+		bottom=6pt,
+		fonttitle=\bfseries\sffamily,
+		coltitle=white,
+	}
+}
+
+%==================== DÉFINITION ====================
+\newcounter{defcnt}[section]
+\renewcommand{\thedefcnt}{\arabic{defcnt}}
+
+\newcommand{\deftitle}[1]{%
+	\refstepcounter{defcnt}%
+	Définition~\thedefcnt
+	\if\relax\detokenize{#1}\relax
+	\else~(\textit{#1})\fi
+}
+
+\newtcolorbox{definition}[1][]{
+	boxbase,
+	colback=defc!4,
+	colframe=defc!70,
+	colbacktitle=defc,
+	title={\deftitle{#1}}
+}
+
+%==================== THÉORÈME ====================
+\newcounter{thmcnt}[section]
+\renewcommand{\thethmcnt}{\arabic{thmcnt}}
+
+\newcommand{\thmtitle}[1]{%
+	\refstepcounter{thmcnt}%
+	Théorème~\thethmcnt
+	\if\relax\detokenize{#1}\relax
+	\else~(\textit{#1})\fi
+}
+
+\newtcolorbox{theoreme}[1][]{
+	boxbase,
+	colback=thmc!4,
+	colframe=thmc!70,
+	colbacktitle=thmc,
+	title={\thmtitle{#1}}
+}
+
+%==================== PROPOSITION ====================
+\newcounter{propcnt}[section]
+\renewcommand{\thepropcnt}{\arabic{propcnt}}
+
+\newcommand{\proptitle}[1]{%
+	\refstepcounter{propcnt}%
+	Proposition~\thepropcnt
+	\if\relax\detokenize{#1}\relax
+	\else~(\textit{#1})\fi
+}
+
+\newtcolorbox{proposition}[1][]{
+	boxbase,
+	colback=propc!4,
+	colframe=propc!70,
+	colbacktitle=propc,
+	title={\proptitle{#1}}
+}
+
+%==================== COROLLAIRE ====================
+\newcounter{corcnt}[section]
+\renewcommand{\thecorcnt}{\arabic{corcnt}}
+
+\newcommand{\cortitle}[1]{%
+	\refstepcounter{corcnt}%
+	Corollaire~\thecorcnt
+	\if\relax\detokenize{#1}\relax
+	\else~(\textit{#1})\fi
+}
+
+\newtcolorbox{corollaire}[1][]{
+	boxbase,
+	colback=propc!3,
+	colframe=propc!60,
+	colbacktitle=propc!85,
+	title={\cortitle{#1}}
+}
+
+%==================== EXEMPLE ====================
+\newcounter{excnt}[section]
+\renewcommand{\theexcnt}{\arabic{excnt}}
+
+\newcommand{\extitle}[1]{%
+	\refstepcounter{excnt}%
+	Exemple~\theexcnt
+	\if\relax\detokenize{#1}\relax
+	\else~: \textit{#1}\fi
+}
+
+\newtcolorbox{exemple}[1][]{
+	boxbase,
+	colback=exc!4,
+	colframe=exc!70,
+	colbacktitle=exc,
+	title={\extitle{#1}}
+}
+
+%==================== MÉTHODE ====================
+\newcounter{methcnt}[section]
+\renewcommand{\themethcnt}{\arabic{methcnt}}
+
+\newcommand{\methtitle}[1]{%
+	\refstepcounter{methcnt}%
+	Méthode~\themethcnt
+	\if\relax\detokenize{#1}\relax
+	\else~: \textit{#1}\fi
+}
+
+\newtcolorbox{methode}[1][]{
+	boxbase,
+	colback=methc!4,
+	colframe=methc!70,
+	colbacktitle=methc,
+	title={\methtitle{#1}}
+}
+
+%==================== REMARQUE ====================
+\newcounter{remcnt}[section]
+\renewcommand{\theremcnt}{\arabic{remcnt}}
+
+\newcommand{\remtitle}[1]{%
+	\refstepcounter{remcnt}%
+	Remarque~\theremcnt
+	\if\relax\detokenize{#1}\relax
+	\else~: \textit{#1}\fi
+}
+
+\newtcolorbox{remarque}[1][]{
+	boxbase,
+	colback=remc!4,
+	colframe=remc!50,
+	colbacktitle=remc,
+	title={\remtitle{#1}}
+}
+
+%==================== ATTENTION ====================
+\newcounter{attcnt}[section]
+\renewcommand{\theattcnt}{\arabic{attcnt}}
+
+\newcommand{\atttitle}[1]{%
+	\refstepcounter{attcnt}%
+	Attention~\theattcnt
+	\if\relax\detokenize{#1}\relax
+	\else~: \textit{#1}\fi
+}
+
+\newtcolorbox{attention}[1][]{
+	boxbase,
+	colback=red!3,
+	colframe=red!60,
+	colbacktitle=red!70,
+	title={\atttitle{#1}}
+}
+
+%==================== HYPERLIENS ====================
+\usepackage{hyperref}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=defc,
+	urlcolor=defc,
+	citecolor=defc,
+	pdftitle={Cours de mathématiques}
+}
+\begin{document}
+	%==================== FIN DU PRÉAMBULE ====================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+		% Logo de l'université (à remplacer par votre chemin)
+		\vspace*{1cm}
+		\includegraphics[width=0.4\textwidth]{ULBO}
+		
+		%		\vspace{2cm}
+		\vspace*{2cm}
+		{\large\textsc{Université Lédéa Bernard Ouédraogo}\par}
+		\vspace{1.2cm}
+		{\color{linecolor}\rule{0.8\textwidth}{1.2pt}\par}
+		\vspace{1cm}
+		{\Huge\bfseries\color{titlecolor} Analyse\par}
+		\vspace{1cm}
+		{\color{linecolor}\rule{0.8\textwidth}{1.2pt}\par}
+		\vspace{2cm}
+		{\Large\textbf{Licence 1 SVT}\par}
+		\vspace{0.3cm}
+		{\large Semestre 1 -- 2026/2027\par}
+		\vspace{0.3cm}
+		{\large Cours magistral 20 h -- Travaux dirigés 6 h\par}
+		\vspace{2.5cm}
+		{\large\textbf{Dr A. Tougma}\par}
+	\end{titlepage}
+	
+	%==================================================================
+	%  PRÉSENTATION
+	%==================================================================
+	\chapter*{Présentation de l'enseignement}
+	\addcontentsline{toc}{chapter}{Présentation de l'enseignement}
+	
+	Ce cours d'Analyse 1 s'adresse aux étudiants de la filière SVT. Il fournit les
+	outils mathématiques nécessaires à la modélisation de phénomènes naturels :
+	croissance de populations, décroissance d'un polluant, évolution d'une
+	concentration, érosion, etc.
+	
+	\section*{Objectifs pédagogiques}
+	À l'issue de ce cours, l'étudiant doit être capable de :
+	\begin{enumerate}
+		\item étudier une suite réelle ;
+		\item maîtriser les éléments d'étude d'une fonction réelle d'une variable réelle ;
+		\item déterminer les primitives d'une fonction et calculer des intégrales ;
+		\item déterminer le développement limité d'une fonction ;
+		\item identifier et résoudre des équations différentielles ordinaires du premier et du second ordre.
+	\end{enumerate}
+	
+	\section*{Prérequis}
+	Calcul algébrique, résolution d'équations et d'inéquations du premier et du
+	second degré, notions élémentaires sur les fonctions usuelles, trigonométrie
+	de base, raisonnement par récurrence.
+	
+	\tableofcontents
+	
+	\chapter{Suites de réels}
+	
+	\section{Généralités sur les suites réelles}
+	
+	\subsection{Définition et notations}
+	
+	\begin{definition}[Suite réelle]
+		Une \emph{suite réelle} est une application $u:\N\to\R$ (ou définie à partir
+		d'un entier $n_0$). On note $u_n=u(n)$ le \emph{terme de rang $n$} (ou terme
+		général) et la suite se note $\suite{u}$ ou $(u_n)$.
+	\end{definition}
+	
+	\subsection{Modes de définition}
+	
+	\begin{itemize}
+		\item \textbf{Définition explicite} : $u_n=f(n)$.
+		Exemple : $u_n=\dfrac{n+1}{n+2}$.
+		\item \textbf{Définition par récurrence} : on donne $u_0$ et une relation
+		$u_{n+1}=f(u_n)$.
+		Exemple : $u_0=3$, $u_{n+1}=\sqrt{2+u_n}$.
+		\item \textbf{Récurrence d'ordre 2} : on donne $u_0,u_1$ et
+		$u_{n+2}=g(u_{n+1},u_n)$. Exemple : suite de Fibonacci
+		$F_0=0$, $F_1=1$, $F_{n+2}=F_{n+1}+F_n$.
+	\end{itemize}
+	
+	\begin{exemple}
+		Calculer les premiers termes de $u_0=1$, $u_{n+1}=2u_n+1$.
+		
+		\emph{Résolution.}
+		\begin{align*}
+			u_1 &= 2\cdot 1 + 1 = 3, \\
+			u_2 &= 2\cdot 3 + 1 = 7, \\
+			u_3 &= 2\cdot 7 + 1 = 15, \\
+			u_4 &= 2\cdot 15 + 1 = 31.
+		\end{align*}
+		On conjecture $u_n=2^{n+1}-1$ ; la preuve par récurrence est l'objet de
+		l'exercice~\ref{ex:conj}.
+	\end{exemple}
+	
+	\subsection{Représentation graphique}
+	
+	Une suite se représente par le nuage de points $(n,u_n)$. Une suite définie par
+	$u_{n+1}=f(u_n)$ peut aussi se visualiser avec la courbe de $f$ et la droite
+	$y=x$ (« escalier » ou « escargot »).
+	
+	\begin{center}
+\begin{tikzpicture}
+	\begin{axis}[
+		width=7.5cm,
+		height=6.5cm,
+		axis lines=middle,
+		xlabel={$n$},
+		ylabel={$u_n$},
+		xmin=-0.5, xmax=7.2,
+		ymin=-0.4, ymax=3.2,
+		xtick={0,1,2,3,4,5,6},
+		ytick={1,2},
+		every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+		every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+		title={Nuage de points $(n, u_n)$},
+		title style={at={(0.5,1.1)}, anchor=south, font=\bfseries}
+		]
+		% Limite y = 2
+		\addplot[dashed, gray, domain=-0.5:7] {2}
+		node[pos=0.95, above, black] {\small $\ell = 2$};
+		
+		% Points (n, u_n) calculés proprement
+		\pgfmathsetmacro\uA{1}
+		\pgfmathsetmacro\uB{0.5*\uA + 1}
+		\pgfmathsetmacro\uC{0.5*\uB + 1}
+		\pgfmathsetmacro\uD{0.5*\uC + 1}
+		\pgfmathsetmacro\uE{0.5*\uD + 1}
+		\pgfmathsetmacro\uF{0.5*\uE + 1}
+		\pgfmathsetmacro\uG{0.5*\uF + 1}
+		
+		\addplot[only marks, mark=*, mark size=2.2pt, blue] coordinates {
+			(0,\uA) (1,\uB) (2,\uC) (3,\uD) (4,\uE) (5,\uF) (6,\uG)
+		};
+		
+		\node[below right, blue] at (axis cs:0,\uA) {\small $u_0$};
+		\node[below right, blue] at (axis cs:1,\uB) {\small $u_1$};
+		\node[below right, blue] at (axis cs:2,\uC) {\small $u_2$};
+	\end{axis}
+\end{tikzpicture}
+\hspace{1cm}
+% ============================================================
+% 2. CONSTRUCTION EN « ESCALIER » : u_{n+1} = f(u_n)
+% Exemple : f(x) = 0.5x + 1, u_0 = 1
+% ============================================================
+\begin{tikzpicture}
+	\begin{axis}[
+		width=7.5cm,
+		height=6.5cm,
+		axis lines=middle,
+		xlabel={$x$},
+		ylabel={$y$},
+		xmin=-0.5, xmax=3.5,
+		ymin=-0.6, ymax=3.5,
+		xtick=\empty,
+		ytick=\empty,
+		every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+		every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+		title={Méthode de l'« escalier »},
+		title style={at={(0.5,1.1)}, anchor=south, font=\bfseries}
+		]
+		% Droite y = x
+		\addplot[dashed, black!75, domain=-0.4:3.2] {x}
+		node[pos=0.92, above left] {\small $y = x$};
+		
+		% Courbe de f(x) = 0.5x + 1
+		\addplot[thick, red!80!black, domain=-0.4:3.3, samples=100] {0.5*x + 1}
+		node[pos=0.95, below right] {\small $\mathcal{C}_f$};
+		
+		% Calcul des premiers termes : u0 = 1, u1 = 1.5, u2 = 1.75, u3 = 1.875
+		\pgfmathsetmacro\xZero{1}
+		\pgfmathsetmacro\xOne{0.5*\xZero + 1}
+		\pgfmathsetmacro\xTwo{0.5*\xOne + 1}
+		\pgfmathsetmacro\xThree{0.5*\xTwo + 1}
+		
+		% Étiquettes sur l'axe des abscisses
+		\node[below] at (axis cs:\xZero,0) {\small $u_0$};
+		\node[below] at (axis cs:\xOne,0) {\small $u_1$};
+		\node[below] at (axis cs:\xTwo,0) {\small $u_2$};
+		\node[below] at (axis cs:\xThree,0) {\small $u_3$};
+		\node[below right] at (axis cs:2,0) {\small $\ell$};
+		
+		% Projections verticales vers l'axe des abscisses pour u1, u2, u3
+		\draw[dotted, gray] (axis cs:\xOne,\xOne) -- (axis cs:\xOne,0);
+		\draw[dotted, gray] (axis cs:\xTwo,\xTwo) -- (axis cs:\xTwo,0);
+		\draw[dotted, gray] (axis cs:\xThree,\xThree) -- (axis cs:\xThree,0);
+		
+		% Escalier :
+		% Étape 0 -> 1 : de (u0, 0) à (u0, u1) puis horizontalement à (u1, u1)
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xZero,0) -- (axis cs:\xZero,\xOne);
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xZero,\xOne) -- (axis cs:\xOne,\xOne);
+		
+		% Étape 1 -> 2 : verticalement à (u1, u2) puis horizontalement à (u2, u2)
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xOne,\xOne) -- (axis cs:\xOne,\xTwo);
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xOne,\xTwo) -- (axis cs:\xTwo,\xTwo);
+		
+		% Étape 2 -> 3 : verticalement à (u2, u3) puis horizontalement à (u3, u3)
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xTwo,\xTwo) -- (axis cs:\xTwo,\xThree);
+		\draw[-{Stealth[length=3.5pt]}, thick, blue] (axis cs:\xTwo,\xThree) -- (axis cs:\xThree,\xThree);
+		
+		% Point limite à l'intersection de Cf et y = x
+		\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(2,2)};
+	\end{axis}
+\end{tikzpicture}
+	\end{center}
+	
+	\subsection{Suites majorées, minorées, bornées}
+	
+	\begin{definition}
+		Soit $(u_n)$ une suite réelle.
+		\begin{itemize}
+			\item $(u_n)$ est \emph{majorée} s'il existe $M\in\R$ tel que $\forall n,\ u_n\le M$.
+			\item $(u_n)$ est \emph{minorée} s'il existe $m\in\R$ tel que $\forall n,\ u_n\ge m$.
+			\item $(u_n)$ est \emph{bornée} si elle est majorée et minorée, ce qui équivaut à
+			$\exists K\ge0,\ \forall n,\ \abs{u_n}\le K$.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{exemple}
+		\begin{itemize}
+			\item $u_n=\dfrac{(-1)^n}{n+1}$ est bornée car $\abs{u_n}\le 1$.
+			\item $u_n=n^2$ est minorée par $0$ mais n'est pas majorée.
+		\end{itemize}
+	\end{exemple}
+	
+	\subsection{Monotonie}
+	
+	\begin{definition}
+		La suite $(u_n)$ est :
+		\begin{itemize}
+			\item \emph{croissante} si $\forall n,\ u_{n+1}\ge u_n$ ; \emph{strictement croissante} si $u_{n+1}>u_n$ ;
+			\item \emph{décroissante} si $\forall n,\ u_{n+1}\le u_n$ ; \emph{strictement décroissante} si $u_{n+1}<u_n$ ;
+			\item \emph{monotone} si elle est croissante ou décroissante ;
+			\item \emph{constante} si $\forall n,\ u_{n+1}=u_n$ ;
+			\item \emph{stationnaire} si elle est constante à partir d'un certain rang.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{methode}
+		Pour étudier la monotonie de $(u_n)$ :
+		\begin{enumerate}
+			\item étudier le signe de $u_{n+1}-u_n$ ;
+			\item si $u_n>0$ pour tout $n$, comparer $\dfrac{u_{n+1}}{u_n}$ à $1$ ;
+			\item si $u_n=f(n)$, étudier les variations de $f$ sur $[0,+\infty[$ ;
+			\item si $u_{n+1}=f(u_n)$ avec $f$ croissante, raisonner par récurrence.
+		\end{enumerate}
+	\end{methode}
+	
+	\begin{exemple}\label{ex:monot}
+		Étudier la monotonie de $u_n=\dfrac{n}{n+1}$.
+		
+		\emph{Résolution.}
+		On calcule
+		\begin{align*}
+			u_{n+1}-u_n
+			&= \dfrac{n+1}{n+2}-\dfrac{n}{n+1}
+			= \dfrac{(n+1)^2-n(n+2)}{(n+1)(n+2)}
+			= \dfrac{1}{(n+1)(n+2)} > 0.
+		\end{align*}
+		La suite est donc strictement croissante.
+		
+		De plus, elle est majorée par $1$ car
+		\[
+		u_n = 1 - \dfrac{1}{n+1} < 1,
+		\]
+		et minorée par $u_0=0$.
+	\end{exemple}
+	
+	\section{Notion de limite}
+	
+	\subsection{Intuition}
+	Dire que $(u_n)$ tend vers $\ell$ signifie que $u_n$ devient aussi proche de
+	$\ell$ qu'on le souhaite, \emph{dès que $n$ est assez grand} et \emph{pour tous
+		les rangs suivants}.
+	
+	\subsection{Limite finie}
+	
+	\begin{definition}[Limite finie]
+		On dit que $(u_n)$ \emph{converge vers} $\ell\in\R$, et on note
+		$\displaystyle\lim_{n\to+\infty}u_n=\ell$, si
+		\[
+		\forall\eps>0,\ \exists N\in\N,\ \forall n\ge N,\quad \abs{u_n-\ell}\le\eps .
+		\]
+		Une suite qui admet une limite finie est dite \emph{convergente} ; sinon elle est \emph{divergente}.
+	\end{definition}
+	
+	En termes de mots : quelle que soit la précision $\eps$ exigée, tous les termes
+	à partir d'un certain rang $N$ sont dans l'intervalle $[\ell-\eps,\ell+\eps]$.
+	Le rang $N$ dépend de $\eps$.
+	
+	\begin{exemple}\label{ex:eps}
+		Montrer que $u_n=\dfrac{2n+1}{n+2}$ converge vers $2$.
+		
+		\emph{Résolution.}
+		On a
+		\[
+		\abs{u_n-2}=\abs{\dfrac{2n+1-2n-4}{n+2}}=\dfrac{3}{n+2}.
+		\]
+		Soit $\eps>0$. On a
+		\[
+		\dfrac{3}{n+2}\le\eps \iff n\ge\dfrac{3}{\eps}-2.
+		\]
+		Il suffit de prendre $N=\left\lceil \dfrac{3}{\eps}\right\rceil$ (entier $\ge \frac{3}{\eps}-2$).
+		Alors pour tout $n\ge N$, on a $\abs{u_n-2}\le\eps$. Donc $u_n\to 2$.
+		
+		Par exemple, pour $\eps=10^{-3}$, $N=3000$ convient.
+	\end{exemple}
+	
+	\subsection{Limites infinies}
+	
+	\begin{definition}
+		$u_n\to+\infty$ si $\forall A\in\R,\ \exists N,\ \forall n\ge N,\ u_n\ge A$.
+		$u_n\to-\infty$ si $\forall A\in\R,\ \exists N,\ \forall n\ge N,\ u_n\le A$.
+	\end{definition}
+	
+	Une suite qui tend vers $\pm\infty$ est divergente (au sens de la définition
+	précédente), mais elle \emph{admet une limite} dans $\overline{\R}$.
+	
+	\subsection{Unicité de la limite}
+	
+	\begin{theoreme}[Unicité]
+		Si une suite converge, sa limite est unique.
+	\end{theoreme}
+	\begin{proof}
+		Supposons $u_n\to\ell$ et $u_n\to\ell'$ avec $\ell\ne\ell'$.
+		Posons $\eps=\dfrac{\abs{\ell-\ell'}}{3}>0$.
+		Il existe $N_1$ et $N_2$ tels que
+		\begin{align*}
+			n\ge N_1 &\implies \abs{u_n-\ell}\le\eps, \\
+			n\ge N_2 &\implies \abs{u_n-\ell'}\le\eps.
+		\end{align*}
+		Pour $n\ge\max(N_1,N_2)$, l'inégalité triangulaire donne
+		\[
+		\abs{\ell-\ell'}\le\abs{\ell-u_n}+\abs{u_n-\ell'}\le 2\eps=\dfrac{2}{3}\abs{\ell-\ell'},
+		\]
+		ce qui est absurde puisque $\abs{\ell-\ell'}>0$.
+	\end{proof}
+	
+	\subsection{Convergence et bornitude}
+	
+	\begin{theoreme}
+		Toute suite convergente est bornée.
+	\end{theoreme}
+	\begin{proof}
+		Soit $u_n\to\ell$. Avec $\eps=1$, il existe $N$ tel que $n\ge N\Rightarrow\abs{u_n-\ell}\le1$,
+		donc $\abs{u_n}\le\abs{\ell}+1$. Alors pour tout $n$,
+		$\abs{u_n}\le\max\left(\abs{u_0},\dots,\abs{u_{N-1}},\abs{\ell}+1\right)$.
+	\end{proof}
+	
+	\subsection{Opérations sur les limites}
+	
+	\begin{theoreme}[Opérations]
+		Soient $u_n\to\ell$ et $v_n\to\ell'$ (réels) et $\lambda\in\R$. Alors
+		\[
+		u_n+v_n\to\ell+\ell',\qquad \lambda u_n\to\lambda\ell,\qquad u_nv_n\to\ell\ell'.
+		\]
+		Si de plus $\ell'\neq0$, alors $v_n\neq0$ à partir d'un certain rang et
+		$\dfrac{u_n}{v_n}\to\dfrac{\ell}{\ell'}$.
+	\end{theoreme}
+	\begin{proof}[Preuve de la somme]
+		Soit $\eps>0$. Il existe $N_1$ et $N_2$ tels que
+		\begin{align*}
+			n\ge N_1 &\implies \abs{u_n-\ell}\le\dfrac{\eps}{2}, \\
+			n\ge N_2 &\implies \abs{v_n-\ell'}\le\dfrac{\eps}{2}.
+		\end{align*}
+		Pour $n\ge\max(N_1,N_2)$ on a alors
+		\[
+		\abs{(u_n+v_n)-(\ell+\ell')}\le\dfrac{\eps}{2}+\dfrac{\eps}{2}=\eps.
+		\]
+	\end{proof}
+	
+	\begin{proof}[Preuve du produit]
+		La suite $(u_n)$ est bornée par un certain $K$. On a alors
+		\begin{align*}
+			\abs{u_nv_n-\ell\ell'}
+			&= \abs{u_n(v_n-\ell')+\ell'(u_n-\ell)} \\
+			&\le K\abs{v_n-\ell'}+\abs{\ell'}\abs{u_n-\ell},
+		\end{align*}
+		qui tend vers $0$.
+	\end{proof}
+	
+	\paragraph{Limites infinies et formes indéterminées.}
+	Le tableau suivant résume les cas usuels (pour $\ell>0$) :
+	
+	\begin{center}
+		\begin{tabular}{@{}lll@{}}
+			\toprule
+			$u_n$ & $v_n$ & $u_n+v_n$ \\
+			\midrule
+			$\ell$ & $+\infty$ & $+\infty$ \\
+			$+\infty$ & $+\infty$ & $+\infty$ \\
+			$+\infty$ & $-\infty$ & \textbf{forme indéterminée} \\
+			\bottomrule
+		\end{tabular}\qquad
+		\begin{tabular}{@{}lll@{}}
+			\toprule
+			$u_n$ & $v_n$ & $u_nv_n$ \\
+			\midrule
+			$\ell>0$ & $+\infty$ & $+\infty$ \\
+			$\ell<0$ & $+\infty$ & $-\infty$ \\
+			$0$ & $\pm\infty$ & \textbf{forme indéterminée} \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	Les quatre formes indéterminées sont $+\infty-\infty$, $0\times\infty$,
+	$\dfrac{\infty}{\infty}$ et $\dfrac00$ ; elles exigent une transformation
+	algébrique préalable (factorisation du terme dominant, quantité conjuguée).
+	
+	Si $u_n\to+\infty$ alors $\dfrac1{u_n}\to0$ ; si $u_n\to0$ avec $u_n>0$ alors
+	$\dfrac1{u_n}\to+\infty$.
+	
+	\begin{exemple}\label{ex:ind}
+		Calculer $\displaystyle\lim\frac{3n^2+1}{n^2+n}$ et $\displaystyle\lim\left(\sqrt{n+1}-\sqrt n\right)$.
+		
+		\emph{Résolution.}
+		\begin{enumerate}[label=(\alph*)]
+			\item Forme $\infty/\infty$. On factorise $n^2$ :
+			\[
+			\dfrac{3n^2+1}{n^2+n}=\dfrac{3+\dfrac{1}{n^2}}{1+\dfrac{1}{n}}\to\dfrac{3}{1}=3.
+			\]
+			
+			\item Forme $\infty-\infty$. On utilise la quantité conjuguée :
+			\[
+			\sqrt{n+1}-\sqrt n=\dfrac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\dfrac{1}{\sqrt{n+1}+\sqrt n}\to 0.
+			\]
+		\end{enumerate}
+	\end{exemple}
+	
+	\subsection{Limites et inégalités}
+	
+	\begin{theoreme}[Passage à la limite]
+		Si $u_n\to\ell$, $v_n\to\ell'$ et $u_n\le v_n$ à partir d'un certain rang, alors $\ell\le\ell'$.
+	\end{theoreme}
+	
+	\begin{theoreme}[Théorème d'encadrement (« des gendarmes »)]
+		Si $u_n\le v_n\le w_n$ à partir d'un certain rang et $u_n\to\ell$, $w_n\to\ell$
+		(même limite finie $\ell$), alors $(v_n)$ converge et $v_n\to\ell$.
+	\end{theoreme}
+	\begin{proof}
+		Soit $\eps>0$. À partir d'un certain rang, $\ell-\eps\le u_n\le v_n\le w_n\le\ell+\eps$,
+		donc $\abs{v_n-\ell}\le\eps$.
+	\end{proof}
+	
+	\begin{theoreme}[Comparaison pour une limite infinie]
+		Si $u_n\le v_n$ à partir d'un certain rang et $u_n\to+\infty$, alors $v_n\to+\infty$.
+		De même, si $v_n\le u_n$ et $u_n\to-\infty$, alors $v_n\to-\infty$.
+	\end{theoreme}
+	
+	\begin{corollaire}
+		Si $(u_n)$ est bornée et $v_n\to0$, alors $u_nv_n\to0$.
+	\end{corollaire}
+	
+	\begin{exemple}\label{ex:gend}
+		Calculer $\displaystyle\lim\frac{\sin n}{n}$ et $\displaystyle\lim S_n$ où
+		$S_n=\sum_{k=1}^n\frac1{\sqrt{n^2+k}}$.
+		
+		\emph{Résolution.}
+		\begin{enumerate}[label=(\alph*)]
+			\item On a $\displaystyle\abs{\frac{\sin n}{n}}\le\frac1n\to0$, donc $\dfrac{\sin n}{n}\to0$.
+			
+			\item Pour $1\le k\le n$ on a
+			\[
+			\sqrt{n^2+1}\le\sqrt{n^2+k}\le\sqrt{n^2+n},
+			\]
+			d'où l'encadrement
+			\[
+			\frac{n}{\sqrt{n^2+n}}\le S_n\le\frac{n}{\sqrt{n^2+1}}.
+			\]
+			Or
+			\[
+			\frac{n}{\sqrt{n^2+n}}=\frac1{\sqrt{1+\frac1n}}\to1
+			\quad\text{et}\quad
+			\frac{n}{\sqrt{n^2+1}}=\frac1{\sqrt{1+\frac1{n^2}}}\to1.
+			\]
+			Par le théorème d'encadrement, $S_n\to1$.
+		\end{enumerate}
+	\end{exemple}
+	
+	\subsection{Limites de référence}
+	\begin{proposition}[Suites géométriques et puissances]
+		\begin{enumerate}[label=\alph*)]
+			\item $n^\alpha\to+\infty$ si $\alpha>0$ ; $n^\alpha\to0$ si $\alpha<0$.
+			\item $q^n\to0$ si $\abs q<1$ ; $q^n\to+\infty$ si $q>1$ ; $q^n$ diverge si $q\le-1$ ; $1^n\to1$.
+		\end{enumerate}
+	\end{proposition}
+	\begin{proof}[Preuve de $q^n\to+\infty$ pour $q>1$]
+		Posons $q=1+h$, $h>0$. L'inégalité de Bernoulli $(1+h)^n\ge1+nh$ (par récurrence)
+		donne $q^n\ge1+nh\to+\infty$. Pour $0<\abs q<1$, on applique ce qui précède à
+		$1/\abs q>1$ : $\abs q^{-n}\to+\infty$ donc $\abs q^n\to0$.
+	\end{proof}
+	
+	Croissances comparées (admises à ce stade, elles seront justifiées au chapitre~2) :
+	pour $a>1$ et $\alpha>0$,
+	\[
+	\lim\frac{(\ln n)^\alpha}{n}=0,\qquad \lim\frac{n^\alpha}{a^n}=0,\qquad \lim\frac{a^n}{n!}=0 .
+	\]
+	
+	\section{Existence de limites}
+	
+	On sait souvent qu'une limite existe sans savoir la calculer. Les théorèmes
+	suivants reposent sur la propriété de la borne supérieure de $\R$.
+	
+	\begin{theoreme}[Convergence monotone]\label{thm:mono}
+		\begin{enumerate}[label=\alph*)]
+			\item Toute suite croissante et majorée converge.
+			\item Toute suite décroissante et minorée converge.
+			\item Une suite croissante non majorée tend vers $+\infty$ ; une suite décroissante non minorée tend vers $-\infty$.
+		\end{enumerate}
+	\end{theoreme}
+	\begin{proof}[Preuve de a)]
+		Soit $(u_n)$ croissante et majorée.
+		L'ensemble $\{u_n:n\in\N\}$ est non vide et majoré, il admet donc une borne supérieure $\ell$.
+		
+		Soit $\eps>0$. Comme $\ell-\eps$ n'est pas un majorant, il existe $N$ tel que $u_N>\ell-\eps$.
+		Par croissance, pour tout $n\ge N$ on a
+		\[
+		\ell-\eps < u_N \le u_n \le \ell,
+		\]
+		d'où $\abs{u_n-\ell}\le\eps$.
+	\end{proof}
+	
+	\begin{remarque}
+		Ce théorème assure l'existence de la limite mais ne la donne pas. Pour la calculer
+		dans le cas $u_{n+1}=f(u_n)$ avec $f$ continue, on cherche les solutions de $f(\ell)=\ell$
+		(point fixe), la continuité de $f$ étant établie au chapitre~2.
+	\end{remarque}
+	
+	\begin{exemple}\label{ex:racine}
+		Soit $u_0=0$, $u_{n+1}=\sqrt{2+u_n}$. Montrer que $(u_n)$ converge et trouver sa limite.
+		
+		\emph{Résolution.}
+		\begin{enumerate}[label=\textbf{Étape \arabic*:}]
+			\item \textbf{Encadrement $0\le u_n\le 2$ pour tout $n$} (par récurrence).
+			
+			La propriété est vraie pour $n=0$. Si $0\le u_n\le 2$, alors $2\le 2+u_n\le 4$, d'où
+			$\sqrt{2}\le u_{n+1}\le 2$.
+			
+			\item \textbf{Croissance de $(u_n)$.}
+			
+			On a $u_1=\sqrt{2}\ge u_0$. Si $u_n\ge u_{n-1}$, alors $2+u_n\ge 2+u_{n-1}$ et, la racine étant croissante, $u_{n+1}\ge u_n$.
+			
+			\item \textbf{Conclusion.}
+			
+			La suite est croissante et majorée, donc convergente vers une limite $\ell\in[0,2]$.
+			En passant à la limite dans la relation $u_{n+1}^2=2+u_n$, on obtient $\ell^2=2+\ell$, soit
+			$\ell^2-\ell-2=0$. Les racines sont $2$ et $-1$. Comme $\ell\ge 0$, on a $\ell=2$.
+		\end{enumerate}
+	\end{exemple}
+	
+	\begin{definition}[Suites adjacentes]
+		Deux suites $(u_n)$ et $(v_n)$ sont dites \emph{adjacentes} si :
+		\begin{enumerate}[label=(\roman*)]
+			\item $(u_n)$ est croissante ;
+			\item $(v_n)$ est décroissante ;
+			\item $\displaystyle\lim_{n\to+\infty}(v_n-u_n)=0$.
+		\end{enumerate}
+	\end{definition}
+	
+	\begin{theoreme}[Suites adjacentes]
+		Si $(u_n)$ et $(v_n)$ sont adjacentes, alors elles convergent vers une même limite $\ell$ et l’on a
+		\[
+		u_n\le\ell\le v_n\quad\text{pour tout }n.
+		\]
+	\end{theoreme}
+	
+	\begin{proof}
+		Montrons d’abord que $u_n\le v_n$ pour tout $n$.
+		Posons $w_n=v_n-u_n$. La suite $(w_n)$ tend vers $0$.
+		De plus,
+		\[
+		w_{n+1}-w_n=(v_{n+1}-v_n)-(u_{n+1}-u_n)\le 0,
+		\]
+		donc $(w_n)$ est décroissante. Comme $w_n\to 0$, on a $w_n\ge 0$ pour tout $n$
+		(si $w_{n_0}<0$ pour un certain $n_0$, alors $w_n\le w_{n_0}<0$ pour tout $n\ge n_0$, ce qui contredirait $w_n\to 0$).
+		Donc $u_n\le v_n$.
+		
+		La suite $(u_n)$ est croissante et majorée (par $v_0$, car $u_n\le v_n\le v_0$).
+		Par le théorème de la limite monotone, $u_n\to\ell_1$.
+		
+		La suite $(v_n)$ est décroissante et minorée (par $u_0$). Donc $v_n\to\ell_2$.
+		
+		Enfin,
+		\[
+		0=\lim(v_n-u_n)=\ell_2-\ell_1,
+		\]
+		donc $\ell_1=\ell_2=:\ell$.
+		
+		De $u_n\le u_{n+1}$ pour tout $n$, on tire à la limite $u_n\le\ell$. De même $\ell\le v_n$.
+	\end{proof}
+	
+	\begin{exemple}\label{ex:adj}
+		Soit $u_n=\sum_{k=1}^n\frac1{k^2}$ et $v_n=u_n+\frac1n$ ($n\ge1$). Montrer que ces suites sont adjacentes.
+		
+		\emph{Résolution.}
+		\begin{itemize}
+			\item $u_{n+1}-u_n=\dfrac{1}{(n+1)^2}>0$ : la suite $(u_n)$ est croissante.
+			\item $v_{n+1}-v_n=\dfrac{1}{(n+1)^2}+\dfrac{1}{n+1}-\dfrac{1}{n}=\dfrac{-1}{n(n+1)^2}<0$ : la suite $(v_n)$ est décroissante.
+			\item Enfin $v_n-u_n=\dfrac{1}{n}\to 0$.
+		\end{itemize}
+		Les deux suites sont donc adjacentes. Elles convergent vers une même limite (qui vaut $\pi^2/6$, résultat admis ici), donc la série $\sum 1/k^2$ converge.
+	\end{exemple}
+	
+	\section{Suites arithmétiques et géométriques}
+	
+	\subsection{Suites arithmétiques}
+	\begin{definition}
+		$(u_n)$ est \emph{arithmétique de raison $r$} si $u_{n+1}=u_n+r$ pour tout $n$.
+	\end{definition}
+	
+	\begin{proposition}
+		Si $(u_n)$ est arithmétique de raison $r$ :
+		\[
+		u_n=u_0+nr,\qquad \sum_{k=0}^nu_k=(n+1)\,\frac{u_0+u_n}{2}.
+		\]
+		Elle est strictement croissante si $r>0$, constante si $r=0$, strictement décroissante si $r<0$ ;
+		elle tend vers $+\infty$ si $r>0$, $-\infty$ si $r<0$.
+	\end{proposition}
+	\begin{proof}[Preuve de la somme]
+		$S=\sum_{k=0}^n u_k$. En écrivant $S$ dans l'ordre inverse et en additionnant,
+		$2S=\sum_{k=0}^n(u_k+u_{n-k})=(n+1)(u_0+u_n)$ car $u_k+u_{n-k}=u_0+u_n$.
+	\end{proof}
+	
+	\subsection{Suites géométriques}
+	\begin{definition}
+		$(u_n)$ est \emph{géométrique de raison $q$} si $u_{n+1}=q\,u_n$ pour tout $n$.
+	\end{definition}
+	
+	\begin{proposition}
+		Si $(u_n)$ est géométrique de raison $q$ :
+		\[
+		u_n=u_0q^n,\qquad
+		\sum_{k=0}^nu_k=\begin{cases}u_0\dfrac{1-q^{n+1}}{1-q}&\text{si }q\ne1,\\[2mm](n+1)u_0&\text{si }q=1.\end{cases}
+		\]
+		Pour $\abs q<1$ : $\sum_{k=0}^nu_k\to\dfrac{u_0}{1-q}$.
+	\end{proposition}
+	\begin{proof}
+		$(1-q)\sum_{k=0}^nq^k=\sum_{k=0}^nq^k-\sum_{k=1}^{n+1}q^k=1-q^{n+1}$ (somme télescopique).
+	\end{proof}
+	
+	\begin{exemple}\label{ex:arith-geo}
+		Un lac reçoit $50$ kg de polluant par an et en élimine naturellement $20\,\%$ chaque année.
+		Soit $u_n$ la masse présente après $n$ années, $u_0=0$ : $u_{n+1}=0{,}8\,u_n+50$.
+		Déterminer $u_n$ et sa limite.
+		
+		\emph{Résolution (suite arithmético-géométrique).}
+		Le point fixe de $x\mapsto 0{,}8x+50$ est $\ell=250$.
+		Posons $v_n=u_n-250$. Alors
+		\[
+		v_{n+1}=0{,}8u_n+50-250=0{,}8(u_n-250)=0{,}8\,v_n.
+		\]
+		La suite $(v_n)$ est géométrique de raison $0{,}8$, avec $v_0=-250$.
+		On en déduit
+		\[
+		v_n=-250\cdot 0{,}8^n,
+		\]
+		puis
+		\[
+		u_n=250\bigl(1-0{,}8^n\bigr)\to 250\text{ kg}.
+		\]
+	\end{exemple}
+	
+	\section{Suites récurrentes linéaires d'ordre 2}\label{sec:rec2}
+	
+	On étudie les suites vérifiant
+	\[
+	u_{n+2}=a\,u_{n+1}+b\,u_n\qquad (a,b\in\R,\ b\neq0) \tag{R}
+	\]
+	avec $u_0,u_1$ donnés. Les solutions de $(\mathrm R)$ forment un espace vectoriel
+	(toute combinaison linéaire de solutions est solution) et une solution est
+	entièrement déterminée par $(u_0,u_1)$.
+	
+	\begin{definition}
+		L'\emph{équation caractéristique} de $(\mathrm R)$ est $r^2=ar+b$, c'est-à-dire $r^2-ar-b=0$.
+		Son discriminant est $\Delta=a^2+4b$.
+	\end{definition}
+	
+	\emph{Idée.} La suite $(r^n)$ vérifie $(\mathrm R)$ si et seulement si $r^{n+2}=ar^{n+1}+br^n$,
+	soit (pour $r\neq0$) $r^2=ar+b$.
+	
+	\begin{theoreme}[Forme générale des solutions]
+		\begin{enumerate}[label=\arabic*)]
+			\item Si $\Delta>0$ : racines réelles distinctes $r_1,r_2$ et $u_n=\lambda r_1^n+\mu r_2^n$.
+			\item Si $\Delta=0$ : racine double $r_0$ et $u_n=(\lambda+\mu n)r_0^n$.
+			\item Si $\Delta<0$ : racines complexes conjuguées $re^{\pm i\theta}$ ($r>0$) et
+			$u_n=r^n\bigl(\lambda\cos n\theta+\mu\sin n\theta\bigr)$.
+		\end{enumerate}
+		Les réels $\lambda,\mu$ sont uniques et déterminés par $u_0$ et $u_1$.
+	\end{theoreme}
+	
+	\begin{proof}
+		\emph{Les suites proposées sont solutions.} Cas 1 : vu plus haut. Cas 2 : $(r_0^n)$ est solution,
+		et pour $(nr_0^n)$ : $r_0=a/2$, $r_0^2=-b$ (double racine), donc
+		$(n+2)r_0^{n+2}-a(n+1)r_0^{n+1}-bnr_0^n=r_0^n\,r_0(2r_0-a)=0$.
+		Cas 3 : $r^ne^{\pm in\theta}$ sont des solutions complexes, et leurs parties réelle et imaginaire
+		(combinaisons linéaires) sont des solutions réelles.
+		\emph{Toute solution est de cette forme.} Le système $\lambda s_0+\mu t_0=u_0$, $\lambda s_1+\mu t_1=u_1$
+		a un déterminant non nul ; on choisit $\lambda,\mu$ pour que la combinaison ait les mêmes $u_0,u_1$ que $(u_n)$.
+	\end{proof}
+	
+	\begin{methode}
+		\begin{enumerate}
+			\item Écrire l'équation caractéristique $r^2-ar-b=0$ et calculer $\Delta$.
+			\item Selon le signe de $\Delta$, écrire la forme générale.
+			\item Remplacer $n=0$ et $n=1$ pour obtenir un système en $(\lambda,\mu)$.
+			\item Résoudre et conclure ; \emph{vérifier} avec $u_2$.
+		\end{enumerate}
+	\end{methode}
+	
+	\begin{exemple}[$\Delta>0$ : Fibonacci]
+		$F_{n+2}=F_{n+1}+F_n$, $F_0=0$, $F_1=1$. Équation $r^2-r-1=0$, $\Delta=5$,
+		racines $\varphi=\dfrac{1+\sqrt5}2$, $\psi=\dfrac{1-\sqrt5}2$.
+		$F_n=\lambda\varphi^n+\mu\psi^n$ ; $F_0=0\Rightarrow\mu=-\lambda$ ; $F_1=1\Rightarrow\lambda(\varphi-\psi)=\lambda\sqrt5=1$.
+		Donc
+		\[
+		F_n=\frac{\varphi^n-\psi^n}{\sqrt5}.
+		\]
+		Vérification : $F_2=\dfrac{\varphi^2-\psi^2}{\sqrt5}=\varphi+\psi=1$. \checkmark
+	\end{exemple}
+	
+	\begin{exemple}[$\Delta=0$]
+		$u_{n+2}=4u_{n+1}-4u_n$, $u_0=1$, $u_1=3$. Équation $r^2-4r+4=(r-2)^2=0$, racine double $2$.
+		$u_n=(\lambda+\mu n)2^n$. $u_0=\lambda=1$ ; $u_1=2(1+\mu)=3\Rightarrow\mu=\tfrac12$. Donc
+		$u_n=\left(1+\tfrac n2\right)2^n=(n+2)\,2^{n-1}$. Vérification : $u_2=8$ et $(2+2)2^{1}=8$. \checkmark
+	\end{exemple}
+	
+	\begin{exemple}[$\Delta<0$]
+		$u_{n+2}=u_{n+1}-u_n$, $u_0=1$, $u_1=2$. Équation $r^2-r+1=0$, $\Delta=-3$, racines
+		$e^{\pm i\pi/3}$ ($r=1$, $\theta=\pi/3$). $u_n=\lambda\cos\frac{n\pi}3+\mu\sin\frac{n\pi}3$.
+		$u_0=\lambda=1$ ; $u_1=\frac12+\frac{\sqrt3}2\mu=2\Rightarrow\mu=\sqrt3$. Donc
+		$u_n=\cos\frac{n\pi}3+\sqrt3\sin\frac{n\pi}3$, suite périodique de période $6$.
+	\end{exemple}
+	
+	\chapter{Fonctions d'une variable réelle}
+	
+	\section{Généralités sur les fonctions}
+	
+	\begin{definition}
+		Une \emph{fonction réelle d'une variable réelle} est une relation qui associe à chaque
+		$x$ d'une partie $D_f\subset\R$ (son \emph{domaine de définition}) un unique réel $f(x)$.
+		Pour $y\in\R$, un \emph{antécédent} de $y$ est un $x\in D_f$ tel que $f(x)=y$ ;
+		l'\emph{image} de $f$ est $f(D_f)=\{f(x):x\in D_f\}$. Le \emph{graphe} de $f$ est
+		$\mathcal C_f=\{(x,f(x)):x\in D_f\}$.
+	\end{definition}
+	
+	\begin{methode}[Détermination d'un domaine]
+		Exclure : les valeurs annulant un dénominateur ; les valeurs rendant négatif ce qui est sous
+		une racine carrée ; les valeurs rendant négatif ou nul ce dont on prend le logarithme.
+	\end{methode}
+	
+	\begin{exemple}
+		$f(x)=\dfrac{\sqrt{x+2}}{\ln x}$ : il faut $x+2\ge0$, $x>0$ et $\ln x\ne0$, donc
+		$D_f=\,]0,1[\,\cup\,]1,+\infty[$.
+	\end{exemple}
+	
+	\begin{definition}[Parité, périodicité]
+		Soit $D_f$ symétrique par rapport à $0$.
+		$f$ est \emph{paire} si $f(-x)=f(x)$ (graphe symétrique par rapport à l'axe des ordonnées),
+		\emph{impaire} si $f(-x)=-f(x)$ (graphe symétrique par rapport à l'origine).
+		$f$ est \emph{périodique de période $T>0$} si $f(x+T)=f(x)$ pour tout $x$ (avec $x\pm T\in D_f$).
+	\end{definition}
+	
+	Étudier une fonction paire ou impaire se fait sur $D_f\cap[0,+\infty[$, une fonction
+	$T$-périodique sur un intervalle de longueur $T$.
+	
+	\begin{definition}[Monotonie, bornes]
+		$f$ est \emph{croissante} sur $I$ si $x<y\Rightarrow f(x)\le f(y)$ ; \emph{strictement croissante}
+		si $f(x)<f(y)$ ; définitions analogues pour décroissante. $f$ est \emph{majorée} (resp. \emph{minorée})
+		sur $I$ s'il existe $M$ (resp. $m$) tel que $f\le M$ (resp. $f\ge m$) sur $I$.
+	\end{definition}
+	
+	\section{Limites d'une fonction}
+	
+	\subsection{Limite en un point}
+	
+	\begin{definition}[Limite finie en $a$]
+		Soit $f$ définie sur un voisinage de $a$ (sauf éventuellement en $a$). On dit que $f$ a pour limite
+		$\ell\in\R$ en $a$, et on note $\lim_{x\to a}f(x)=\ell$, si
+		\[
+		\forall\eps>0,\ \exists\delta>0,\ \forall x\in D_f,\quad 0<\abs{x-a}\le\delta\ \Rightarrow\ \abs{f(x)-\ell}\le\eps .
+		\]
+	\end{definition}
+	
+	Interprétation : $f(x)$ est aussi proche de $\ell$ que l'on veut dès que $x$ est suffisamment proche de $a$
+	(mais différent de $a$). Ici \emph{la valeur $f(a)$ n'intervient pas}.
+	
+	\begin{exemple}
+		Montrer que $\lim_{x\to2}(3x-1)=5$. On a $\abs{3x-1-5}=3\abs{x-2}\le\eps$ dès que $\abs{x-2}\le\eps/3$ :
+		on prend $\delta=\eps/3$.
+	\end{exemple}
+	
+	\begin{definition}[Limites à gauche et à droite]
+		$\lim_{x\to a^-}f(x)=\ell$ : même définition en imposant $x<a$ ;
+		$\lim_{x\to a^+}f(x)=\ell$ en imposant $x>a$.
+	\end{definition}
+	
+	\begin{proposition}
+		$\lim_{x\to a}f(x)=\ell$ si et seulement si les limites à gauche et à droite existent et valent toutes deux $\ell$
+		(et, si $f$ est définie en $a$, cela suffit pour la limite lorsque $\ell$ est la limite des deux côtés,
+		indépendamment de $f(a)$).
+	\end{proposition}
+	
+	\begin{exemple}
+		$f(x)=\dfrac{\abs x}{x}$ : $\lim_{x\to0^+}f=1$, $\lim_{x\to0^-}f=-1$ ; $f$ n'a pas de limite en $0$.
+	\end{exemple}
+	
+	\subsection{Limites infinies et limites à l'infini}
+	
+	\begin{definition}
+		\begin{itemize}
+			\item $\lim_{x\to a}f(x)=+\infty$ : $\forall A,\ \exists\delta>0,\ 0<\abs{x-a}\le\delta\Rightarrow f(x)\ge A$.
+			\item $\lim_{x\to+\infty}f(x)=\ell$ : $\forall\eps>0,\ \exists B,\ x\ge B\Rightarrow\abs{f(x)-\ell}\le\eps$.
+			\item $\lim_{x\to+\infty}f(x)=+\infty$ : $\forall A,\ \exists B,\ x\ge B\Rightarrow f(x)\ge A$.
+		\end{itemize}
+		Les cas en $-\infty$ et pour $-\infty$ s'écrivent de même.
+	\end{definition}
+	
+	\subsection{Propriétés}
+	
+	\begin{theoreme}[Unicité, opérations, composition]
+		\begin{enumerate}[label=\alph*)]
+			\item Si $f$ a une limite en $a$, elle est unique.
+			\item Les règles sur les sommes, produits, quotients et les formes indéterminées sont les mêmes
+			que pour les suites (chapitre~1).
+			\item Si $\lim_{x\to a}f(x)=b$ et $\lim_{y\to b}g(y)=c$, alors $\lim_{x\to a}g(f(x))=c$.
+		\end{enumerate}
+	\end{theoreme}
+	
+	\begin{theoreme}[Encadrement]
+		Si $g\le f\le h$ au voisinage de $a$ et $\lim_a g=\lim_a h=\ell$, alors $\lim_af=\ell$.
+	\end{theoreme}
+	
+	\begin{theoreme}[Caractérisation séquentielle]
+		$\lim_{x\to a}f(x)=\ell$ si et seulement si, pour toute suite $(x_n)$ de $D_f\setminus\{a\}$ qui tend vers $a$,
+		$f(x_n)\to\ell$.
+	\end{theoreme}
+	
+	\subsection{Limites de référence et croissances comparées}
+	
+	\begin{theoreme}[Croissances comparées]
+		Pour $\alpha>0$ et $\beta>0$ :
+		\[
+		\lim_{x\to+\infty}\frac{e^x}{x^\alpha}=+\infty,\quad
+		\lim_{x\to+\infty}\frac{(\ln x)^\beta}{x^\alpha}=0,\quad
+		\lim_{x\to-\infty}\abs x^\alpha e^x=0,\quad
+		\lim_{x\to0^+}x^\alpha\abs{\ln x}^\beta=0 .
+		\]
+	\end{theoreme}
+	
+	On retient : « l'exponentielle l'emporte sur les puissances, qui l'emportent sur le logarithme ».
+	Autres limites fondamentales (justifiées par les taux d'accroissement, section~\ref{sec:deriv}) :
+	\[
+	\lim_{x\to0}\frac{\sin x}{x}=1,\quad
+	\lim_{x\to0}\frac{e^x-1}{x}=1,\quad
+	\lim_{x\to0}\frac{\ln(1+x)}{x}=1,\quad
+	\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
+	\]
+	
+	\begin{exemple}\label{c2:lim}
+		Calculer (a) $\lim_{x\to+\infty}\dfrac{x^2-3x}{2x^2+1}$ ; (b) $\lim_{x\to1}\dfrac{x^2-1}{x-1}$ ;
+		(c) $\lim_{x\to+\infty}x e^{-x}$ ; (d) $\lim_{x\to0}\dfrac{\sin 3x}{x}$.
+		
+		\emph{Résolution.}
+		(a) On factorise $x^2$ : $\dfrac{1-3/x}{2+1/x^2}\to\dfrac12$.
+		
+		(b) $\dfrac{x^2-1}{x-1}=x+1\to2$ (forme $0/0$ levée par factorisation).
+		
+		(c) $xe^{-x}=\dfrac{x}{e^x}\to0$ par croissances comparées.
+		
+		(d) $\dfrac{\sin3x}{x}=3\cdot\dfrac{\sin3x}{3x}\to3\cdot1=3$.
+	\end{exemple}
+	
+	\section{Règle de L’Hôpital}
+	
+	La règle de L’Hôpital est une méthode permettant de calculer certaines limites de fonctions qui présentent une forme indéterminée. Elle consiste à remplacer le quotient de deux fonctions par le quotient de leurs dérivées, sous certaines conditions.
+	
+	\subsection{Formes indéterminées concernées.}
+	La règle de L’Hôpital s’applique directement aux deux formes indéterminées suivantes :
+	\[
+	\boxed{\frac{0}{0}\qquad\text{et}\qquad\frac{\infty}{\infty}.}
+	\]
+	
+	\subsection{Énoncé de la règle de L’Hôpital.}
+	Soient \(f\) et \(g\) deux fonctions définies et dérivables au voisinage d'un réel \(a\), éventuellement privé du point \(a\). Supposons que :
+	\begin{itemize}
+		\item \(g'(x)\neq 0\) au voisinage de \(a\) ;
+		\item les limites de \(f(x)\) et de \(g(x)\), lorsque \(x\) tend vers \(a\), conduisent à l'une des formes indéterminées \(\dfrac{0}{0}\) ou \(\dfrac{\infty}{\infty}\) ;
+		\item la limite
+		\[
+		\lim_{x\to a}\frac{f'(x)}{g'(x)}
+		\]
+		existe, éventuellement égale à \(+\infty\) ou à \(-\infty\).
+		
+		Alors, sous ces hypothèses, la limite du quotient initial est égale à celle du quotient des dérivées :
+		\[
+		\boxed{
+			\lim_{x\to a}\frac{f(x)}{g(x)}
+			=
+			\lim_{x\to a}\frac{f'(x)}{g'(x)}.
+		}
+		\]
+	\end{itemize}
+	
+	Cette règle reste valable lorsque \(x\) tend vers \(a\) par valeurs supérieures ou inférieures, ainsi que lorsque \(x\) tend vers \(+\infty\) ou \(-\infty\), à condition que les hypothèses précédentes soient satisfaites.
+	
+	\subsection{Remarques importantes.}
+	\begin{enumerate}
+		\item Avant d'appliquer la règle de L’Hôpital, il faut toujours vérifier que le quotient présente effectivement l'une des deux formes indéterminées \(\dfrac{0}{0}\) ou \(\dfrac{\infty}{\infty}\).
+		
+		\item Lorsque le quotient des dérivées présente encore une forme indéterminée, il est possible d'appliquer de nouveau la règle, à condition que les hypothèses soient vérifiées.
+		
+		\item Si la limite du quotient des dérivées n'existe pas, la règle de L’Hôpital ne permet pas, à elle seule, de conclure sur l'existence de la limite du quotient initial.
+	\end{enumerate}
+	
+	
+	\begin{exemple}[Exemple 1 : Cas de la forme indéterminée \(\dfrac{0}{0}\).]
+		Calculons la limite suivante :
+		\[
+		L=\lim_{x\to 0}\frac{\sin x}{x}.
+		\]
+		
+		En faisant tendre \(x\) vers \(0\), on obtient :
+		\[
+		\lim_{x\to 0}\sin x=0
+		\qquad\text{et}\qquad
+		\lim_{x\to 0}x=0.
+		\]
+		Il s'agit donc d'une forme indéterminée \(\dfrac{0}{0}\). Les fonctions \(f(x)=\sin x\) et \(g(x)=x\) étant dérivables au voisinage de \(0\), on peut appliquer la règle de L’Hôpital. Ainsi,
+		\[
+		\begin{aligned}
+			L
+			&=\lim_{x\to 0}\frac{\sin x}{x}\\
+			&=\lim_{x\to 0}\frac{\cos x}{1}\\
+			&=\cos(0)\\
+			&=\boxed{1}.
+		\end{aligned}
+		\]
+	\end{exemple}
+	
+	
+	
+	\begin{exemple}[Exemple 2 : Cas de la forme indéterminée \(\dfrac{\infty}{\infty}\).]
+		
+		Calculons la limite :
+		\[
+		L=\lim_{x\to+\infty}\frac{\ln x}{x}.
+		\]
+		
+		Lorsque \(x\) tend vers \(+\infty\), on a :
+		\[
+		\lim_{x\to+\infty}\ln x=+\infty
+		\qquad\text{et}\qquad
+		\lim_{x\to+\infty}x=+\infty.
+		\]
+		Le quotient présente donc la forme indéterminée \(\dfrac{\infty}{\infty}\). En appliquant la règle de L’Hôpital, on obtient :
+		\[
+		\begin{aligned}
+			L
+			&=\lim_{x\to+\infty}\frac{\ln x}{x}\\
+			&=\lim_{x\to+\infty}\frac{\frac{1}{x}}{1}\\
+			&=\lim_{x\to+\infty}\frac{1}{x}\\
+			&=\boxed{0}.
+		\end{aligned}
+		\]
+	\end{exemple}
+	
+	\begin{exemple}[Exemple 3 : Applications successives de la règle de L’Hôpital.]
+		
+		Calculons la limite :
+		\[
+		L=\lim_{x\to 0}\frac{1-\cos x}{x^2}.
+		\]
+		
+		On remarque que :
+		\[
+		\lim_{x\to 0}(1-\cos x)=0
+		\qquad\text{et}\qquad
+		\lim_{x\to 0}x^2=0.
+		\]
+		On obtient ainsi une forme indéterminée \(\dfrac{0}{0}\). Une première application de la règle de L’Hôpital donne :
+		\[
+		\begin{aligned}
+			L
+			&=\lim_{x\to 0}\frac{1-\cos x}{x^2}\\
+			&=\lim_{x\to 0}\frac{\sin x}{2x}.
+		\end{aligned}
+		\]
+		
+		Le nouveau quotient présente encore la forme indéterminée \(\dfrac{0}{0}\). On applique donc une deuxième fois la règle de L’Hôpital :
+		\[
+		\begin{aligned}
+			L
+			&=\lim_{x\to 0}\frac{\cos x}{2}\\
+			&=\frac{\cos(0)}{2}\\
+			&=\boxed{\frac{1}{2}}.
+		\end{aligned}
+		\]
+	\end{exemple}
+	
+	\subsection{Application de la règle de L’Hôpital aux autres formes indéterminées}
+	
+	La règle de L’Hôpital ne s'applique pas directement à toutes les formes indéterminées. Cependant, certaines d'entre elles peuvent être transformées algébriquement afin de se ramener à l'une des deux formes \(\dfrac{0}{0}\) ou \(\dfrac{\infty}{\infty}\).
+	
+	Les autres formes indéterminées usuelles sont :
+	\[
+	\boxed{
+		0\times\infty,\qquad
+		\infty-\infty,\qquad
+		1^\infty,\qquad
+		0^0,\qquad
+		\infty^0.
+	}
+	\]
+	
+	Pour traiter ces formes, il convient d'effectuer au préalable une transformation adaptée, notamment en transformant un produit en quotient ou en utilisant les propriétés des logarithmes.
+	
+	\begin{exemple}[Exemple : Traitement de la forme indéterminée \(0\times\infty\).]
+		
+		Calculons la limite :
+		\[
+		L=\lim_{x\to 0^+}x\ln x.
+		\]
+		
+		Lorsque \(x\) tend vers \(0\) par valeurs positives, on a :
+		\[
+		\lim_{x\to 0^+}x=0
+		\qquad\text{et}\qquad
+		\lim_{x\to 0^+}\ln x=-\infty.
+		\]
+		Le produit présente donc la forme indéterminée \(0\times\infty\).
+		
+		Pour lever cette indétermination, on transforme le produit en quotient :
+		\[
+		x\ln x=\frac{\ln x}{1/x}.
+		\]
+		
+		On obtient alors :
+		\[
+		\lim_{x\to 0^+}\ln x=-\infty
+		\qquad\text{et}\qquad
+		\lim_{x\to 0^+}\frac{1}{x}=+\infty.
+		\]
+		Le quotient est donc de la forme \(\dfrac{-\infty}{+\infty}\). On peut appliquer la règle de L’Hôpital :
+		\[
+		\begin{aligned}
+			L
+			&=\lim_{x\to 0^+}\frac{\ln x}{1/x}\\
+			&=\lim_{x\to 0^+}\frac{1/x}{-1/x^2}\\
+			&=\lim_{x\to 0^+}(-x)\\
+			&=\boxed{0}.
+		\end{aligned}
+		\]
+	\end{exemple}
+	
+	\subsection{Asymptotes}
+	
+	\begin{definition}
+		\begin{itemize}
+			\item $x=a$ est \emph{asymptote verticale} si $\lim_{x\to a^\pm}f(x)=\pm\infty$ (d'un côté au moins).
+			\item $y=\ell$ est \emph{asymptote horizontale} en $+\infty$ si $\lim_{x\to+\infty}f(x)=\ell$.
+			\item $y=ax+b$ ($a\ne0$) est \emph{asymptote oblique} en $+\infty$ si
+			$\lim_{x\to+\infty}\bigl(f(x)-ax-b\bigr)=0$.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{methode}[Asymptote oblique]
+		Calculer $a=\lim_{x\to+\infty}\dfrac{f(x)}{x}$ ; si $a$ est fini non nul, calculer
+		$b=\lim_{x\to+\infty}\bigl(f(x)-ax\bigr)$. La position relative se déduit du signe de $f(x)-ax-b$.
+		Si $a=\pm\infty$, la branche est parabolique ; si $a=0$ on cherche une asymptote horizontale.
+	\end{methode}
+	
+	\begin{exemple}\label{c2:asympt}
+		$f(x)=\dfrac{x^2+1}{x-1}$, $D_f=\R\setminus\{1\}$.
+		En $1$ : numérateur $\to2$, $x-1\to0^\pm$ donc $f\to\pm\infty$ : asymptote verticale $x=1$.
+		Ensuite, $f(x)=x+1+\dfrac2{x-1}$ (division euclidienne). Donc $f(x)-(x+1)=\dfrac2{x-1}\to0$ en $\pm\infty$ :
+		asymptote oblique $y=x+1$. La courbe est au-dessus si $x>1$, en dessous si $x<1$.
+	\end{exemple}
+	
+	\section{Fonctions continues}
+	
+	\begin{definition}[Continuité]
+		$f$ est \emph{continue en $a\in D_f$} si $\lim_{x\to a}f(x)=f(a)$, c'est-à-dire
+		\[
+		\forall\eps>0,\ \exists\delta>0,\ \forall x\in D_f,\quad \abs{x-a}\le\delta\Rightarrow\abs{f(x)-f(a)}\le\eps .
+		\]
+		$f$ est continue sur $I$ si elle l'est en tout point de $I$. Elle est continue à gauche (resp. à droite)
+		en $a$ si $\lim_{x\to a^-}f=f(a)$ (resp. $\lim_{x\to a^+}f=f(a)$).
+	\end{definition}
+	
+	Intuitivement, le graphe se trace « sans lever le crayon » sur un intervalle.
+	
+	\begin{theoreme}
+		Les fonctions polynomiales, rationnelles (sur leur domaine), $\exp$, $\ln$, $\sqrt{\ \cdot\ }$, $\sin$, $\cos$, $\tan$
+		sont continues sur leur domaine. Somme, produit, quotient (dénominateur non nul) et composée de fonctions
+		continues sont continues.
+	\end{theoreme}
+	
+	\begin{definition}[Prolongement par continuité]
+		Si $f$ est définie au voisinage de $a$ sauf en $a$ et si $\lim_{x\to a}f(x)=\ell\in\R$, la fonction
+		$\tilde f$ égale à $f$ sur $D_f$ et $\tilde f(a)=\ell$ est continue en $a$ : c'est le
+		\emph{prolongement par continuité} de $f$ en $a$.
+	\end{definition}
+	
+	\begin{exemple}
+		$f(x)=\dfrac{\sin x}{x}$ sur $\R^*$ : $\lim_{x\to0}f=1$, donc $f$ se prolonge par continuité en posant $f(0)=1$.
+	\end{exemple}
+	
+	\begin{exemple}\label{c2:param}
+		Déterminer $a$ pour que
+		$f(x)=\begin{cases}x^2+a&\text{si }x<1\\ 3x-1&\text{si }x\ge1\end{cases}$
+		soit continue sur $\R$.
+		
+		\emph{Résolution.} Sur chaque morceau, $f$ est polynomiale donc continue. En $1$ :
+		$\lim_{x\to1^-}f=1+a$, $\lim_{x\to1^+}f=f(1)=2$. La continuité équivaut à $1+a=2$, soit $a=1$.
+	\end{exemple}
+	
+	\subsection{Théorème des valeurs intermédiaires}
+	
+	\begin{theoreme}[TVI]
+		Si $f$ est continue sur $[a,b]$ et si $y$ est compris entre $f(a)$ et $f(b)$, il existe $c\in[a,b]$
+		tel que $f(c)=y$.
+	\end{theoreme}
+	
+	\begin{corollaire}
+		Si $f$ est continue sur $[a,b]$ et $f(a)f(b)<0$, l'équation $f(x)=0$ admet au moins une solution dans $]a,b[$.
+		Si de plus $f$ est strictement monotone, cette solution est unique.
+	\end{corollaire}
+	
+	\begin{proof}[Idée de la preuve (méthode de dichotomie)]
+		Supposons $f(a)<0<f(b)$. On pose $a_0=a$, $b_0=b$ et, en notant $m_n$ le milieu de $[a_n,b_n]$, on garde
+		la moitié sur laquelle $f$ change de signe. On obtient deux suites adjacentes de limite commune $c$ ;
+		par continuité, $f(c)\le0$ et $f(c)\ge0$, donc $f(c)=0$.
+	\end{proof}
+	
+	\begin{theoreme}[Image d'un segment, admis]
+		Si $f$ est continue sur $[a,b]$, elle est bornée et atteint ses bornes : il existe $x_1,x_2\in[a,b]$ avec
+		$f(x_1)=\min_{[a,b]}f$ et $f(x_2)=\max_{[a,b]}f$.
+	\end{theoreme}
+	
+	\begin{exemple}\label{c2:tvi}
+		Montrer que $x^3+x-1=0$ a une unique solution réelle $\alpha$ et l'encadrer.
+		
+		\emph{Résolution.} $f(x)=x^3+x-1$ est continue et strictement croissante sur $\R$ ($f'=3x^2+1>0$).
+		$f(0)=-1<0$, $f(1)=1>0$ : par le TVI il existe une solution dans $]0,1[$, unique par stricte monotonie.
+		Dichotomie : $f(0{,}5)=-0{,}375<0$ donc $\alpha\in]0{,}5;1[$ ; $f(0{,}75)\approx0{,}172>0$ donc
+		$\alpha\in]0{,}5;0{,}75[$ ; $f(0{,}625)\approx-0{,}131<0$ donc $\alpha\in]0{,}625;0{,}75[$.
+	\end{exemple}
+	
+	\section{Dérivabilité}\label{sec:deriv}
+	
+	\subsection{Définition et interprétation}
+	
+	\begin{definition}[Dérivée en un point]
+		Soit $f$ définie au voisinage de $a$. Le \emph{taux d'accroissement} de $f$ entre $a$ et $x$ est
+		$\tau_a(x)=\dfrac{f(x)-f(a)}{x-a}$. On dit que $f$ est \emph{dérivable en $a$} si $\tau_a(x)$ a une
+		limite finie en $a$ ; cette limite est le \emph{nombre dérivé} $f'(a)$. De façon équivalente
+		$f'(a)=\lim_{h\to0}\dfrac{f(a+h)-f(a)}h$.
+	\end{definition}
+	
+	\emph{Interprétation géométrique.} $\tau_a(x)$ est la pente de la sécante passant par $(a,f(a))$ et $(x,f(x))$ ;
+	à la limite, on obtient la pente de la \emph{tangente} d'équation
+	\[
+	y=f(a)+f'(a)(x-a).
+	\]
+	\emph{Interprétation en SVT.} $f'(a)$ est la \emph{vitesse instantanée de variation} de la grandeur $f$ à
+	l'instant (ou à la position) $a$ : par exemple la vitesse de croissance d'une population.
+	
+	\begin{exemple}
+		$f(x)=x^2$ : $\dfrac{(a+h)^2-a^2}h=2a+h\to2a$, donc $f'(a)=2a$. Tangente en $1$ : $y=1+2(x-1)=2x-1$.
+	\end{exemple}
+	
+	\begin{exemple}[Non-dérivabilité]
+		$f(x)=\abs x$ en $0$ : $\tau_0(x)=\dfrac{\abs x}x$ vaut $1$ si $x>0$ et $-1$ si $x<0$.
+		Les dérivées à droite ($1$) et à gauche ($-1$) existent mais diffèrent : $f$ n'est pas dérivable en $0$
+		(point anguleux). De même $\sqrt x$ en $0$ : $\tau_0(x)=1/\sqrt x\to+\infty$, tangente verticale.
+	\end{exemple}
+	
+	\begin{theoreme}
+		Si $f$ est dérivable en $a$, alors $f$ est continue en $a$.
+	\end{theoreme}
+	\begin{proof}
+		$f(x)-f(a)=\tau_a(x)\,(x-a)\to f'(a)\cdot0=0$.
+	\end{proof}
+	
+	\subsection{Règles de calcul}
+	
+	\begin{theoreme}
+		Si $u,v$ sont dérivables, alors
+		\[
+		(u+v)'=u'+v',\quad (\lambda u)'=\lambda u',\quad (uv)'=u'v+uv',\quad
+		\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\ (v\ne0),\quad (g\circ u)'=u'\,(g'\circ u).
+		\]
+	\end{theoreme}
+	\begin{proof}[Preuve du produit]
+		$\dfrac{u(x)v(x)-u(a)v(a)}{x-a}=\dfrac{u(x)-u(a)}{x-a}\,v(x)+u(a)\,\dfrac{v(x)-v(a)}{x-a}\to u'(a)v(a)+u(a)v'(a)$,
+		car $v$ est continue en $a$.
+	\end{proof}
+	
+	\paragraph{Dérivées usuelles.}
+	\begin{center}
+		\begin{tabular}{@{}ll@{\qquad}ll@{}}
+			\toprule
+			$f(x)$ & $f'(x)$ & $f(x)$ & $f'(x)$ \\
+			\midrule
+			$c$ & $0$ & $\ln\abs x$ & $1/x$ \\
+			$x^\alpha$ & $\alpha x^{\alpha-1}$ & $\sin x$ & $\cos x$ \\
+			$e^x$ & $e^x$ & $\cos x$ & $-\sin x$ \\
+			$a^x$ & $a^x\ln a$ & $\tan x$ & $1+\tan^2x=\dfrac1{\cos^2x}$ \\
+			$\ln x$ & $1/x$ & $e^{u}$ & $u'e^{u}$ \\
+			$\sqrt x$ & $\dfrac1{2\sqrt x}$ & $\ln u$ & $u'/u$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\begin{exemple}
+		(a) $f(x)=x^2e^{-x}$ : $f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}$.
+		
+		(b) $g(x)=\ln(1+x^2)$ : $g'(x)=\dfrac{2x}{1+x^2}$.
+		
+		(c) $h(x)=e^{-x^2/2}$ : $h'(x)=-x\,e^{-x^2/2}$ (courbe en cloche).
+	\end{exemple}
+	
+	\subsection{Dérivées successives}
+	$f''=(f')'$, $f^{(n)}=(f^{(n-1)})'$. On dit que $f$ est de \emph{classe $\mathcal C^n$} si $f^{(n)}$ existe et est continue.
+	Exemples : $(e^{ax})^{(n)}=a^ne^{ax}$ ; $\sin^{(n)}x=\sin\!\left(x+\frac{n\pi}2\right)$.
+	
+	\section{Fonctions usuelles}
+	
+	\subsection{Fonctions puissances}
+	
+	\begin{definition}[Fonction puissance]
+		Soit $\alpha\in\mathbb{R}$. On appelle \emph{fonction puissance d'exposant $\alpha$} la fonction
+		\[
+		f_\alpha : x\mapsto x^\alpha
+		\]
+		définie sur un intervalle $I_\alpha\subset\mathbb{R}$ qui dépend de $\alpha$.
+	\end{definition}
+	
+	\subsubsection{Cas particuliers importants}
+	
+	\begin{itemize}
+		\item Si $\alpha=n\in\mathbb{N}$, alors $f_n(x)=x^n$ est définie sur $\mathbb{R}$ et est un polynôme.
+		\item Si $\alpha=-n$ avec $n\in\mathbb{N}^*$, alors $f_{-n}(x)=\dfrac{1}{x^n}$ est définie sur $\mathbb{R}^*$.
+		\item Si $\alpha=\dfrac{1}{n}$ avec $n\in\mathbb{N}^*$, alors $f_{1/n}(x)=\sqrt[n]{x}$ est définie sur
+		$[0,+\infty[$ si $n$ est pair, et sur $\mathbb{R}$ si $n$ est impair.
+	\end{itemize}
+	
+	\begin{proposition}[Propriétés algébriques]
+		Pour tous $x,y>0$ et tous $\alpha,\beta\in\mathbb{R}$, on a :
+		\begin{align*}
+			x^{\alpha+\beta} &= x^\alpha\cdot x^\beta, &
+			(x^\alpha)^\beta &= x^{\alpha\beta}, \\
+			(xy)^\alpha &= x^\alpha y^\alpha, &
+			x^{-\alpha} &= \dfrac{1}{x^\alpha}.
+		\end{align*}
+	\end{proposition}
+	
+	\begin{proposition}[Dérivabilité]
+		Soit $\alpha\in\mathbb{R}$. La fonction $f_\alpha$ est dérivable sur $]0,+\infty[$ et
+		\[
+		f_\alpha'(x)=\alpha x^{\alpha-1}.
+		\]
+		De plus, si $\alpha>0$, $f_\alpha$ se prolonge par continuité en $0$ en posant $f_\alpha(0)=0$, et elle est
+		dérivable en $0$ si et seulement si $\alpha\geq 1$.
+	\end{proposition}
+	
+	\begin{exemple}
+		\begin{itemize}
+			\item $f(x)=\sqrt{x}=x^{1/2}$ : $f'(x)=\dfrac{1}{2\sqrt{x}}$ pour $x>0$.
+			\item $f(x)=\dfrac{1}{x^2}=x^{-2}$ : $f'(x)=-2x^{-3}=-\dfrac{2}{x^3}$.
+		\end{itemize}
+	\end{exemple}
+	
+	\subsection{La fonction exponentielle}
+	
+	\begin{definition}[Fonction exponentielle]
+		Il existe une unique fonction $f:\mathbb{R}\to\mathbb{R}$ dérivable vérifiant
+		\[
+		f'=f\quad\text{et}\quad f(0)=1.
+		\]
+		Cette fonction est appelée \emph{fonction exponentielle} et notée $\exp$ ou $x\mapsto e^x$.
+	\end{definition}
+	
+	\begin{theoreme}[Propriétés fondamentales]
+		La fonction exponentielle vérifie :
+		\begin{enumerate}[label=\arabic*.]
+			\item $\forall x,y\in\mathbb{R},\quad e^{x+y}=e^x e^y$ (équation fonctionnelle).
+			\item $\forall x\in\mathbb{R},\quad e^x>0$.
+			\item $\lim_{x\to+\infty}e^x=+\infty$ et $\lim_{x\to-\infty}e^x=0$.
+			\item $e^x$ est strictement croissante sur $\mathbb{R}$.
+			\item $\forall n\in\mathbb{N},\quad e^x=\sum_{k=0}^n\dfrac{x^k}{k!}+o(x^n)$ quand $x\to 0$.
+		\end{enumerate}
+	\end{theoreme}
+	
+	\begin{proposition}[Dérivée et primitive]
+		\[
+		\frac{d}{dx}e^x = e^x,\qquad
+		\int e^x\,dx = e^x+C.
+		\]
+	\end{proposition}
+	
+	\begin{remarque}
+		On définit le nombre $e$ par $e=\exp(1)$. On a $e\approx 2{,}71828$.
+	\end{remarque}
+	
+	\begin{exemple}
+		Résoudre l'équation $e^{2x}-3e^x+2=0$.
+		
+		On pose $u=e^x>0$. L'équation devient $u^2-3u+2=0$, soit $(u-1)(u-2)=0$.
+		Donc $e^x=1$ ou $e^x=2$, d'où $x=0$ ou $x=\ln 2$.
+	\end{exemple}
+	
+	\subsection{La fonction logarithme népérien}
+	
+	\begin{definition}
+		La fonction $\ln$ (logarithme népérien) est la bijection réciproque de $\exp$ :
+		\[
+		\ln:\ ]0,+\infty[\ \to\mathbb{R},\qquad
+		\ln\circ\exp=\mathrm{id}_{\mathbb{R}},\qquad
+		\exp\circ\ln=\mathrm{id}_{]0,+\infty[}.
+		\]
+	\end{definition}
+	
+	\begin{theoreme}[Propriétés du logarithme]
+		\begin{enumerate}[label=\arabic*.]
+			\item $\forall x,y>0,\quad \ln(xy)=\ln x+\ln y$.
+			\item $\forall x>0,\ \forall\alpha\in\mathbb{R},\quad \ln(x^\alpha)=\alpha\ln x$.
+			\item $\lim_{x\to 0^+} \ln x=-\infty$ et $\lim_{x\to+\infty}\ln x=+\infty$.
+			\item $\ln$ est strictement croissante et concave sur $]0,+\infty[$.
+			\item $\dfrac{d}{dx}\ln x=\dfrac{1}{x}$ pour $x>0$.
+		\end{enumerate}
+	\end{theoreme}
+	
+	\begin{proposition}[Changement de base]
+		Pour tout $a>0$, $a\neq 1$, on définit $\log_a x=\dfrac{\ln x}{\ln a}$. En particulier :
+		\[
+		\log_{10}x=\dfrac{\ln x}{\ln 10},\qquad
+		\log_2 x=\dfrac{\ln x}{\ln 2}.
+		\]
+	\end{proposition}
+	
+	\begin{exemple}[Limites classiques]
+		\[
+		\lim_{x\to 0}\dfrac{\ln(1+x)}{x}=1,\qquad
+		\lim_{x\to+\infty}\dfrac{\ln x}{x}=0,\qquad
+		\lim_{x\to 0^+}x^\alpha\ln x=0\quad(\alpha>0).
+		\]
+	\end{exemple}
+	
+	\subsection{Fonctions trigonométriques}
+	
+	\subsubsection{Fonctions sinus et cosinus}
+	
+	\begin{definition}
+		Les fonctions $\sin$ et $\cos$ sont les solutions du système différentiel
+		\[
+		\begin{cases}
+			y''+y=0,\\
+			\cos(0)=1,\quad\sin(0)=0,\quad\cos'(0)=0,\quad\sin'(0)=1.
+		\end{cases}
+		\]
+		Elles sont définies et $C^\infty$ sur $\mathbb{R}$, $2\pi$-périodiques.
+	\end{definition}
+	
+	\begin{proposition}[Formules fondamentales]
+		\begin{align*}
+			\cos^2 x+\sin^2 x &= 1,\\
+			\cos(x+y)&=\cos x\cos y-\sin x\sin y,\\
+			\sin(x+y)&=\sin x\cos y+\cos x\sin y,\\
+			\cos(2x)&=\cos^2 x-\sin^2 x=2\cos^2 x-1=1-2\sin^2 x,\\
+			\sin(2x)&=2\sin x\cos x.
+		\end{align*}
+	\end{proposition}
+	
+	\begin{proposition}
+		\[
+		\frac{d}{dx}\sin x=\cos x,\qquad
+		\frac{d}{dx}\cos x=-\sin x.
+		\]
+	\end{proposition}
+	
+	\subsubsection{Fonctions tangente et cotangente}
+	
+	\begin{definition}
+		\[
+		\tan x=\dfrac{\sin x}{\cos x}\quad\text{sur }\mathbb{R}\setminus\Bigl\{\dfrac{\pi}{2}+k\pi,\,k\in\mathbb{Z}\Bigr\},
+		\]
+		\[
+		\cot x=\dfrac{\cos x}{\sin x}\quad\text{sur }\mathbb{R}\setminus\{k\pi,\,k\in\mathbb{Z}\}.
+		\]
+	\end{definition}
+	
+	\begin{proposition}
+		\[
+		1+\tan^2 x=\dfrac{1}{\cos^2 x},\qquad
+		\frac{d}{dx}\tan x=1+\tan^2 x=\dfrac{1}{\cos^2 x}.
+		\]
+	\end{proposition}
+	
+	\subsection{Fonctions trigonométriques réciproques}
+	
+	\begin{definition}
+		\begin{itemize}
+			\item $\arcsin:[-1,1]\to\bigl[-\frac{\pi}{2},\frac{\pi}{2}\bigr]$ est la bijection réciproque de $\sin$
+			restreinte à $\bigl[-\frac{\pi}{2},\frac{\pi}{2}\bigr]$.
+			\item $\arccos:[-1,1]\to[0,\pi]$ est la bijection réciproque de $\cos$ restreinte à $[0,\pi]$.
+			\item $\arctan:\mathbb{R}\to\bigl(-\frac{\pi}{2},\frac{\pi}{2}\bigr)$ est la bijection réciproque de $\tan$
+			restreinte à $\bigl(-\frac{\pi}{2},\frac{\pi}{2}\bigr)$.
+		\end{itemize}
+	\end{definition}
+	
+	\begin{proposition}[Dérivées]
+		\begin{align*}
+			(\arcsin x)'&=\dfrac{1}{\sqrt{1-x^2}},\quad x\in]-1,1[,\\
+			(\arccos x)'&=-\dfrac{1}{\sqrt{1-x^2}},\quad x\in]-1,1[,\\
+			(\arctan x)'&=\dfrac{1}{1+x^2},\quad x\in\mathbb{R}.
+		\end{align*}
+	\end{proposition}
+	
+	\begin{remarque}
+		On a la relation importante :
+		\[
+		\arcsin x+\arccos x=\dfrac{\pi}{2},\qquad\forall x\in[-1,1].
+		\]
+	\end{remarque}
+	
+	\subsection{Fonctions hyperboliques}
+	
+	\begin{definition}
+		On définit les fonctions hyperboliques par
+		\begin{align*}
+			\cosh x&=\dfrac{e^x+e^{-x}}{2},\\
+			\sinh x&=\dfrac{e^x-e^{-x}}{2},\\
+			\tanh x&=\dfrac{\sinh x}{\cosh x}=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}.
+		\end{align*}
+	\end{definition}
+	
+	\begin{proposition}
+		\begin{align*}
+			\cosh^2 x-\sinh^2 x&=1,\\
+			\sinh(x+y)&=\sinh x\cosh y+\cosh x\sinh y,\\
+			\cosh(x+y)&=\cosh x\cosh y+\sinh x\sinh y,\\
+			(\sinh x)'&=\cosh x,\qquad(\cosh x)'=\sinh x,\\
+			(\tanh x)'&=1-\tanh^2 x=\dfrac{1}{\cosh^2 x}.
+		\end{align*}
+	\end{proposition}
+	
+	\begin{remarque}
+		Les fonctions hyperboliques jouent un rôle analogue aux fonctions trigonométriques, mais pour l'hyperbole
+		d'équation $x^2-y^2=1$ (au lieu du cercle $x^2+y^2=1$).
+	\end{remarque}
+	
+	\section{Étude globale des fonctions dérivables}\label{sec:etude}
+	
+	\subsection{Théorèmes de Rolle et des accroissements finis}
+	
+	\begin{theoreme}[Rolle]
+		Si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et $f(a)=f(b)$, il existe $c\in]a,b[$ tel que
+		$f'(c)=0$.
+	\end{theoreme}
+	\begin{proof}
+		D'après le théorème d'image d'un segment, $f$ atteint un minimum $m$ et un maximum $M$ sur $[a,b]$.
+		Si $m=M$, $f$ est constante et $f'=0$. Sinon, l'un des extremums est atteint en un point $c\in]a,b[$
+		(car $f(a)=f(b)$). En $c$, $\tau_c(x)\le0$ pour $x>c$ et $\ge0$ pour $x<c$ (cas d'un maximum), donc
+		$f'(c)=0$ (limites à droite et à gauche).
+	\end{proof}
+	
+	\begin{theoreme}[Accroissements finis]
+		Si $f$ est continue sur $[a,b]$ et dérivable sur $]a,b[$, il existe $c\in]a,b[$ tel que
+		\[
+		f(b)-f(a)=f'(c)\,(b-a).
+		\]
+	\end{theoreme}
+	\begin{proof}
+		On applique Rolle à $g(x)=f(x)-f(a)-\dfrac{f(b)-f(a)}{b-a}(x-a)$, qui vérifie $g(a)=g(b)=0$.
+	\end{proof}
+	
+	Interprétation : il existe un point où la tangente est parallèle à la corde ; la vitesse moyenne est atteinte
+	à un instant.
+	
+	\begin{corollaire}[Inégalité des accroissements finis]
+		Si $\abs{f'}\le M$ sur un intervalle $I$, alors $\abs{f(x)-f(y)}\le M\abs{x-y}$ pour tous $x,y\in I$.
+	\end{corollaire}
+	
+	\begin{theoreme}[Dérivée et monotonie]
+		Soit $f$ dérivable sur un intervalle $I$. Alors
+		$f$ est croissante sur $I\iff f'\ge0$ sur $I$ ; $f$ est constante sur $I\iff f'=0$ ; si $f'>0$ sur $I$
+		(sauf en un nombre fini de points), $f$ est strictement croissante.
+	\end{theoreme}
+	\begin{proof}[Preuve de $f'\ge0\Rightarrow$ croissante]
+		Soient $x<y$ dans $I$. Par les accroissements finis, $f(y)-f(x)=f'(c)(y-x)\ge0$.
+	\end{proof}
+	
+	\begin{exemple}
+		$e^x\ge1+x$ pour tout $x$ : posons $g(x)=e^x-1-x$ ; $g'(x)=e^x-1$, négative sur $]-\infty,0]$,
+		positive sur $[0,+\infty[$ ; $g$ a un minimum $g(0)=0$, donc $g\ge0$.
+	\end{exemple}
+	
+	\subsection{Extremums}
+	
+	\begin{definition}
+		$f$ admet un \emph{maximum local} en $a$ s'il existe un voisinage de $a$ sur lequel $f\le f(a)$
+		(minimum local : $f\ge f(a)$). Un \emph{extremum global} est un extremum sur tout $D_f$.
+	\end{definition}
+	
+	\begin{theoreme}[Condition nécessaire]
+		Si $f$ est dérivable en $a$ \emph{intérieur} à $D_f$ et admet un extremum local en $a$, alors $f'(a)=0$.
+	\end{theoreme}
+	
+	\subsection{Convexité et points d'inflexion}
+	
+	\begin{definition}
+		$f$ est \emph{convexe} sur $I$ si son graphe est situé au-dessus de chacune de ses tangentes, de façon
+		équivalente si $f'$ est croissante ; \emph{concave} si le graphe est en dessous (si $f'$ est décroissante).
+		Un \emph{point d'inflexion} est un point où la convexité change : la courbe traverse sa tangente.
+	\end{definition}
+	
+	\begin{theoreme}
+		Si $f$ est deux fois dérivable : $f$ convexe $\iff f''\ge0$ ; $f$ concave $\iff f''\le0$ ;
+		$a$ est point d'inflexion si $f''$ s'annule en $a$ \emph{en changeant de signe}.
+	\end{theoreme}
+	
+	\subsection{Méthode d'étude complète}
+	
+	\begin{methode}
+		\begin{enumerate}
+			\item Domaine de définition ; parité, périodicité éventuelles.
+			\item Limites aux bornes du domaine ; asymptotes.
+			\item Calcul de $f'$, étude de son signe ; tableau de variations (avec limites et valeurs aux extremums).
+			\item Calcul de $f''$, étude de sa convexité, points d'inflexion.
+			\item Tangentes remarquables ; points d'intersection avec les axes.
+			\item Tracé soigné.
+		\end{enumerate}
+	\end{methode}
+	
+	\begin{exemple}[Étude de $f(x)=xe^{-x}$]\label{c2:etude1}
+		\emph{1. Domaine.} $D_f=\R$. Ni paire ni impaire.
+		
+		\emph{2. Limites.} $\lim_{x\to-\infty}xe^{-x}=-\infty$ (produit de deux termes qui tendent vers $-\infty$ et $+\infty$).
+		$\lim_{x\to+\infty}xe^{-x}=\lim\dfrac x{e^x}=0$ par croissances comparées : asymptote horizontale $y=0$ en $+\infty$.
+		En $-\infty$, $f(x)/x=e^{-x}\to+\infty$ : branche parabolique, pas d'asymptote.
+		
+		\emph{3. Dérivée.} $f'(x)=e^{-x}-xe^{-x}=(1-x)e^{-x}$, du signe de $1-x$.
+		
+		\begin{center}
+			\begin{tabular}{c|ccccc}
+				$x$ & $-\infty$ & & $1$ & & $+\infty$ \\ \hline
+				$f'(x)$ & & $+$ & $0$ & $-$ & \\ \hline
+				$f(x)$ & $-\infty$ & $\nearrow$ & $\dfrac1e$ & $\searrow$ & $0$
+			\end{tabular}
+		\end{center}
+		
+		Maximum global $f(1)=1/e\approx0{,}37$.
+		
+		\emph{4. Convexité.} $f''(x)=-e^{-x}-(1-x)e^{-x}=(x-2)e^{-x}$ : concave sur $]-\infty,2]$,
+		convexe sur $[2,+\infty[$ ; point d'inflexion en $x=2$, $f(2)=2/e^2\approx0{,}27$.
+		
+		\emph{5. Tracé.}
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[width=10cm,height=6cm,xmin=-1.5,xmax=7,ymin=-1.2,ymax=0.6,
+					axis lines=middle,grid=major,grid style={gray!30},
+					xlabel={$x$},ylabel={$y$}]
+					\addplot[blue,thick,domain=-1.5:7,samples=100]{x*exp(-x)};
+					\addplot[only marks,mark=*,red] coordinates {(1,0.3679)(2,0.2707)};
+					\node[red,above] at (axis cs:1,0.37) {max};
+					\node[red,right] at (axis cs:2,0.27) {inflexion};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	
+	\begin{exemple}[Fonction rationnelle]\label{c2:etude2}
+		Reprenons $f(x)=\dfrac{x^2+1}{x-1}=x+1+\dfrac2{x-1}$ (exemple~\ref{c2:asympt}).
+		$f'(x)=1-\dfrac2{(x-1)^2}=\dfrac{(x-1)^2-2}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}$,
+		dont les racines sont $1\pm\sqrt2$. Donc $f'>0$ pour $x<1-\sqrt2$ ou $x>1+\sqrt2$, $f'<0$ entre ces valeurs
+		(sauf $x=1$). Maximum local $f(1-\sqrt2)=2-2\sqrt2\approx-0{,}83$ ; minimum local
+		$f(1+\sqrt2)=2+2\sqrt2\approx4{,}83$.
+		\[
+		f''(x)=\frac4{(x-1)^3}
+		\]
+		n'est jamais nulle : pas d'inflexion ; concave pour $x<1$, convexe pour $x>1$.
+	\end{exemple}
+	
+	\chapter{Intégrales}
+	
+	\section{Primitives}
+	
+	\begin{definition}[Primitive]
+		Soit $f$ définie sur un intervalle $I$. Une \emph{primitive} de $f$ sur $I$ est une fonction $F$ dérivable
+		sur $I$ telle que $F'(x)=f(x)$ pour tout $x\in I$.
+	\end{definition}
+	
+	\begin{theoreme}[Ensemble des primitives]\label{c3:prim}
+		Si $F$ est une primitive de $f$ sur l'intervalle $I$, les primitives de $f$ sur $I$ sont exactement les
+		fonctions $F+C$, $C\in\R$.
+	\end{theoreme}
+	\begin{proof}
+		Si $G$ est une autre primitive, $(G-F)'=0$ sur l'intervalle $I$, donc $G-F$ est constante (théorème des
+		accroissements finis). Réciproquement $(F+C)'=f$.
+	\end{proof}
+	
+	\begin{remarque}
+		L'hypothèse « intervalle » est essentielle : sur $\R^*$, $x\mapsto\ln\abs x+C_1$ ($x>0$) et
+		$\ln\abs x+C_2$ ($x<0$) sont primitives de $1/x$ avec des constantes \emph{différentes} sur chaque intervalle.
+	\end{remarque}
+	
+	\begin{theoreme}[Existence, admis]
+		Toute fonction continue sur un intervalle $I$ admet des primitives sur $I$ ; pour $a\in I$, la fonction
+		$x\mapsto\int_a^xf(t)\,dt$ est l'unique primitive de $f$ qui s'annule en $a$.
+	\end{theoreme}
+	
+	\textbf{Notation.} $\displaystyle\int f(x)\,dx$ désigne l'ensemble des primitives de $f$
+	(« intégrale indéfinie ») : $\displaystyle\int f(x)\,dx=F(x)+C$.
+	
+	\subsection{Primitives usuelles}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{@{}ll@{\qquad}ll@{}}
+			\toprule
+			$f(x)$ & Primitive & $f(x)$ & Primitive \\
+			\midrule
+			$x^\alpha$ ($\alpha\ne-1$) & $\dfrac{x^{\alpha+1}}{\alpha+1}$ & $\cos x$ & $\sin x$ \\
+			$\dfrac1x$ & $\ln\abs x$ & $\sin x$ & $-\cos x$ \\
+			$e^{x}$ & $e^{x}$ & $\dfrac1{\cos^2x}$ & $\tan x$ \\
+			$e^{ax}$ ($a\neq0$) & $\dfrac{e^{ax}}a$ & $\dfrac1{1+x^2}$ & $\arctan x$ \\
+			$a^x$ & $\dfrac{a^x}{\ln a}$ & $\dfrac1{\sqrt{1-x^2}}$ & $\arcsin x$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\subsection{Linéarité et formes composées}
+	Si $F,G$ sont primitives de $f,g$ : $F+G$ primitive de $f+g$ et $\lambda F$ primitive de $\lambda f$.
+	En lisant à l'envers les formules de dérivation des fonctions composées (chapitre~2) :
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{@{}ll@{}}
+			\toprule
+			Forme & Primitive \\
+			\midrule
+			$u'u^\alpha$ ($\alpha\neq-1$) & $\dfrac{u^{\alpha+1}}{\alpha+1}$ \\
+			$\dfrac{u'}{u}$ & $\ln\abs u$ \\
+			$u'e^{u}$ & $e^{u}$ \\
+			$u'\cos u$ & $\sin u$ \\
+			$u'\sin u$ & $-\cos u$ \\
+			$\dfrac{u'}{1+u^2}$ & $\arctan u$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\begin{exemple}\label{c3:ex1}
+		Déterminer (a) $\displaystyle\int(3x^2-4x+1)\,dx$ ; (b) $\displaystyle\int\dfrac{2x}{x^2+1}\,dx$ ;
+		(c) $\displaystyle\int x\,e^{x^2}\,dx$ ; (d) $\displaystyle\int\sin^3x\cos x\,dx$ ;
+		(e) $\displaystyle\int\dfrac{1}{3x+2}\,dx$.
+		
+		\emph{Résolution.}
+		(a) $x^3-2x^2+x+C$.
+		
+		(b) forme $u'/u$ avec $u=x^2+1>0$ : $\ln(x^2+1)+C$.
+		
+		(c) $xe^{x^2}=\frac12(2x)e^{x^2}$ : $\frac12e^{x^2}+C$.
+		
+		(d) forme $u'u^3$ avec $u=\sin x$ : $\frac{\sin^4x}4+C$.
+		
+		(e) $\frac13\cdot\frac{3}{3x+2}$ : $\frac13\ln\abs{3x+2}+C$.
+	\end{exemple}
+	
+	\section{Intégrale définie}
+	
+	\subsection{Définition et théorème fondamental}
+	
+	Soit $f$ continue sur $[a,b]$. Pour définir l'aire sous la courbe, on encadre $f$ par des fonctions en
+	escalier (sommes de Riemann) : si $a=x_0<x_1<\dots<x_n=b$ est une subdivision, les sommes
+	$s=\sum m_i(x_i-x_{i-1})$ et $S=\sum M_i(x_i-x_{i-1})$, avec $m_i=\min_{[x_{i-1},x_i]}f$ et
+	$M_i=\max_{[x_{i-1},x_i]}f$, encadrent l'aire cherchée. Lorsque le pas de la subdivision tend vers $0$,
+	$s$ et $S$ tendent vers une même limite, notée $\displaystyle\int_a^bf(x)\,dx$ (existence admise pour $f$ continue).
+	
+	\begin{definition}[Intégrale]
+		Pour $f$ continue sur $[a,b]$, $\displaystyle\int_a^bf(x)\,dx$ est la limite commune des sommes de Riemann ;
+		on pose $\displaystyle\int_b^af=-\int_a^bf$ et $\displaystyle\int_a^af=0$.
+	\end{definition}
+	
+	\begin{theoreme}[Théorème fondamental de l'analyse]\label{c3:tf}
+		Soit $f$ continue sur un intervalle $I$ et $a\in I$.
+		\begin{enumerate}[label=\arabic*)]
+			\item La fonction $G(x)=\displaystyle\int_a^xf(t)\,dt$ est dérivable sur $I$ et $G'=f$.
+			\item Pour toute primitive $F$ de $f$ : $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)=\bigl[F(x)\bigr]_a^b$.
+		\end{enumerate}
+	\end{theoreme}
+	\begin{proof}
+		1) Pour $h\ne0$ petit : $\displaystyle\dfrac{G(x+h)-G(x)}h=\dfrac1h\int_x^{x+h}f(t)\,dt$. Comme $f$ est
+		continue en $x$, pour $\eps>0$ il existe $\delta$ tel que $\displaystyle\abs{f(t)-f(x)}\le\eps$ si
+		$\abs{t-x}\le\delta$. Pour $\abs h\le\delta$ :
+		$\displaystyle\abs{\dfrac1h\int_x^{x+h}f-f(x)}=\abs{\dfrac1h\int_x^{x+h}(f(t)-f(x))\,dt}\le\eps$.
+		Donc $G'(x)=f(x)$.
+		
+		2) $G$ est une primitive qui s'annule en $a$ ; toute primitive $F$ s'écrit $G+C$ (théorème~\ref{c3:prim}),
+		donc $\displaystyle F(b)-F(a)=G(b)-G(a)=\int_a^bf$.
+	\end{proof}
+	
+	\subsection{Propriétés}
+	
+	\begin{theoreme}
+		Soient $f,g$ continues sur $[a,b]$ et $\lambda\in\R$.
+		\begin{enumerate}[label=\alph*)]
+			\item \emph{Linéarité} : $\displaystyle\int_a^b(\lambda f+g)=\lambda\int_a^bf+\int_a^bg$.
+			\item \emph{Relation de Chasles} : $\displaystyle\int_a^bf=\int_a^cf+\int_c^bf$ pour tout $c$.
+			\item \emph{Positivité} : si $a\le b$ et $f\ge0$ sur $[a,b]$, alors $\displaystyle\int_a^bf\ge0$.
+			\item \emph{Croissance} : si $a\le b$ et $f\le g$, alors $\displaystyle\int_a^bf\le\int_a^bg$.
+			\item \emph{Inégalité triangulaire} : si $a\le b$,
+			$\displaystyle\abs{\int_a^bf}\le\int_a^b\abs f$.
+			\item \emph{Valeur moyenne} : $\displaystyle\mu=\dfrac1{b-a}\int_a^bf$ vérifie
+			$\min f\le\mu\le\max f$ et il existe $c\in[a,b]$ tel que $f(c)=\mu$.
+		\end{enumerate}
+	\end{theoreme}
+	\begin{proof}[Preuve de c) et d)]
+		c) Si $F'=f\ge0$, $F$ est croissante, donc $F(b)-F(a)\ge0$. d) Appliquer c) à $g-f\ge0$ et la linéarité.
+	\end{proof}
+	
+	\begin{theoreme}[Parité, périodicité]
+		Pour $f$ continue : si $f$ est impaire, $\displaystyle\int_{-a}^af=0$ ; si $f$ est paire,
+		$\displaystyle\int_{-a}^af=2\int_0^af$ ; si $f$ est $T$-périodique, $\displaystyle\int_a^{a+T}f$
+		ne dépend pas de $a$.
+	\end{theoreme}
+	
+	\subsection{Calcul d'aires}
+	Si $f\ge0$ sur $[a,b]$, l'aire du domaine délimité par $\mathcal C_f$, l'axe $Ox$ et les droites $x=a$,
+	$x=b$ est $\displaystyle\int_a^bf$. Si $f$ change de signe, l'intégrale est une aire \emph{algébrique} ;
+	l'aire géométrique est $\displaystyle\int_a^b\abs f$. Entre deux courbes $f\ge g$ :
+	$\displaystyle\int_a^b(f-g)$.
+	
+	\begin{exemple}\label{c3:aire}
+		Calculer $\displaystyle\int_0^2(x^2+1)\,dx$, l'aire sous $y=\cos x$ sur $[0,\pi/2]$, et l'aire de $\sin$
+		sur $[0,2\pi]$.
+		
+		\emph{Résolution.} $\bigl[\frac{x^3}3+x\bigr]_0^2=\frac83+2=\frac{14}3$.
+		$\displaystyle\int_0^{\pi/2}\cos x\,dx=[\sin x]_0^{\pi/2}=1$.
+		$\displaystyle\int_0^{2\pi}\sin x\,dx=[-\cos x]_0^{2\pi}=0$ : aire algébrique nulle ; l'aire géométrique
+		vaut $2\int_0^\pi\sin x\,dx=2\bigl[-\cos x\bigr]_0^\pi=4$.
+	\end{exemple}
+	
+	\begin{exemple}\label{c3:svt1}
+		Masse de polluant rejetée avec $d(t)=8e^{-t/4}$ kg/h entre $0$ et $12$ h, puis sur un temps illimité.
+		
+		\emph{Résolution.}
+		$\displaystyle\int_0^{12}8e^{-t/4}dt=\bigl[-32e^{-t/4}\bigr]_0^{12}=32(1-e^{-3})\approx30{,}4$ kg.
+		Pour $T\to+\infty$ : $32(1-e^{-T/4})\to32$ kg : la masse totale rejetée est finie et vaut $32$ kg.
+	\end{exemple}
+	
+	\section{Méthodes de calcul}
+	
+	\subsection{Intégration par parties}
+	
+	\begin{theoreme}[IPP]
+		Si $u,v$ sont de classe $\mathcal C^1$ :
+		\[
+		\int_a^bu(x)v'(x)\,dx=\bigl[u(x)v(x)\bigr]_a^b-\int_a^bu'(x)v(x)\,dx ,
+		\qquad\int uv'=uv-\int u'v .
+		\]
+	\end{theoreme}
+	\begin{proof}
+		$(uv)'=u'v+uv'$ ; on intègre entre $a$ et $b$.
+	\end{proof}
+	
+	\begin{methode}
+		On choisit $u$ de sorte que $u'$ soit « plus simple » que $u$ et $v'$ de primitive connue. Règle usuelle
+		(ordre de priorité pour $u$) : logarithme, puis polynôme, puis exponentielle/trigonométrique. Pour
+		$\displaystyle\int P(x)e^{ax}$ ou $\displaystyle\int P(x)\sin ax$, on dérive $P$ ; pour
+		$\displaystyle\int P(x)\ln x$, on dérive $\ln$.
+	\end{methode}
+	
+	\begin{exemple}\label{c3:ipp}
+		(a) $\displaystyle\int_0^1xe^x\,dx$ ; (b) $\displaystyle\int\ln x\,dx$ ;
+		(c) $\displaystyle\int x^2\cos x\,dx$ ; (d) $I=\int e^x\sin x\,dx$.
+		
+		\emph{Résolution.}
+		(a) $u=x$, $v'=e^x$ : $[xe^x]_0^1-\int_0^1e^x=e-(e-1)=1$.
+		
+		(b) $u=\ln x$, $v'=1$ : $x\ln x-\int1\,dx=x\ln x-x+C$ sur $]0,+\infty[$.
+		
+		(c) $u=x^2$, $v'=\cos x$ : $x^2\sin x-\int2x\sin x\,dx$. Seconde IPP : $u=2x$, $v'=\sin x$ :
+		$\displaystyle\int2x\sin x=-2x\cos x+2\sin x$. Donc
+		$\displaystyle\int x^2\cos x=x^2\sin x+2x\cos x-2\sin x+C$.
+		
+		(d) Deux IPP : $I=e^x\sin x-\int e^x\cos x=e^x\sin x-\bigl(e^x\cos x+\int e^x\sin x\bigr)$, soit
+		$I=e^x(\sin x-\cos x)-I$, donc $I=\dfrac{e^x(\sin x-\cos x)}2+C$.
+	\end{exemple}
+	
+	\subsection{Changement de variable}
+	
+	\begin{theoreme}[Changement de variable]
+		Soit $\varphi$ de classe $\mathcal C^1$ sur $[\alpha,\beta]$, $f$ continue sur $\varphi([\alpha,\beta])$.
+		Alors
+		\[
+		\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx=\int_\alpha^\beta f\bigl(\varphi(t)\bigr)\varphi'(t)\,dt .
+		\]
+	\end{theoreme}
+	\begin{proof}
+		Si $F'=f$, $(F\circ\varphi)'=\varphi'\cdot f\circ\varphi$ ; le résultat vient du théorème fondamental.
+	\end{proof}
+	
+	\begin{methode}
+		On pose $x=\varphi(t)$ (ou $t=\psi(x)$), on remplace $dx$ par $\varphi'(t)\,dt$, on \emph{change les bornes}.
+		Pour une primitive, on revient à la variable initiale en fin de calcul ($t=\varphi^{-1}(x)$).
+	\end{methode}
+	
+	\begin{exemple}\label{c3:cv}
+		(a) $\displaystyle\int_0^1\dfrac{x}{\sqrt{1+x^2}}dx$ ; (b) $\displaystyle\int_1^{e}\dfrac{\ln x}{x}dx$ ;
+		(c) $\displaystyle\int_0^1\sqrt{1-x^2}\,dx$ ; (d) $\displaystyle\int\dfrac{dx}{e^x+1}$.
+		
+		\emph{Résolution.}
+		(a) $t=1+x^2$, $dt=2x\,dx$ ; bornes $1\to2$ :
+		$\frac12\int_1^2t^{-1/2}dt=\bigl[\sqrt t\bigr]_1^2=\sqrt2-1$.
+		
+		(b) $t=\ln x$, $dt=dx/x$ ; bornes $0\to1$ : $\displaystyle\int_0^1t\,dt=\frac12$.
+		
+		(c) $x=\sin t$, $t\in[0,\pi/2]$, $dx=\cos t\,dt$, $\sqrt{1-x^2}=\cos t$ ($\ge0$) :
+		$\displaystyle\int_0^{\pi/2}\cos^2t\,dt=\int_0^{\pi/2}\frac{1+\cos2t}2dt=\frac\pi4$
+		(aire d'un quart de disque de rayon $1$).
+		
+		(d) $t=e^x$, $dx=dt/t$ :
+		$\displaystyle\int\dfrac{dt}{t(t+1)}=\int\!\Bigl(\dfrac1t-\dfrac1{t+1}\Bigr)dt=\ln\dfrac t{t+1}$, donc
+		$\displaystyle\int\dfrac{dx}{e^x+1}=\ln\dfrac{e^x}{e^x+1}+C=x-\ln(e^x+1)+C$.
+	\end{exemple}
+	
+	\subsection{Fractions rationnelles}
+	Pour $\displaystyle\int\frac{P(x)}{Q(x)}dx$ : (1) si $\deg P\ge\deg Q$, division euclidienne ;
+	(2) décomposition en éléments simples $\frac{A}{x-a}$, $\frac A{(x-a)^k}$, $\frac{Bx+C}{x^2+px+q}$
+	($\Delta<0$) ; (3) primitives : $\frac A{x-a}\to A\ln\abs{x-a}$,
+	$\frac A{(x-a)^k}\to\frac{A}{(1-k)(x-a)^{k-1}}$, et pour le trinôme on écrit
+	$x^2+px+q=(x+\tfrac p2)^2+\omega^2$, d'où $\ln$ et $\arctan$.
+	
+	\begin{exemple}\label{c3:frac}
+		(a) $\displaystyle\int\dfrac{3x+5}{x^2-x-2}dx$ ; (b) $\displaystyle\int\dfrac{dx}{x^2+2x+5}$.
+		
+		\emph{Résolution.}
+		(a) $x^2-x-2=(x-2)(x+1)$ ; $\dfrac{3x+5}{(x-2)(x+1)}=\dfrac a{x-2}+\dfrac b{x+1}$, avec $a=\dfrac{11}3$
+		(en $x=2$) et $b=\dfrac{2}{-3}=-\dfrac23$ (en $x=-1$). Donc
+		$\frac{11}3\ln\abs{x-2}-\frac23\ln\abs{x+1}+C$.
+		
+		(b) $x^2+2x+5=(x+1)^2+4$ :
+		$\displaystyle\int\dfrac{dx}{(x+1)^2+4}=\dfrac12\arctan\dfrac{x+1}2+C$.
+	\end{exemple}
+	
+	\chapter{Équations différentielles}
+	
+	\section{Généralités}
+	
+	\begin{definition}
+		Une \emph{équation différentielle d'ordre $n$} est une équation qui relie une fonction inconnue $y$ de la
+		variable $x$ et ses dérivées jusqu'à l'ordre $n$ : $F\bigl(x,y,y',\dots,y^{(n)}\bigr)=0$.
+		Une \emph{solution} sur un intervalle $I$ est une fonction $n$ fois dérivable sur $I$ qui la vérifie pour
+		tout $x\in I$. Résoudre l'équation, c'est trouver \emph{toutes} ses solutions (solution générale).
+	\end{definition}
+	
+	\begin{definition}
+		Une équation est \emph{linéaire} si elle s'écrit
+		$a_n(x)y^{(n)}+\dots+a_1(x)y'+a_0(x)y=g(x)$ ; le terme $g$ est le \emph{second membre}.
+		Elle est \emph{homogène} (ou sans second membre) si $g=0$. À l'équation $(E)$ on associe l'\emph{équation
+			homogène} $(E_0)$ obtenue en posant $g=0$.
+	\end{definition}
+	
+	\begin{definition}[Problème de Cauchy]
+		Un \emph{problème de Cauchy} est une équation différentielle d'ordre $n$ accompagnée de $n$
+		\emph{conditions initiales} $y(x_0)=y_0$, $y'(x_0)=y_1$, \dots, qui sélectionnent une solution
+		particulière.
+	\end{definition}
+	
+	\begin{theoreme}[Structure des solutions d'une équation linéaire]\label{c4:struct}
+		Soit $(E)$ linéaire avec second membre et $(E_0)$ l'équation homogène associée.
+		\begin{enumerate}[label=\alph*)]
+			\item Si $y_1,y_2$ sont solutions de $(E_0)$ et $\lambda,\mu\in\R$, alors $\lambda y_1+\mu y_2$ est
+			solution de $(E_0)$ (principe de superposition).
+			\item Si $y_p$ est une solution particulière de $(E)$, les solutions de $(E)$ sont exactement $y_p+y_h$,
+			où $y_h$ parcourt les solutions de $(E_0)$.
+		\end{enumerate}
+	\end{theoreme}
+	\begin{proof}
+		a) découle de la linéarité de la dérivation. b) Si $y$ est solution de $(E)$, $y-y_p$ est solution de
+		$(E_0)$ (par soustraction) ; réciproquement, si $y_h$ résout $(E_0)$, $y_p+y_h$ résout $(E)$.
+	\end{proof}
+	
+	\begin{methode}
+		Pour résoudre une équation linéaire avec second membre : (1) résoudre l'équation homogène ;
+		(2) trouver \emph{une} solution particulière ; (3) additionner ; (4) utiliser les conditions initiales
+		pour déterminer les constantes ; (5) \emph{vérifier}.
+	\end{methode}
+	
+	\section{Équations différentielles du premier ordre}
+	
+	\subsection{Équations à variables séparables}
+	
+	Ce sont les équations de la forme $y'=f(x)\,g(y)$, que l'on écrit $\dfrac{dy}{g(y)}=f(x)\,dx$ puis on
+	intègre chaque membre.
+	
+	\begin{methode}
+		\begin{enumerate}
+			\item Chercher les solutions constantes ($g(y)=0$).
+			\item Pour $g(y)\neq0$, séparer : $\int\frac{dy}{g(y)}=\int f(x)\,dx+C$.
+			\item Expliciter $y$ si possible ; utiliser la condition initiale.
+		\end{enumerate}
+	\end{methode}
+	
+	\begin{exemple}\label{c4:sep1}
+		Résoudre $y'=2xy$, puis $y(0)=3$.
+		
+		\emph{Résolution.} Solution constante : $y=0$. Pour $y\ne0$ : $\dfrac{y'}{y}=2x$, donc
+		$\ln\abs y=x^2+C$, soit $y=\pm e^Ce^{x^2}=Ke^{x^2}$ ($K\ne0$). La solution nulle correspond à $K=0$ :
+		la solution générale est $y=Ke^{x^2}$, $K\in\R$. Avec $y(0)=3$ : $K=3$ et $y(x)=3e^{x^2}$.
+	\end{exemple}
+	
+	\begin{exemple}\label{c4:logi}
+		\emph{Modèle logistique.} Résoudre $N'=rN\left(1-\dfrac NK\right)$, $r,K>0$, $N(0)=N_0\in]0,K[$.
+		
+		\emph{Résolution.} Solutions constantes $N=0$ et $N=K$. Pour $0<N<K$ :
+		$\dfrac{dN}{N(1-N/K)}=r\,dt$. Comme $\dfrac1{N(1-N/K)}=\dfrac1N+\dfrac1{K-N}$ (décomposition en éléments
+		simples), on obtient $\ln N-\ln(K-N)=rt+C$, soit $\dfrac N{K-N}=Ae^{rt}$ ($A>0$). On isole $N$ :
+		\[
+		N(t)=\frac{K}{1+\left(\frac{K}{N_0}-1\right)e^{-rt}} .
+		\]
+		Vérification : $N(0)=N_0$ ; $N(t)\to K$ quand $t\to+\infty$. La capacité d'accueil $K$ est la limite de
+		la population ; la courbe a une inflexion en $N=K/2$ (croissance maximale).
+	\end{exemple}
+	
+	\subsection{Équations linéaires : $y'+a(x)y=b(x)$}
+	
+	\subsubsection*{Équation homogène}
+	\begin{theoreme}
+		Soit $a$ continue sur $I$ et $A$ une primitive de $a$ sur $I$. Les solutions de $y'+a(x)y=0$ sont
+		$y(x)=Ke^{-A(x)}$, $K\in\R$.
+	\end{theoreme}
+	\begin{proof}
+		$y=Ke^{-A}$ est solution : $y'=-aKe^{-A}=-ay$. Réciproquement, si $y'+ay=0$, alors
+		$\bigl(ye^{A}\bigr)'=(y'+ay)e^A=0$, donc $ye^A$ est constante.
+	\end{proof}
+	
+	\subsubsection*{Équation avec second membre}
+	\begin{theoreme}[Facteur intégrant, variation de la constante]
+		Soient $a,b$ continues sur $I$ et $A'=a$. Les solutions de $y'+a(x)y=b(x)$ sont
+		\[
+		y(x)=e^{-A(x)}\Bigl(K+\int b(x)\,e^{A(x)}\,dx\Bigr),\qquad K\in\R .
+		\]
+	\end{theoreme}
+	\begin{proof}
+		On multiplie l'équation par le \emph{facteur intégrant} $e^{A}$ : $\bigl(ye^A\bigr)'=y'e^A+aye^A=be^A$.
+		On intègre : $ye^A=\int be^A+K$.
+	\end{proof}
+	
+	\emph{Variation de la constante.} On cherche $y=K(x)e^{-A(x)}$ : alors $K'(x)e^{-A}=b$, c'est-à-dire
+	$K'=be^{A}$.
+	
+	\begin{methode}
+		Pour $a(x)y'+b(x)y=c(x)$ avec $a$ non nul sur $I$, diviser par $a$. Puis (1) résoudre l'homogène
+		$y_h=Ke^{-A}$ ; (2) chercher une solution particulière (évidente, de même forme que le second membre, ou
+		par variation de la constante) ; (3) $y=y_p+y_h$ ; (4) fixer $K$ par la condition initiale.
+	\end{methode}
+	
+	\begin{exemple}\label{c4:lin1}
+		Résoudre $y'+2y=e^{-x}$, $y(0)=1$.
+		
+		\emph{Résolution.} Homogène : $y_h=Ke^{-2x}$. Solution particulière de la forme $y_p=ce^{-x}$ :
+		$-ce^{-x}+2ce^{-x}=ce^{-x}=e^{-x}$ donc $c=1$. Solution générale : $y=e^{-x}+Ke^{-2x}$.
+		Condition $y(0)=1$ : $1+K=1$, $K=0$. Donc $y(x)=e^{-x}$.
+	\end{exemple}
+	
+	\begin{exemple}\label{c4:lin2}
+		Résoudre $xy'+y=x^2$ sur $]0,+\infty[$ (variation de la constante).
+		
+		\emph{Résolution.} On divise par $x$ : $y'+\dfrac1xy=x$. Homogène : $A=\ln x$, $y_h=K/x$.
+		On pose $y=K(x)/x$ : $K'(x)/x=x$, donc $K'=x^2$, $K=\frac{x^3}3+C$. Solution générale :
+		$y=\dfrac{x^2}3+\dfrac Cx$. Vérification :
+		$xy'+y=x\left(\frac{2x}3-\frac C{x^2}\right)+\frac{x^2}3+\frac Cx=x^2$. \checkmark
+	\end{exemple}
+	
+	\section{Équations du second ordre à coefficients constants}
+	
+	On étudie $ay''+by'+cy=f(x)$, avec $a,b,c\in\R$, $a\ne0$. Le problème de Cauchy associé fixe $y(x_0)$ et
+	$y'(x_0)$ ; il admet une solution unique (admis). Les solutions de l'équation homogène forment un espace de
+	dimension $2$.
+	
+	\subsection{Équation homogène}
+	
+	La fonction $y=e^{rx}$ est solution de $ay''+by'+cy=0$ si et seulement si $ar^2+br+c=0$ : c'est
+	l'\emph{équation caractéristique}. Soit $\Delta=b^2-4ac$.
+	
+	\begin{theoreme}\label{c4:homog}
+		\begin{enumerate}[label=\arabic*)]
+			\item Si $\Delta>0$ (racines réelles $r_1\neq r_2$) : $y=\lambda e^{r_1x}+\mu e^{r_2x}$.
+			\item Si $\Delta=0$ (racine double $r_0$) : $y=(\lambda+\mu x)e^{r_0x}$.
+			\item Si $\Delta<0$ (racines $\alpha\pm i\beta$) :
+			$y=e^{\alpha x}\bigl(\lambda\cos\beta x+\mu\sin\beta x\bigr)$.
+		\end{enumerate}
+		avec $\lambda,\mu\in\R$.
+	\end{theoreme}
+	\begin{proof}[Idée de la preuve]
+		Cas 1 : $e^{r_1x}$ et $e^{r_2x}$ sont solutions et indépendantes. Cas 2 : on vérifie que $xe^{r_0x}$ est
+		solution : $a(2r_0+r_0^2x)+b(1+r_0x)+cx$ multiplié par $e^{r_0x}$ donne
+		$x(ar_0^2+br_0+c)+(2ar_0+b)=0$ car $r_0=-b/(2a)$. Cas 3 : $e^{(\alpha\pm i\beta)x}$ sont solutions
+		complexes ; leurs parties réelle et imaginaire $e^{\alpha x}\cos\beta x$ et $e^{\alpha x}\sin\beta x$ sont
+		solutions réelles indépendantes. Dans chaque cas, on obtient deux solutions indépendantes, qui engendrent
+		l'espace de dimension $2$.
+	\end{proof}
+	
+	\begin{exemple}\label{c4:hom}
+		(a) $y''-3y'+2y=0$ : $r^2-3r+2=0$, racines $1,2$ : $y=\lambda e^x+\mu e^{2x}$.
+		
+		(b) $y''+4y'+4y=0$ : $(r+2)^2=0$ : $y=(\lambda+\mu x)e^{-2x}$.
+		
+		(c) $y''+2y'+5y=0$ : $\Delta=-16$, $r=-1\pm2i$ : $y=e^{-x}(\lambda\cos2x+\mu\sin2x)$.
+		
+		(d) Cauchy : $y''+y=0$, $y(0)=1$, $y'(0)=2$ : $y=\lambda\cos x+\mu\sin x$, $\lambda=1$, $\mu=2$ :
+		$y=\cos x+2\sin x$.
+	\end{exemple}
+	
+	\subsection{Équation avec second membre}
+	
+	D'après le théorème~\ref{c4:struct}, $y=y_p+y_h$. Les solutions particulières se cherchent par la méthode
+	suivante.
+	
+	\begin{methode}[Second membres usuels]
+		\begin{itemize}
+			\item $f(x)=P(x)$, polynôme de degré $d$ : on cherche $y_p=x^mQ(x)$, $\deg Q=d$, avec $m=0$ si $0$
+			n'est pas racine caractéristique, $m=1$ si $0$ est racine simple, $m=2$ si racine double.
+			\item $f(x)=P(x)e^{\gamma x}$ : $y_p=x^mQ(x)e^{\gamma x}$, $\deg Q=\deg P$, avec $m$ = multiplicité de
+			$\gamma$ comme racine caractéristique ($m=0,1,2$).
+			\item $f(x)=P(x)\cos\omega x+R(x)\sin\omega x$ :
+			$y_p=x^m\bigl(Q_1\cos\omega x+Q_2\sin\omega x\bigr)$ avec $m=1$ si $\pm i\omega$ est racine
+			caractéristique (\emph{résonance}), $m=0$ sinon ; $\deg Q_i=\max(\deg P,\deg R)$.
+		\end{itemize}
+		Si $f$ est une somme, on additionne les solutions particulières de chaque terme.
+	\end{methode}
+	
+	\begin{exemple}\label{c4:part1}
+		$y''-3y'+2y=x$. Racines caractéristiques $1,2$ ; $0$ n'est pas racine : $y_p=ax+b$.
+		Alors $-3a+2(ax+b)=x$ donne $a=\frac12$, $b=\frac34$. Solution générale :
+		$y=\frac x2+\frac34+\lambda e^x+\mu e^{2x}$.
+	\end{exemple}
+	
+	\begin{exemple}[Résonance]\label{c4:reson}
+		$y''-3y'+2y=e^{x}$. $1$ est racine simple : $y_p=cxe^x$. $y_p'=c(1+x)e^x$, $y_p''=c(2+x)e^x$ :
+		$c\bigl[(2+x)-3(1+x)+2x\bigr]e^x=-ce^x=e^x$, donc $c=-1$. Solution :
+		$y=-xe^x+\lambda e^x+\mu e^{2x}$.
+	\end{exemple}
+	
+	\begin{exemple}\label{c4:trig}
+		$y''+y=\cos x$ : $\pm i$ est racine caractéristique : $y_p=x(a\cos x+b\sin x)$.
+		$y_p''=-x(a\cos x+b\sin x)+2(-a\sin x+b\cos x)$, donc $y_p''+y_p=2b\cos x-2a\sin x=\cos x$ :
+		$b=\frac12$, $a=0$. $y_p=\frac x2\sin x$ (amplitude croissante). Solution générale :
+		$y=\frac x2\sin x+\lambda\cos x+\mu\sin x$.
+	\end{exemple}
+	
+	\begin{exemple}[Problème complet]\label{c4:cauchy}
+		$y''+2y'+y=e^{-x}+2$, $y(0)=0$, $y'(0)=1$.
+		
+		\emph{Résolution.} Racine caractéristique double $-1$ : $y_h=(\lambda+\mu x)e^{-x}$.
+		Pour $e^{-x}$, $-1$ est racine double : $y_1=cx^2e^{-x}$ ; $y_1''+2y_1'+y_1=2ce^{-x}$ donc $c=\frac12$.
+		Pour $2$ : $y_2=2$. Donc $y=\left(\lambda+\mu x+\frac{x^2}2\right)e^{-x}+2$.
+		$y(0)=\lambda+2=0\Rightarrow\lambda=-2$.
+		$y'(x)=\left(\mu+x-\lambda-\mu x-\frac{x^2}2\right)e^{-x}$,
+		$y'(0)=\mu-\lambda=\mu+2=1\Rightarrow\mu=-1$. Solution :
+		$y(x)=\left(\frac{x^2}2-x-2\right)e^{-x}+2$.
+	\end{exemple}
+	
+	
+	\chapter{Développements limités}
+	
+	\section{Étude locale des fonctions}
+	
+	\subsection{Notation de Landau}
+	
+	\begin{definition}[Petit $o$]
+		Soit $a\in\R$ (ou $\pm\infty$). On écrit $f(x)=o\bigl(g(x)\bigr)$ au voisinage de $a$ s'il existe une
+		fonction $\varepsilon$ avec $\lim_{x\to a}\varepsilon(x)=0$ telle que $f(x)=\varepsilon(x)\,g(x)$ ;
+		si $g$ ne s'annule pas, cela signifie $\lim_{x\to a}\dfrac{f(x)}{g(x)}=0$. On dit que $f$ est
+		\emph{négligeable} devant $g$.
+	\end{definition}
+	
+	Au voisinage de $0$ : $x^3=o(x^2)$, $x^2=o(x)$, $x=o(1)$, et plus généralement $x^p=o(x^q)$ si $p>q$.
+	
+	\begin{proposition}[Règles de calcul au voisinage de $0$]
+		Pour $p,q\in\N$ :
+		\[
+		o(x^p)+o(x^p)=o(x^p),\quad \lambda\,o(x^p)=o(x^p),\quad x^q\,o(x^p)=o(x^{p+q}),\quad
+		o(x^p)\,o(x^q)=o(x^{p+q}),
+		\]
+		et si $p\le q$, $o(x^q)=o(x^p)$ (le plus grand ordre l'emporte).
+	\end{proposition}
+	
+	\subsection{Équivalents}
+	\begin{definition}
+		$f$ est \emph{équivalente} à $g$ en $a$, noté $f\sim g$, si $f-g=o(g)$, c'est-à-dire
+		$\lim_{x\to a}\dfrac fg=1$ (avec $g\ne0$ au voisinage de $a$).
+	\end{definition}
+	
+	Les équivalents se multiplient et se divisent, mais ne s'additionnent pas. Équivalents usuels en $0$ :
+	$\sin x\sim x$, $\tan x\sim x$, $1-\cos x\sim\dfrac{x^2}2$, $e^x-1\sim x$, $\ln(1+x)\sim x$,
+	$(1+x)^\alpha-1\sim\alpha x$.
+	
+	\section{Développement limité}
+	
+	\begin{definition}[Développement limité]
+		Soit $f$ définie au voisinage de $0$ (sauf peut-être en $0$) et $n\in\N$. On dit que $f$ admet un DL
+		d'ordre $n$ en $0$ s'il existe des réels $a_0,\dots,a_n$ tels que
+		\[
+		f(x)=a_0+a_1x+a_2x^2+\dots+a_nx^n+o(x^n)\qquad(x\to0).
+		\]
+		Le polynôme $P_n(x)=a_0+\dots+a_nx^n$ est la \emph{partie régulière}, $o(x^n)$ le \emph{reste}.
+		Pour un DL en $a$ : $f(a+h)=a_0+a_1h+\dots+a_nh^n+o(h^n)$ ; on se ramène en $0$ par le changement de
+		variable $x=a+h$.
+	\end{definition}
+	
+	\begin{theoreme}[Unicité]
+		Si $f$ admet un DL d'ordre $n$ en $0$, ses coefficients $a_0,\dots,a_n$ sont uniques.
+	\end{theoreme}
+	\begin{proof}
+		Soient deux DL de coefficients $(a_k)$ et $(b_k)$. En soustrayant, $\sum_{k=0}^n(a_k-b_k)x^k=o(x^n)$.
+		Si les coefficients ne sont pas tous nuls, soit $p$ le plus petit indice avec $a_p\ne b_p$ ; alors le
+		membre de gauche est équivalent à $(a_p-b_p)x^p$, qui n'est pas $o(x^n)$ car $p\le n$ : contradiction.
+	\end{proof}
+	
+	\begin{proposition}[Troncature, parité, existence aux petits ordres]
+		\begin{enumerate}[label=\alph*)]
+			\item Si $f$ admet un DL d'ordre $n$, elle en admet un à tout ordre $m\le n$ obtenu en tronquant la
+			partie régulière.
+			\item Si $f$ est paire (resp. impaire), les coefficients de rang impair (resp. pair) sont nuls.
+			\item $f$ admet un DL d'ordre $0$ en $0$ ssi $f$ se prolonge par continuité en $0$ ; un DL d'ordre $1$
+			ssi $f$ se prolonge et est dérivable en $0$, avec $a_0=f(0)$, $a_1=f'(0)$.
+		\end{enumerate}
+	\end{proposition}
+	
+	\subsection{Formule de Taylor--Young}
+	
+	\begin{theoreme}[Taylor--Young]\label{c5:ty}
+		Si $f$ est de classe $\mathcal C^n$ au voisinage de $a$ (ou seulement $n$ fois dérivable en $a$), alors
+		\[
+		f(a+h)=f(a)+f'(a)h+\frac{f''(a)}{2!}h^2+\dots+\frac{f^{(n)}(a)}{n!}h^n+o(h^n)
+		=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+o(h^n).
+		\]
+	\end{theoreme}
+	\begin{proof}[Idée de la preuve]
+		On montre par récurrence sur $n$. Pour $n=1$ c'est la définition de la dérivée. Si la formule est vraie à
+		l'ordre $n-1$ pour $f'$, on intègre le DL de $f'$ terme à terme (proposition~\ref{c5:int}) et on obtient
+		celui de $f$.
+	\end{proof}
+	
+	\begin{remarque}
+		Le résultat s'écrit aussi avec un reste intégral ou le reste de Lagrange
+		$\dfrac{f^{(n+1)}(c)}{(n+1)!}h^{n+1}$ (si $f$ est de classe $\mathcal C^{n+1}$), ce qui donne un
+		\emph{majorant explicite de l'erreur}.
+	\end{remarque}
+	
+	\subsection{Développements limités usuels en $0$}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.8}
+		\begin{tabular}{@{}ll@{}}
+			\toprule
+			$e^x$ & $1+x+\dfrac{x^2}{2!}+\dots+\dfrac{x^n}{n!}+o(x^n)$ \\
+			$\sin x$ & $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\dots+(-1)^p\dfrac{x^{2p+1}}{(2p+1)!}+o(x^{2p+2})$ \\
+			$\cos x$ & $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dots+(-1)^p\dfrac{x^{2p}}{(2p)!}+o(x^{2p+1})$ \\
+			$\sinh x$ & $x+\dfrac{x^3}{3!}+\dots+\dfrac{x^{2p+1}}{(2p+1)!}+o(x^{2p+2})$ \\
+			$\cosh x$ & $1+\dfrac{x^2}{2!}+\dots+\dfrac{x^{2p}}{(2p)!}+o(x^{2p+1})$ \\
+			$\ln(1+x)$ & $x-\dfrac{x^2}2+\dfrac{x^3}3-\dots+(-1)^{n-1}\dfrac{x^n}n+o(x^n)$ \\
+			$\dfrac1{1-x}$ & $1+x+x^2+\dots+x^n+o(x^n)$ \\
+			$\dfrac1{1+x}$ & $1-x+x^2-\dots+(-1)^nx^n+o(x^n)$ \\
+			$(1+x)^\alpha$ & $1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\dots
+			+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)$ \\
+			$\sqrt{1+x}$ & $1+\dfrac x2-\dfrac{x^2}8+\dfrac{x^3}{16}-\dots$ \\
+			$\dfrac1{\sqrt{1+x}}$ & $1-\dfrac x2+\dfrac{3x^2}8-\dfrac{5x^3}{16}+\dots$ \\
+			$\arctan x$ & $x-\dfrac{x^3}3+\dfrac{x^5}5-\dots+(-1)^p\dfrac{x^{2p+1}}{2p+1}+o(x^{2p+2})$ \\
+			$\tan x$ & $x+\dfrac{x^3}3+\dfrac{2x^5}{15}+o(x^6)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\begin{proof}[Justification de quelques lignes]
+		Pour $f=\exp$, $f^{(k)}(0)=1$, d'où $\sum x^k/k!$. Pour $\sin$ : $\sin^{(k)}(0)=\sin(k\pi/2)$, qui vaut
+		$0,1,0,-1$ cycliquement. Pour $1/(1-x)$ : $\frac1{1-x}=\sum_{k=0}^nx^k+\frac{x^{n+1}}{1-x}$ et le dernier
+		terme est $o(x^n)$. Pour $\ln(1+x)$, on intègre le DL de $\frac1{1+x}$ (proposition~\ref{c5:int}).
+	\end{proof}
+	
+	\section{Opérations sur les développements limités}
+	
+	Soient $f$ et $g$ admettant des DL d'ordre $n$ en $0$, de parties régulières $P$ et $Q$.
+	
+	\begin{proposition}
+		\begin{enumerate}[label=\alph*)]
+			\item \emph{Somme} : $f+g$ a pour partie régulière $P+Q$.
+			\item \emph{Produit} : $fg$ a pour partie régulière le polynôme $PQ$ \emph{tronqué à l'ordre $n$}.
+			\item \emph{Composition} : si $g(0)=0$, $f\circ g$ a pour partie régulière $P\circ Q$ tronqué à
+			l'ordre $n$.
+			\item \emph{Quotient} : si $g(0)\ne0$, on écrit $\frac fg=f\times\frac1g$ avec le DL de
+			$\frac1{1+u}$, ou on effectue la division de $P$ par $Q$ selon les puissances croissantes jusqu'à
+			l'ordre $n$.
+		\end{enumerate}
+	\end{proposition}
+	
+	\begin{proposition}[Intégration et dérivation]\label{c5:int}
+		\begin{enumerate}[label=\alph*)]
+			\item Si $f'$ admet un DL d'ordre $n$ : $f'(x)=\sum_{k=0}^na_kx^k+o(x^n)$, alors
+			$f(x)=f(0)+\sum_{k=0}^n\dfrac{a_k}{k+1}x^{k+1}+o(x^{n+1})$.
+			\item La dérivation d'un DL n'est licite que si l'on sait a priori que $f'$ admet un DL ; dans ce cas,
+			c'est le DL de $f$ dérivé terme à terme.
+		\end{enumerate}
+	\end{proposition}
+	
+	\begin{methode}[Calculer un DL]
+		\begin{enumerate}
+			\item Fixer l'ordre $n$ \emph{nécessaire} (par exemple, pour un quotient, un ordre $n$ au dénominateur
+			exige l'ordre $n$ au numérateur et la prise en compte de la valuation).
+			\item Se ramener, si besoin, au voisinage de $0$ par changement de variable.
+			\item Utiliser les DL usuels et les opérations ; ne garder que les termes jusqu'à l'ordre $n$.
+			\item Écrire le reste $o(x^n)$ en fin de calcul.
+		\end{enumerate}
+	\end{methode}
+	
+	\begin{exemple}\label{c5:ex1}
+		DL en $0$ à l'ordre $4$ de (a) $e^x\cos x$ ; (b) $\ln(1+x+x^2)$ ; (c) $\dfrac1{1+x+x^2}$.
+		
+		\emph{Résolution.}
+		(a) $e^x=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+o(x^4)$,
+		$\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4)$. Produit tronqué à l'ordre $4$ :
+		\[
+		1+x+\left(\frac12-\frac12\right)x^2+\left(\frac16-\frac12\right)x^3
+		+\left(\frac1{24}-\frac14+\frac1{24}\right)x^4
+		=1+x-\frac{x^3}3-\frac{x^4}6+o(x^4).
+		\]
+		
+		(b) Posons $u=x+x^2\to0$. $\ln(1+u)=u-\frac{u^2}2+\frac{u^3}3-\frac{u^4}4+o(u^4)$ avec
+		$u^2=x^2+2x^3+x^4$, $u^3=x^3+3x^4+o(x^4)$, $u^4=x^4+o(x^4)$. Donc
+		\[
+		\ln(1+x+x^2)=x+x^2-\frac12(x^2+2x^3+x^4)+\frac13(x^3+3x^4)-\frac14x^4
+		=x+\frac{x^2}2-\frac{2x^3}3+\frac{x^4}4+o(x^4).
+		\]
+		(Coefficient de $x^4$ : $-\frac12+1-\frac14=\frac14$.)
+		
+		(c) $\frac1{1+u}=1-u+u^2-u^3+u^4$, $u=x+x^2$ :
+		\[
+		1-(x+x^2)+(x^2+2x^3+x^4)-(x^3+3x^4)+x^4=1-x+x^3-x^4+o(x^4).
+		\]
+		Vérification : $(1+x+x^2)(1-x+x^3-x^4)=1+0x+0x^2+0x^3+\dots$ \checkmark
+		(coefficients de $x,x^2,x^3,x^4$ : $0$).
+	\end{exemple}
+	
+	\begin{exemple}\label{c5:ex2}
+		DL à l'ordre $5$ de $\tan x=\sin x\cdot\dfrac1{\cos x}$.
+		
+		\emph{Résolution.} $\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^5)$. Avec $u=-\frac{x^2}2+\frac{x^4}{24}$ :
+		$\frac1{1+u}=1-u+u^2=1+\frac{x^2}2-\frac{x^4}{24}+\frac{x^4}4=1+\frac{x^2}2+\frac{5x^4}{24}$.
+		$\sin x=x-\frac{x^3}6+\frac{x^5}{120}$. Produit :
+		\[
+		x+\left(\frac12-\frac16\right)x^3+\left(\frac5{24}-\frac1{12}+\frac1{120}\right)x^5
+		=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^6). \checkmark
+		\]
+	\end{exemple}
+	
+	\begin{exemple}[DL en un point $a\ne0$]\label{c5:ex3}
+		DL de $\ln x$ à l'ordre $3$ en $a=2$ : $x=2+h$,
+		$\ln(2+h)=\ln2+\ln\left(1+\frac h2\right)=\ln2+\frac h2-\frac{h^2}8+\frac{h^3}{24}+o(h^3)$.
+	\end{exemple}
+	
+	\begin{exemple}[Utilisation de l'intégration]\label{c5:ex4}
+		Comme $\arctan'(x)=\frac1{1+x^2}=1-x^2+x^4-\dots$, on obtient
+		$\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^6)$ en intégrant, avec $\arctan0=0$.
+	\end{exemple}
+	
+	\section{Applications des développements limités}
+	
+	\subsection{Calcul de limites}
+	
+	\begin{exemple}\label{c5:lim}
+		Calculer : (a) $\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$ ;
+		(b) $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$ ;
+		(c) $\displaystyle\lim_{x\to0}\left(\frac1{\sin x}-\frac1x\right)$ ;
+		(d) $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-\sin x}{\tan x-x}$.
+		
+		\emph{Résolution.}
+		(a) $\sin x-x=-\frac{x^3}6+o(x^3)$ : limite $-\frac16$.
+		
+		(b) $e^x-1-x=\frac{x^2}2+o(x^2)$ : limite $\frac12$.
+		
+		(c) $\frac1{\sin x}-\frac1x=\frac{x-\sin x}{x\sin x}$. $x-\sin x=\frac{x^3}6+o(x^3)$ et
+		$x\sin x=x^2+o(x^2)$, d'où $\frac{x^3/6}{x^2}\to0$.
+		
+		(d) Numérateur : $\left(x-\frac{x^2}2+\frac{x^3}3\right)-\left(x-\frac{x^3}6\right)
+		=-\frac{x^2}2+\frac{x^3}2+o(x^3)\sim-\frac{x^2}2$. Dénominateur :
+		$\tan x-x=\frac{x^3}3+o(x^3)$. Le quotient est équivalent à
+		$\dfrac{-x^2/2}{x^3/3}=-\dfrac{3}{2x}$, qui tend vers $+\infty$ en $0^-$ et $-\infty$ en $0^+$ : la
+		limite n'existe pas.
+	\end{exemple}
+	
+	\subsection{Équivalents}
+	Si $f(x)=a_px^p+o(x^p)$ avec $a_p\ne0$, alors $f(x)\sim a_px^p$ en $0$ : le premier terme non nul d'un DL
+	donne un équivalent. Ainsi $\sqrt{1+x}-1-\frac x2\sim-\frac{x^2}8$.
+	
+	\subsection{Étude locale d'une courbe}
+	
+	\begin{proposition}[Tangente et position]
+		Si $f(x)=a_0+a_1x+a_px^p+o(x^p)$ avec $p\ge2$ et $a_p\ne0$, la tangente en $x=0$ est
+		$y=a_0+a_1x$ et le signe de $f(x)-(a_0+a_1x)$ est celui de $a_px^p$ :
+		\begin{itemize}
+			\item $p$ pair et $a_p>0$ : la courbe est au-dessus de la tangente (convexe localement) ;
+			\item $p$ pair et $a_p<0$ : en dessous ;
+			\item $p$ impair : la courbe traverse la tangente (point d'inflexion).
+		\end{itemize}
+	\end{proposition}
+	
+	\begin{exemple}\label{c5:tang}
+		Étudier la courbe de $f(x)=e^x-x-\cos x$ en $0$.
+		
+		\emph{Résolution.}
+		\[
+		e^x-x-\cos x=\left(1+x+\frac{x^2}2+\frac{x^3}6\right)-x-\left(1-\frac{x^2}2\right)+o(x^3)
+		=x^2+\frac{x^3}6+o(x^3).
+		\]
+		La tangente en $0$ est $y=0$ ($a_0=a_1=0$) et $f(x)\sim x^2>0$ : la courbe est au-dessus de sa tangente
+		(minimum local en $0$).
+	\end{exemple}
+	
+	\begin{exemple}[Point d'inflexion]\label{c5:infl}
+		$f(x)=x-\sin x$ : $f(x)=\frac{x^3}6+o(x^3)$ ; tangente $y=0$, $p=3$ impair : la courbe traverse sa
+		tangente en $0$ (point d'inflexion).
+	\end{exemple}
+	
+\end{document}
+

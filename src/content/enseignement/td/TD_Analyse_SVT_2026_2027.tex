@@ -1,0 +1,512 @@
+%% titre: TD d'Analyse SVT
+%% matiere: Analyse
+%% niveau: Licence 1
+%% annee: 2026-2027
+%% ordre: 1
+%% description: TD d'analyse licence 1 SVT 2026-2027.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{enumitem}
+\geometry{margin=2cm}
+
+\theoremstyle{definition}
+\newtheorem{exercice}{Exercice}
+
+\newcommand{\exo}[1]{\par\medskip\noindent\underline{\textbf{Exercice #1}}\par\smallskip}
+
+\begin{document}
+	
+	\begin{center}
+		{\large \textbf{Université Ledea Bernard OUEDRAOGO}} \\
+		{\large \textbf{ULBO, Ouahigouya}} \\[0.4em]
+		{\Large \textbf{TD -- Travaux dirigés d'Analyse}} \\[0.3em]
+		{Année Universitaire 2026-2027} \\[0.3em]
+		{\textit{Responsable : TOUGMA}}
+	\end{center}
+	
+	\hrule
+	\vspace{1.2em}
+	
+	% ============================================================
+	% 1. Inégalités et partie entière
+	% ============================================================
+	
+	\exo{1}
+	\begin{enumerate}
+		\item Montrer que $\forall n\in\mathbb{N}^{*}$, $\forall (x,y)\in\mathbb{R}_{+}^{2}$,
+		\[
+		\sqrt[n]{x+y}\leq\sqrt[n]{x}+\sqrt[n]{y}.
+		\]
+		\item Montrer que $\forall (x,y)\in\mathbb{R}^{2}$,
+		\[
+		E(x)+E(y)\leq E(x+y)\leq E(x)+E(y)+1.
+		\]
+	\end{enumerate}
+	
+	\exo{2}
+	Montrer :
+	\[
+	\forall n\in\mathbb{N}^{*},\quad
+	\left(\frac{2n}{3}+\frac{1}{3}\right)\sqrt{n}\leq\sum_{k=1}^{n}\sqrt{k}\leq\left(\frac{2n}{3}+\frac{1}{2}\right)\sqrt{n}.
+	\]
+	
+	% ============================================================
+	% 2. Suites : limites et propriétés classiques
+	% ============================================================
+	
+	\exo{3}
+	Soit $(u_n)$ la suite de terme général $u_n=\dfrac{n^{2}+1}{n^{2}+n+2}$.
+	\begin{enumerate}
+		\item Trouver un entier $N$ tel que $\forall n\geq N$, $|u_n-1|<10^{-2}$.
+		\item Soit $\varepsilon>0$. Déterminer un entier $N_{\varepsilon}$ tel que $\forall n\geq N_{\varepsilon}$, $|u_n-1|<\varepsilon$.
+		\item Qu'a-t-on démontré pour la suite $(u_n)$ ?
+	\end{enumerate}
+	
+	\exo{4}
+	Dans chacun des exemples suivants, montrer que la suite de terme général $u_n$ converge et calculer sa limite.
+	\begin{enumerate}
+		\item $u_n=\displaystyle\sum_{k=1}^{n}\frac{n}{n^{2}+k}$
+		\item $u_n=\dfrac{1}{n^{2}}\displaystyle\sum_{k=1}^{n}E(kx)$, où $x\in\mathbb{R}$
+		\item $u_n=\displaystyle\sum_{k=0}^{n}\bigl(C_{n}^{k}\bigr)^{-1}$
+	\end{enumerate}
+	
+	\exo{5}
+	Soient $(u_n)$ et $(v_n)$ deux suites à termes dans $[0,1]$ telles que $\displaystyle\lim_{n\to\infty}u_nv_n=1$. Montrer que $(u_n)$ et $(v_n)$ convergent vers $1$.
+	
+	\exo{6}
+	\begin{enumerate}
+		\item \textbf{(Moyenne de Césaro)} Soit $(u_n)$ une suite réelle et $(v_n)$ la suite définie par
+		\[
+		\forall n\in\mathbb{N}^{*},\quad v_n=\frac{u_1+u_2+\cdots+u_n}{n}.
+		\]
+		Montrer que si $(u_n)$ converge vers $\ell$, alors $(v_n)$ converge aussi vers $\ell$.
+		\item \textbf{(Lemme de l'escalier)} Soit $(u_n)$ une suite réelle telle que $u_{n+1}-u_n\to\ell$. Montrer que $\dfrac{u_n}{n}\to\ell$.
+	\end{enumerate}
+	
+	\exo{7}
+	Montrer que la suite $(u_n)$ définie par $u_n=\displaystyle\sum_{k=1}^{n}\frac{1}{k^{2}}$ converge.
+	
+	% ============================================================
+	% 3. Suites récurrentes et suites adjacentes
+	% ============================================================
+	
+	\exo{8}
+	Soit $f$ la fonction définie sur $[0,1]$ par $f(x)=\dfrac{x^{2}}{2-x^{2}}$. On considère la suite $(u_n)$ définie par
+	\[
+	\begin{cases}
+		u_0\in[0,1[,\\
+		u_{n+1}=f(u_n).
+	\end{cases}
+	\]
+	\begin{enumerate}
+		\item Montrer que $\forall x\in[0,1[$, $0\leq f(x)\leq x<1$.
+		\item En déduire que $0\leq u_n<1$ pour tout $n$, puis que $(u_n)$ est décroissante.
+		\item La suite $(u_n)$ a-t-elle une limite ? Si oui, laquelle ?
+	\end{enumerate}
+	
+	\exo{9}
+	On pose, pour $n\in\mathbb{N}^{*}$,
+	\[
+	S_n=\sum_{k=1}^{n}\frac{1}{\sqrt{k}},\qquad
+	u_n=\frac{S_n}{\sqrt{n}},\qquad
+	v_n=S_n-2\sqrt{n}.
+	\]
+	\begin{enumerate}
+		\item Montrer que $\forall n\in\mathbb{N}^{*}$, $S_n\leq\sqrt{n}+\sqrt{n-1}$.
+		\item Montrer que $\forall n\in\mathbb{N}^{*}$, $2\sqrt{n+1}-2\leq S_n$.
+		\item En déduire que les suites $(u_n)$ et $(v_n)$ convergent.
+	\end{enumerate}
+	
+	\exo{10}
+	Montrer que les suites $(u_n)_{n\geq2}$ et $(v_n)_{n\geq2}$ définies par
+	\[
+	u_n=\sum_{k=1}^{n-1}\frac{1}{k^{2}(k+1)^{2}}\qquad\text{et}\qquad
+	v_n=u_n+\frac{1}{3n^{2}}
+	\]
+	sont adjacentes.
+	
+	\exo{11}
+	Montrer que les suites définies, pour $n\geq1$, par
+	\[
+	u_n=\prod_{k=1}^{n}\Bigl(1+\frac{1}{k\cdot k!}\Bigr)\qquad\text{et}\qquad
+	v_n=u_n\Bigl(1+\frac{1}{n\cdot n!}\Bigr)
+	\]
+	sont adjacentes.
+	
+	\exo{12}
+	On pose
+	\[
+	u_n=\sum_{k=1}^{n}\frac{1}{\sqrt{k}}-2\sqrt{n}\qquad\text{et}\qquad
+	v_n=\sum_{k=1}^{n}\frac{1}{\sqrt{k}}-2\sqrt{n+1}.
+	\]
+	Montrer que les suites $(u_n)$ et $(v_n)$ sont adjacentes.
+	
+	% ============================================================
+	% 4. Continuité
+	% ============================================================
+	
+	\exo{13}
+	Étudier la continuité en $x_0$ des fonctions suivantes.
+	\begin{enumerate}
+		\item
+		\[
+		f(x)=\begin{cases}
+			\dfrac{\sqrt{x+1}-1}{x} & \text{si }x\neq0,\\[0.5em]
+			-\dfrac12 & \text{si }x=0
+		\end{cases}
+		\qquad(x_0=0)
+		\]
+		\item
+		\[
+		f(x)=\begin{cases}
+			\dfrac{\sqrt{2}-\sqrt{1+x^{2}}}{x-\sqrt{x}} & \text{si }x\neq1,\\[0.5em]
+			-\sqrt{2} & \text{si }x=1
+		\end{cases}
+		\qquad(x_0=1)
+		\]
+	\end{enumerate}
+	
+	\exo{14}
+	Soit $a$ un réel. On définit la fonction $f$ par
+	\[
+	f(x)=\begin{cases}
+		\dfrac{\sin(ax)}{\sqrt{2x+1}-\sqrt{1+x}} & \text{si }x>0,\\[0.6em]
+		\sin\Bigl(\dfrac1x\Bigr)e^{1/x} & \text{si }x<0,\\[0.4em]
+		0 & \text{si }x=0.
+	\end{cases}
+	\]
+	Calculer la valeur de $a$ pour que $f$ soit continue en $0$.
+	
+	\exo{15}
+	Étudier en tout point la continuité de l'application $f$ définie par
+	\[
+	f:\mathbb{R}\to\mathbb{R},\qquad f(x)=E(x)+\sqrt{x-E(x)}.
+	\]
+	
+	\exo{16}
+	Soit $f:\mathbb{R}^{+}\to\mathbb{R}$ uniformément continue. Montrer qu'il existe $a,b\geq0$ tels que
+	\[
+	|f(x)|\leq ax+b,\qquad\forall x\geq0.
+	\]
+	
+	% ============================================================
+	% 5. Propriétés des fonctions continues et croissantes
+	% ============================================================
+	
+	\exo{17}
+	Soient $E$ une partie de $\mathbb{R}$ et $f:E\to E$ une application strictement croissante. Montrer :
+	\[
+	\forall x\in E,\qquad\bigl(f\circ f(x)=x\iff f(x)=x\bigr).
+	\]
+	
+	\exo{18}
+	\begin{enumerate}
+		\item Démontrer que $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=1$.
+		\item Soient $m,n$ des entiers positifs. Étudier $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x^{m}}-\sqrt{1-x^{m}}}{x^{n}}$.
+	\end{enumerate}
+	
+	\exo{19}
+	Soient $a\in\mathbb{R}$ et $f:[a,+\infty[\to\mathbb{R}$ une application croissante telle que $\displaystyle\lim_{x\to+\infty}f(x)=b\in\mathbb{R}$. Soit
+	\[
+	g:]a,+\infty[\to\mathbb{R},\qquad g(x)=\frac{f(x)-f(a)}{x-a}.
+	\]
+	On suppose que $g$ est croissante. Montrer que $f$ est constante.
+	
+	% ============================================================
+	% 6. Théorèmes de Rolle et de la moyenne
+	% ============================================================
+	
+	\exo{20}
+	Soit $f:[-1,1]\to\mathbb{R}$ de classe $\mathcal{C}^{1}$, s'annulant en $-1$, $0$ et $1$. On note $g:[-1,1]\to\mathbb{R}$ définie par $g(x)=2x^{4}+x+f(x)$. Montrer qu'il existe $c\in]-1,1[$ tel que $g'(c)=0$.
+	
+	\exo{21}
+	Soient $\lambda\in\mathbb{R}$, $(a,b)\in\mathbb{R}^{2}$ avec $0<a<b$, et $f:[a,b]\to\mathbb{R}$ continue sur $[a,b]$, dérivable sur $]a,b[$, telle que $f(a)=f(b)=0$. Montrer qu'il existe $c\in]a,b[$ tel que
+	\[
+	f'(c)=-\lambda\frac{f(c)}{c}.
+	\]
+	
+	\exo{22}
+	Soient $(a,b)\in\mathbb{R}^{2}$ avec $a<b$, et $f:[a,b]\to\mathbb{R}$ de classe $\mathcal{C}^{1}$ sur $[a,b]$, deux fois dérivable sur $]a,b[$, telle que $f(a)=f'(a)=f(b)=0$. Montrer qu'il existe $c\in]a,b[$ tel que $f''(c)=0$.
+	
+	\exo{23}
+	Soient $a_0,a_1,\dots,a_n$ des réels tels que
+	\[
+	a_0+\frac{a_1}{2}+\cdots+\frac{a_n}{n+1}=0.
+	\]
+	On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=a_0+a_1x+\cdots+a_nx^n$. Montrer que l'équation $f(x)=0$ admet au moins une solution dans $]0,1[$.
+	
+	% ============================================================
+	% 7. Dérivabilité et formules de Taylor
+	% ============================================================
+	
+	\exo{24}
+	Soient $f,g:\mathbb{R}\to\mathbb{R}$ deux applications de classe $\mathcal{C}^{\infty}$ telles que
+	\[
+	\forall x\in\mathbb{R},\quad\bigl(f(x)=0\implies g(x)\neq0\bigr).
+	\]
+	Montrer qu'il existe deux applications $u,v:\mathbb{R}\to\mathbb{R}$ de classe $\mathcal{C}^{\infty}$ telles que $uf+vg=1$.
+	
+	\exo{25}
+	Soient $x_0\in\mathbb{R}$, $f$ une application définie au voisinage de $x_0$, à valeurs réelles et dérivable en $x_0$, et $(a,b)\in(\mathbb{R}_{+}^{*})^{2}$. Montrer :
+	\[
+	\lim_{h\to0}\frac{f(x_0+bh)-f(x_0-ah)}{(b+a)h}=f'(x_0).
+	\]
+	
+	\exo{26}
+	Calculer, pour $n\in\mathbb{N}$, la dérivée $n$-ième de $f:\mathbb{R}\setminus\{-1,1\}\to\mathbb{R}$ définie par $f(x)=\dfrac{1}{x^{2}-1}$.
+	
+	\exo{27}
+	Soient $n\in\mathbb{N}^{*}$, $f:\mathbb{R}_{+}^{*}\to\mathbb{R}$ $n$ fois dérivable sur $\mathbb{R}_{+}^{*}$, et $g_n:\mathbb{R}_{+}^{*}\to\mathbb{R}$ définie par
+	\[
+	\forall x\in\mathbb{R}_{+}^{*},\quad g_n(x)=x^{n-1}f\Bigl(\frac1x\Bigr).
+	\]
+	Montrer :
+	\[
+	\forall x\in\mathbb{R}_{+}^{*},\quad g_n^{(n)}(x)=\frac{(-1)^n}{x^{n+1}}f^{(n)}\Bigl(\frac1x\Bigr).
+	\]
+	
+	\exo{28}
+	\begin{enumerate}
+		\item Soient $(a,b)\in\mathbb{R}^{2}$ avec $a<b$, et $g:[a,b]\to\mathbb{R}$ de classe $\mathcal{C}^{1}$ sur $[a,b]$ et deux fois dérivable sur $]a,b[$. Montrer qu'il existe $c\in]a,b[$ tel que
+		\[
+		g(b)=g(a)+(b-a)g'(a)+\frac{(b-a)^{2}}{2}g''(c).
+		\]
+		\item Soient $(a,b)\in\mathbb{R}^{2}$ avec $a<b$, et $f:[a,b]\to\mathbb{R}$ de classe $\mathcal{C}^{2}$ sur $[a,b]$ et trois fois dérivable sur $]a,b[$. Montrer qu'il existe $c\in]a,b[$ tel que
+		\[
+		f(b)=f(a)+(b-a)f'\Bigl(\frac{a+b}{2}\Bigr)+\frac{(b-a)^{3}}{24}f^{(3)}(c).
+		\]
+	\end{enumerate}
+	
+	% ============================================================
+	% 8. Fonctions circulaires et hyperboliques inverses
+	% ============================================================
+	
+	\exo{29}
+	Démontrer l'inégalité
+	\[
+	\operatorname{Arcsin}a<\frac{a}{\sqrt{1-a^{2}}}\qquad\text{si }0<a<1.
+	\]
+	
+	\exo{30}
+	Écrire sous forme d'expression algébrique :
+	\[
+	\sin(\operatorname{Arccos}x),\qquad
+	\cos(\operatorname{Arcsin}x),\qquad
+	\sin(3\operatorname{Arctan}x).
+	\]
+	
+	\exo{31}
+	Résoudre les équations suivantes :
+	\[
+	\operatorname{Arcsin}x=\operatorname{Arcsin}\frac25+\operatorname{Arcsin}\frac35,\qquad
+	\operatorname{Arccos}x=2\operatorname{Arccos}\frac34,\qquad
+	\operatorname{Arctan}x=2\operatorname{Arctan}\frac12.
+	\]
+	
+	\exo{32}
+	\begin{enumerate}
+		\item Montrer qu'il n'existe pas de fonction $f:[0,+\infty[\to\mathbb{R}$ vérifiant
+		\[
+		\forall x\in\mathbb{R},\quad f(\operatorname{ch}x)=e^{x}.
+		\]
+		\item Déterminer toutes les fonctions $f:\mathbb{R}^{+*}\to\mathbb{R}$ telles que
+		\[
+		\forall x\in\mathbb{R},\quad f(e^{x})=\operatorname{ch}x.
+		\]
+		Préciser le nombre de solutions.
+	\end{enumerate}
+	
+	\exo{33}
+	Les réels $x$ et $y$ étant liés par
+	\[
+	x=\ln\Bigl(\tan\Bigl(\frac{y}{2}+\frac{\pi}{4}\Bigr)\Bigr),
+	\]
+	calculer $\operatorname{ch}x$, $\operatorname{sh}x$ et $\operatorname{th}x$ en fonction de $y$.
+	
+	\exo{34}
+	On considère
+	\[
+	a=\arctan\frac12,\qquad
+	b=\arctan\frac15,\qquad
+	c=\frac{\pi}{4}-\arctan\frac18.
+	\]
+	\begin{enumerate}
+		\item Montrer que $\tan(a+b)=\tan c$.
+		\item En déduire que $\arctan\frac12+\arctan\frac15+\arctan\frac18=\dfrac{\pi}{4}$.
+	\end{enumerate}
+	
+	\exo{35}
+	Soient $x,y,z\in\mathbb{R}$ tels que
+	\[
+	\arctan x+\arctan y+\arctan z=\frac{\pi}{2}\qquad\text{et}\qquad xy\neq1.
+	\]
+	Montrer que $xy+yz+zx=1$.
+	
+	\exo{36}
+	\begin{enumerate}
+		\item Calculer
+		\[
+		\cos(\arctan x),\qquad
+		\sin(\arctan x),\qquad
+		\cos(\arcsin x).
+		\]
+		\item Montrer que $\arctan\Bigl(\dfrac{2x}{1-x^{2}}\Bigr)=2\arctan x$ pour tout $x\in]-1,1[$.
+	\end{enumerate}
+	
+	\exo{37}
+	Résoudre les équations suivantes :
+	\begin{enumerate}
+		\item $\arctan(2x)+\arctan x=\dfrac{\pi}{4}$
+		\item $\arcsin x+\arcsin(x\sqrt{3})=\dfrac{\pi}{2}$
+	\end{enumerate}
+	
+	\exo{38}
+	Soit $f$ la fonction définie par $f(x)=\arccos(1-x^{2})$.
+	\begin{enumerate}
+		\item Donner le domaine de définition de $f$.
+		\item Montrer que $\displaystyle\lim_{x\to0^{+}}\frac{\arccos(1-x^{2})}{x}=\sqrt{2}$.
+		\item Montrer qu'il existe $c\in]0,\sqrt{2}[$ tel que $f(c)=1$.
+	\end{enumerate}
+	
+	\exo{39}
+	Soit $f$ la fonction définie par $f(x)=\arctan\bigl(\sqrt{1+x^{2}}-x\bigr)$.
+	\begin{enumerate}
+		\item Montrer que $0<f(x)<\dfrac{\pi}{2}$ pour tout $x\in\mathbb{R}$.
+		\item Montrer que $1-\tan^{2}f(x)=2x\tan f(x)$.
+		\item En déduire que $x=\tan\Bigl(\dfrac{\pi}{2}-2f(x)\Bigr)$.
+		\item Montrer que $f(x)=\dfrac{\pi}{4}-\dfrac12\arctan x$.
+	\end{enumerate}
+	
+	\exo{40}
+	\begin{enumerate}
+		\item Simplifier les expressions $\cosh(\operatorname{argsh}x)$ et $\tanh(\operatorname{argsh}x)$.
+		\item Simplifier l'expression
+		\[
+		\frac{2\cosh^{2}(x)-\sinh(2x)}{x-\ln(\cosh x)-\ln2}
+		\]
+		et donner sa limite en $+\infty$.
+	\end{enumerate}
+	
+	% ============================================================
+	% 9. Développements limités
+	% ============================================================
+	
+	\exo{41}
+	Donner le développement limité à l'ordre $3$ en $0$ de
+	\[
+	f(x)=e^{x}\sin x\qquad\text{et}\qquad g(x)=\sqrt{1+x+x^{2}}.
+	\]
+	
+	\exo{42}
+	Donner le développement limité à l'ordre $4$ en $0$ de
+	\[
+	f(x)=\frac{\sin^{2}x}{\ln(\cos x)}.
+	\]
+	
+	\exo{43}
+	\begin{enumerate}
+		\item Déterminer le développement limité à l'ordre $3$ en $0$ de
+		\[
+		f(x)=\frac{\cos x-1}{x(e^{x}-1)}.
+		\]
+		\item En déduire que $f$ se prolonge en une fonction dérivable en $0$. Donner la valeur du prolongement et de sa dérivée en $0$.
+		\item Déterminer la limite de la suite
+		\[
+		u_n=n\frac{\cos\frac1n-1}{e^{1/n}-1}-\frac12.
+		\]
+	\end{enumerate}
+	
+	\exo{44}
+	Calculer les limites suivantes :
+	\begin{align*}
+		L_1&=\lim_{x\to0}\frac{\ln(1+x)-x}{e^{x}-\sqrt{1+2x}},\\
+		L_2&=\lim_{x\to\frac12}(2x^{2}-3x+1)\tan(\pi x).
+	\end{align*}
+	
+	\exo{45}
+	Effectuer le développement limité généralisé au voisinage de $+\infty$ à l'ordre $4$ (l'infiniment petit est $\frac1x$) de la fonction
+	\[
+	f(x)=\sqrt[3]{x^{3}+x}-\sqrt[3]{x^{3}-x}.
+	\]
+	
+	\exo{46}
+	Soit $f(x)=\sqrt[3]{x^{3}+3x+2}$.
+	\begin{enumerate}
+		\item Déterminer le développement limité au voisinage de l'infini de $f$.
+		\item Déterminer les asymptotes éventuelles à la courbe $(C_f)$ au voisinage de l'infini.
+		\item Préciser la position de la courbe $(C_f)$ par rapport à ces asymptotes.
+	\end{enumerate}
+	
+	\exo{47}
+	En utilisant les développements limités, calculer
+	\[
+	\lim_{x\to0}\frac{\operatorname{sh}x+\sin x-2x}{x\bigl(\operatorname{ch}x+\cos x-2\bigr)}.
+	\]
+	
+	\exo{48}
+	Soit $f(x)=\sqrt{x^{2}-1}\,e^{1/x}$.
+	\begin{enumerate}
+		\item Déterminer le développement limité au voisinage de l'infini de $f$.
+		\item Déterminer les asymptotes éventuelles à la courbe $(C_f)$ au voisinage de l'infini.
+		\item Préciser la position de la courbe $(C_f)$ par rapport à ces asymptotes.
+	\end{enumerate}
+	
+	% ============================================================
+	% 10. Intégrales
+	% ============================================================
+	
+	\exo{49}
+	Soit $f$ la fonction définie sur $[0,3]$ par
+	\[
+	f(x)=\begin{cases}
+		-1 & \text{si }x=0,\\
+		1  & \text{si }0<x<1,\\
+		3  & \text{si }x=1,\\
+		-2 & \text{si }1<x\leq2,\\
+		4  & \text{si }2<x\leq3.
+	\end{cases}
+	\]
+	\begin{enumerate}
+		\item Calculer $\displaystyle\int_{0}^{3}f(t)\,dt$.
+		\item Pour $x\in[0,3]$, calculer $F(x)=\displaystyle\int_{0}^{x}f(t)\,dt$.
+		\item Montrer que $F$ est continue sur $[0,3]$. La fonction $F$ est-elle dérivable sur $[0,3]$ ?
+	\end{enumerate}
+	
+	\exo{50}
+	Soit $f:[0,1]\to\mathbb{R}$ une application strictement croissante telle que $f(0)=0$ et $f(1)=1$. Calculer
+	\[
+	\lim_{n\to+\infty}\int_{0}^{1}f^{n}(t)\,dt.
+	\]
+	
+	\exo{51}
+	Calculer les primitives suivantes, en précisant si nécessaire les intervalles de validité :
+	\begin{enumerate}[label=\textbf{\alph*)}]
+		\item $\displaystyle\int\operatorname{Arctan}x\,dx$
+		\item $\displaystyle\int\tan^{2}x\,dx$
+		\item $\displaystyle\int\frac{1}{x\ln x}\,dx$
+		\item $\displaystyle\int\frac{x}{\sqrt{x+1}}\,dx$
+		\item $\displaystyle\int\operatorname{Arcsin}x\,dx$
+		\item $\displaystyle\int\frac{x}{3+e^{-x}}\,dx$
+		\item $\displaystyle\int\frac{-1}{\sqrt{4x-x^{2}}}\,dx$
+		\item $\displaystyle\int\frac{1}{x\sqrt{1-\ln^{2}x}}\,dx$
+	\end{enumerate}
+	
+	\exo{52}
+	Calculer les intégrales
+	\[
+	\int_{0}^{\pi/2}\frac{1}{1+\sin x}\,dx\qquad\text{et}\qquad
+	\int_{0}^{\pi/2}\frac{\sin x}{1+\sin x}\,dx.
+	\]
+	
+	\exo{53} \textbf{(Intégrales de Wallis)}
+	Soit $I_n=\displaystyle\int_{0}^{\pi/2}\sin^{n}x\,dx$ pour $n\in\mathbb{N}$.
+	\begin{enumerate}
+		\item Montrer que la suite $(I_n)$ est positive et décroissante.
+		\item Montrer que $I_{n+2}=\dfrac{n+1}{n+2}I_n$ et expliciter $I_n$. En déduire $\displaystyle\int_{-1}^{1}(x^{2}-1)^{n}\,dx$.
+	\end{enumerate}
+	
+\end{document}

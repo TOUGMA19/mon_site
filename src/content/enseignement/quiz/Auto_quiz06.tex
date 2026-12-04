@@ -1,0 +1,136 @@
+%% titre: Quiz 6 — Déterminisation
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 6
+%% description: Méthode des sous-ensembles, AFN-$\varepsilon$, nombre d'états et explosion exponentielle.
+
+\begin{question}
+Dans la construction par sous-ensembles, les états de l'AFD obtenu sont :
+\begin{reponses}
+  \bonne des ensembles d'états de l'AFN
+  \mauvaise des lettres de l'alphabet
+  \mauvaise des mots de $\Sigma^*$
+  \mauvaise les mêmes états que l'AFN
+\end{reponses}
+\begin{explication}
+L'état $S\subseteq Q$ signifie « l'AFN peut se trouver, après lecture du mot, dans n'importe lequel des états de $S$ ».
+\end{explication}
+\end{question}
+
+\begin{question}
+Un AFN à $n$ états peut conduire à un AFD ayant jusqu'à :
+\begin{reponses}
+  \bonne $2^n$ états
+  \mauvaise $n^2$ états
+  \mauvaise $n$ états exactement
+  \mauvaise $2n$ états
+\end{reponses}
+\begin{explication}
+Il y a $2^n$ sous-ensembles de $Q$. Cette borne est atteinte pour certains langages, par exemple « la $n$-ième lettre avant la fin est un $a$ ».
+\end{explication}
+\end{question}
+
+\begin{question}
+L'état initial de l'AFD déterminisé d'un AFN (sans $\varepsilon$-transitions) est :
+\begin{reponses}
+  \bonne $\{q_0\}$
+  \mauvaise $Q$
+  \mauvaise $\emptyset$
+  \mauvaise $F$
+\end{reponses}
+\begin{explication}
+Avant de lire une lettre, seul $q_0$ est possible. Pour un AFN-$\varepsilon$ il faut prendre l'$\varepsilon$-fermeture de $\{q_0\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Les états finaux de l'AFD déterminisé sont :
+\begin{reponses}
+  \bonne les sous-ensembles qui contiennent au moins un état final de l'AFN
+  \mauvaise les sous-ensembles contenant \emph{tous} les états finaux de l'AFN
+  \mauvaise les sous-ensembles contenant uniquement des états finaux
+  \mauvaise uniquement l'ensemble $F$
+\end{reponses}
+\begin{explication}
+Le mot est accepté s'il existe un chemin réussi, donc si l'ensemble atteint contient au moins un état final.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour l'AFN de la question « se terminer par $ab$ » ($\delta(0,a)=\{0,1\}$, $\delta(0,b)=\{0\}$, $\delta(1,b)=\{2\}$, final $2$), la transition déterminisée $\delta'(\{0\},a)$ vaut :
+\begin{reponses}
+  \bonne $\{0,1\}$
+  \mauvaise $\{1\}$
+  \mauvaise $\{0\}$
+  \mauvaise $\{0,1,2\}$
+\end{reponses}
+\begin{explication}
+$\delta'(S,a)=\bigcup_{q\in S}\delta(q,a)$ : ici $\delta(0,a)=\{0,1\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour ce même AFN, $\delta'(\{0,1\},b)$ vaut :
+\begin{reponses}
+  \bonne $\{0,2\}$
+  \mauvaise $\{2\}$
+  \mauvaise $\{0\}$
+  \mauvaise $\{0,1,2\}$
+\end{reponses}
+\begin{explication}
+$\delta(0,b)\cup\delta(1,b)=\{0\}\cup\{2\}=\{0,2\}$ ; cet état est final car il contient $2$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Combien d'états accessibles possède l'AFD déterminisé du même AFN (en partant de $\{0\}$) ?
+\begin{reponses}
+  \bonne $3$
+  \mauvaise $8$
+  \mauvaise $4$
+  \mauvaise $2$
+\end{reponses}
+\begin{explication}
+On trouve $\{0\}$, $\{0,1\}$ et $\{0,2\}$ : $\delta'(\{0\},a)=\{0,1\}$, $\delta'(\{0\},b)=\{0\}$, $\delta'(\{0,1\},a)=\{0,1\}$, $\delta'(\{0,1\},b)=\{0,2\}$, $\delta'(\{0,2\},a)=\{0,1\}$, $\delta'(\{0,2\},b)=\{0\}$. Les $2^3=8$ sous-ensembles ne sont pas tous atteints.
+\end{explication}
+\end{question}
+
+\begin{question}
+En pratique, on construit l'AFD déterminisé :
+\begin{reponses}
+  \bonne en ne créant que les sous-ensembles effectivement accessibles depuis l'état initial
+  \mauvaise en listant d'abord les $2^n$ sous-ensembles
+  \mauvaise en supprimant l'état initial
+  \mauvaise en inversant les flèches
+\end{reponses}
+\begin{explication}
+On part de l'état initial et on ajoute les nouveaux ensembles au fur et à mesure : c'est souvent bien plus petit que $2^n$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour un AFN-$\varepsilon$, la transition de l'AFD déterminisé est :
+\begin{reponses}
+  \bonne $\delta'(S,a)=\varepsilon\text{-fermeture}\Big(\bigcup_{q\in S}\delta(q,a)\Big)$
+  \mauvaise $\delta'(S,a)=\bigcup_{q\in S}\delta(q,a)$ (sans fermeture)
+  \mauvaise $\delta'(S,a)=\bigcap_{q\in S}\delta(q,a)$
+  \mauvaise $\delta'(S,a)=S\cup\{a\}$
+\end{reponses}
+\begin{explication}
+Après avoir lu $a$, on peut encore suivre des $\varepsilon$-transitions : il faut refermer l'ensemble obtenu.
+\end{explication}
+\end{question}
+
+\begin{question}
+Dans la déterminisation, le sous-ensemble vide $\emptyset$ (s'il apparaît) joue le rôle :
+\begin{reponses}
+  \bonne d'état puits non final
+  \mauvaise d'état initial
+  \mauvaise d'état final
+  \mauvaise d'état inaccessible à supprimer toujours
+\end{reponses}
+\begin{explication}
+Si l'AFN n'a plus aucun chemin possible, l'ensemble d'états est vide et le restera : c'est un puits, non final car il ne contient aucun état final.
+\end{explication}
+\end{question}

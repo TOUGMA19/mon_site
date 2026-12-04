@@ -1,0 +1,150 @@
+%% titre: Quiz 1 — Ensembles, alphabets et mots
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 1
+%% description: Rappels sur les ensembles, alphabets, mots, longueur, concaténation, facteurs, miroir, $\Sigma^*$ et $\Sigma^+$.
+
+\begin{question}
+Lesquels de ces ensembles sont des alphabets (ensembles finis non vides de symboles) ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $\{0,1\}$
+  \bonne $\{a,b,c\}$
+  \mauvaise $\mathbb N$
+  \mauvaise $\emptyset$
+\end{reponses}
+\begin{explication}
+Un alphabet est un ensemble \emph{fini} et \emph{non vide}. $\mathbb N$ est infini et $\emptyset$ est vide.
+\end{explication}
+\end{question}
+
+\begin{question}
+Soit $E=\{1,2,3\}$. Le nombre de parties de $E$ (sous-ensembles, y compris $\emptyset$ et $E$) est :
+\begin{reponses}
+  \bonne $8$
+  \mauvaise $6$
+  \mauvaise $9$
+  \mauvaise $3$
+\end{reponses}
+\begin{explication}
+$\operatorname{card}\mathcal P(E)=2^{\operatorname{card}E}=2^3=8$ : chaque élément est, ou n'est pas, dans le sous-ensemble.
+\end{explication}
+\end{question}
+
+\begin{question}
+Avec $A=\{1,2,3\}$ et $B=\{2,3,4\}$, l'ensemble $A\setminus B$ est :
+\begin{reponses}
+  \bonne $\{1\}$
+  \mauvaise $\{4\}$
+  \mauvaise $\{2,3\}$
+  \mauvaise $\{1,4\}$
+\end{reponses}
+\begin{explication}
+$A\setminus B$ contient les éléments de $A$ qui ne sont pas dans $B$ : seul $1$. Les éléments $\{1,4\}$ forment la différence symétrique.
+\end{explication}
+\end{question}
+
+\begin{question}
+La longueur du mot vide $\varepsilon$ est :
+\begin{reponses}
+  \bonne $0$
+  \mauvaise $1$
+  \mauvaise indéfinie
+  \mauvaise $-1$
+\end{reponses}
+\begin{explication}
+Le mot vide ne contient aucune lettre : $|\varepsilon|=0$. Ne pas confondre le mot vide avec un symbole de l'alphabet.
+\end{explication}
+\end{question}
+
+\begin{question}
+Soit $u=ab$ et $v=ba$. Alors :
+\begin{reponses}
+  \bonne $uv=abba$, $vu=baab$, et $uv\neq vu$
+  \mauvaise $uv=vu$
+  \mauvaise $uv=aabb$
+  \mauvaise $uv=ab+ba$
+\end{reponses}
+\begin{explication}
+La concaténation juxtapose les mots : $uv=abba$, $vu=baab$. Elle n'est pas commutative en général.
+\end{explication}
+\end{question}
+
+\begin{question}
+Soit $u=ab$. Le mot $u^3$ est :
+\begin{reponses}
+  \bonne $ababab$
+  \mauvaise $abbb$
+  \mauvaise $aaabbb$
+  \mauvaise $abababab$
+\end{reponses}
+\begin{explication}
+$u^3=uuu=ab\cdot ab\cdot ab=ababab$, de longueur $6$. Attention : $ab^3=abbb$ est un autre mot.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquels de ces mots sont des facteurs de $abab$ ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $ba$
+  \bonne $bab$
+  \bonne $\varepsilon$
+  \mauvaise $aab$
+  \mauvaise $bb$
+\end{reponses}
+\begin{explication}
+Un facteur est une suite de lettres \emph{consécutives}. $ba$ (positions 2--3) et $bab$ (positions 2--4) conviennent, $\varepsilon$ est facteur de tout mot ; $aab$ et $bb$ n'apparaissent pas dans $abab$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le nombre de préfixes distincts du mot $aab$ (en comptant $\varepsilon$ et $aab$ lui-même) est :
+\begin{reponses}
+  \bonne $4$
+  \mauvaise $3$
+  \mauvaise $2$
+  \mauvaise $5$
+\end{reponses}
+\begin{explication}
+Les préfixes sont $\varepsilon,\ a,\ aa,\ aab$ : un par longueur de $0$ à $3$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour tous mots $u,v$, le mot miroir vérifie :
+\begin{reponses}
+  \bonne $(uv)^R=v^Ru^R$
+  \mauvaise $(uv)^R=u^Rv^R$
+  \mauvaise $(uv)^R=uv$
+  \mauvaise $(uv)^R=(vu)^R$
+\end{reponses}
+\begin{explication}
+Pour renverser $uv$, on renverse d'abord $v$ puis $u$. Exemple : $u=ab$, $v=b$ : $(abb)^R=bba=v^Ru^R$, tandis que $u^Rv^R=bab$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces affirmations sont vraies pour un alphabet fini $\Sigma$ non vide ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $\varepsilon\in\Sigma^*$
+  \bonne $\Sigma^+=\Sigma^*\setminus\{\varepsilon\}$
+  \mauvaise $\Sigma^*$ est fini
+  \mauvaise $\varepsilon\in\Sigma^+$
+\end{reponses}
+\begin{explication}
+$\Sigma^*$ contient tous les mots, dont $\varepsilon$ ; $\Sigma^+$ est l'ensemble des mots non vides. $\Sigma^*$ est infini (dénombrable) dès que $\Sigma\neq\emptyset$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le nombre de mots de longueur $4$ sur $\Sigma=\{0,1\}$ est :
+\begin{reponses}
+  \bonne $16$
+  \mauvaise $8$
+  \mauvaise $4$
+  \mauvaise $24$
+\end{reponses}
+\begin{explication}
+On a $2$ choix pour chacune des $4$ positions : $\operatorname{card}\Sigma^4=2^4=16$.
+\end{explication}
+\end{question}

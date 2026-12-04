@@ -1,0 +1,149 @@
+%% titre: Quiz 3 — Expressions rationnelles
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 3
+%% description: Définition et sémantique, priorités, construction d'expressions, équivalences et simplifications (l'union est notée $+$).
+
+\begin{question}
+Dans tout ce quiz l'union est notée $+$. Sur $\{a,b\}$, l'expression $(a+b)^*b$ dénote :
+\begin{reponses}
+  \bonne les mots qui se terminent par $b$
+  \mauvaise les mots qui commencent par $b$
+  \mauvaise les mots qui contiennent au moins un $b$
+  \mauvaise les mots qui contiennent exactement un $b$
+\end{reponses}
+\begin{explication}
+$(a+b)^*$ est un début quelconque, suivi d'un $b$ final. Les mots contenant un $b$ se décrivent par $(a+b)^*b(a+b)^*$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Que dénote l'expression rationnelle $\varepsilon$ ?
+\begin{reponses}
+  \bonne le langage $\{\varepsilon\}$
+  \mauvaise le langage vide $\emptyset$
+  \mauvaise le langage $\Sigma^*$
+  \mauvaise le langage $\{a\}$
+\end{reponses}
+\begin{explication}
+Les constantes sont distinctes : $\emptyset$ dénote $\emptyset$ (aucun mot), $\varepsilon$ dénote $\{\varepsilon\}$ (un seul mot, le mot vide).
+\end{explication}
+\end{question}
+
+\begin{question}
+Le langage dénoté par $a^*b^*$ est :
+\begin{reponses}
+  \bonne les mots où tous les $a$ précèdent tous les $b$
+  \mauvaise les mots ayant autant de $a$ que de $b$
+  \mauvaise tous les mots sur $\{a,b\}$
+  \mauvaise les mots où $a$ et $b$ alternent
+\end{reponses}
+\begin{explication}
+$a^*b^*=\{a^ib^j\mid i,j\ge0\}$. Le nombre de $a$ et de $b$ est indépendant ; ce n'est pas $\{a^nb^n\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Avec les conventions de priorité (étoile $>$ concaténation $>$ union), l'expression $ab^*+c$ se lit :
+\begin{reponses}
+  \bonne $(a(b^*))+c$
+  \mauvaise $a(b^*+c)$
+  \mauvaise $((ab)^*)+c$
+  \mauvaise $(ab)^*c$
+\end{reponses}
+\begin{explication}
+L'étoile s'applique à $b$ seul, puis la concaténation lie $a$ et $b^*$, enfin l'union sépare $ab^*$ et $c$. Langage : $\{ab^n\mid n\ge0\}\cup\{c\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle expression dénote les mots de $\{a,b\}^*$ ayant un nombre pair de $a$ ?
+\begin{reponses}
+  \bonne $b^*(ab^*ab^*)^*$
+  \mauvaise $(b^*ab^*a)^*$
+  \mauvaise $(aa+b)^*$
+  \mauvaise $(ab^*a)^*$
+\end{reponses}
+\begin{explication}
+On place des $b$ puis des paires de $a$ séparées par des $b$. $(aa+b)^*$ ne produit pas $aba$ ; $(b^*ab^*a)^*$ ne produit pas $aab$ ; $(ab^*a)^*$ ne produit pas $b$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle expression dénote les mots de $\{a,b\}^*$ ne contenant jamais deux $b$ consécutifs ?
+\begin{reponses}
+  \bonne $(a+ba)^*(\varepsilon+b)$
+  \mauvaise $(a+ba)^*$
+  \mauvaise $a^*(ba)^*$
+  \mauvaise $(a+b)^*aa$
+\end{reponses}
+\begin{explication}
+Chaque $b$ est suivi d'un $a$, sauf peut-être un éventuel $b$ final. $(a+ba)^*$ seul exclut les mots finissant par $b$ (par exemple $ab$).
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle expression dénote les mots binaires représentant un nombre pair (écrit en base $2$) ?
+\begin{reponses}
+  \bonne $(0+1)^*0$
+  \mauvaise $(0+1)^*1$
+  \mauvaise $0(0+1)^*$
+  \mauvaise $(0+1)^*0(0+1)^*$
+\end{reponses}
+\begin{explication}
+Un nombre est pair si et seulement si son dernier chiffre binaire est $0$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces équivalences sont vraies ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $(a+b)^*\equiv(a^*b^*)^*$
+  \bonne $(ab)^*a\equiv a(ba)^*$
+  \mauvaise $(a+b)^*\equiv a^*+b^*$
+  \mauvaise $(ab)^*\equiv a^*b^*$
+\end{reponses}
+\begin{explication}
+Les deux premières dénotent respectivement tous les mots et les mots alternant en commençant et finissant par $a$. $a^*+b^*$ ne contient pas $ab$, et $a^*b^*$ contient $aab$ qui n'est pas dans $(ab)^*$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces équivalences sont vraies ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $\emptyset^*\equiv\varepsilon$
+  \bonne $(\varepsilon+a)^*\equiv a^*$
+  \bonne $a^*a^*\equiv a^*$
+  \mauvaise $a^*\equiv a^+$
+\end{reponses}
+\begin{explication}
+$\emptyset^*=\{\varepsilon\}$ ; ajouter $\varepsilon$ dans l'étoile ne change rien ; $a^*a^*=a^*$. Mais $a^*\ni\varepsilon$ alors que $a^+\not\ni\varepsilon$.
+\end{explication}
+\end{question}
+
+\begin{question}
+L'expression $a^*(ba^*)^*$ est équivalente à :
+\begin{reponses}
+  \bonne $(a+b)^*$
+  \mauvaise $a^*b^*$
+  \mauvaise $(ab)^*$
+  \mauvaise $a^*+b$
+\end{reponses}
+\begin{explication}
+Tout mot s'écrit $a^{k_0}ba^{k_1}b\cdots ba^{k_m}$ : c'est un bloc de $a$ suivi de blocs « $b$ puis des $a$ ». L'expression engendre donc tous les mots.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle phrase distingue correctement expression rationnelle et langage rationnel ?
+\begin{reponses}
+  \bonne une expression est un mot formel (suite de symboles) qui \emph{dénote} un langage ; plusieurs expressions peuvent dénoter le même langage
+  \mauvaise une expression rationnelle est un ensemble de mots
+  \mauvaise deux expressions différentes dénotent toujours des langages différents
+  \mauvaise un langage rationnel est une expression
+\end{reponses}
+\begin{explication}
+Exemple : $a+a$ et $a$ sont deux expressions différentes dénotant le même langage $\{a\}$.
+\end{explication}
+\end{question}

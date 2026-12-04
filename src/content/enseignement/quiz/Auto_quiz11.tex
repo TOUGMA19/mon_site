@@ -1,0 +1,110 @@
+%% titre: Quiz 11 — Synthèse et applications
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 11
+%% description: Chaîne de transformations, décisions sur les langages rationnels, applications aux compilateurs et aux données.
+
+\begin{question}
+Dans un compilateur, l'analyse lexicale :
+\begin{reponses}
+  \bonne découpe le texte en jetons décrits par des expressions rationnelles, reconnus par des automates finis
+  \mauvaise vérifie le typage des variables
+  \mauvaise utilise obligatoirement un automate à pile
+  \mauvaise génère le code machine
+\end{reponses}
+\begin{explication}
+Les mots-clés, identifiants et nombres sont des langages rationnels ; les générateurs d'analyseurs lexicaux compilent les expressions en automates déterministes.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle affirmation sur les « expressions régulières » des langages de programmation est vraie ?
+\begin{reponses}
+  \bonne certaines fonctionnalités (comme les rétro-références) permettent de décrire des langages non rationnels
+  \mauvaise elles dénotent toujours exactement les langages rationnels
+  \mauvaise elles ne peuvent pas décrire $\Sigma^*$
+  \mauvaise elles sont équivalentes aux automates à pile
+\end{reponses}
+\begin{explication}
+Les expressions rationnelles « théoriques » du cours n'ont ni rétro-références ni lookaround ; les bibliothèques en offrent davantage, et vont au-delà des langages rationnels.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lequel de ces problèmes de validation ne peut pas être résolu par un automate fini ?
+\begin{reponses}
+  \bonne vérifier qu'une suite de parenthèses est bien équilibrée (nombre quelconque de niveaux)
+  \mauvaise vérifier qu'un mot binaire est pair
+  \mauvaise vérifier qu'une chaîne a exactement $8$ chiffres
+  \mauvaise vérifier qu'un identifiant commence par une lettre
+\end{reponses}
+\begin{explication}
+Il faut compter la profondeur d'imbrication, non bornée : une mémoire finie ne suffit pas (même idée que pour $\{a^nb^n\}$).
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle est la chaîne classique de transformations pour obtenir un automate minimal à partir d'une expression rationnelle ?
+\begin{reponses}
+  \bonne expression $\to$ AFN-$\varepsilon$ (Thompson) $\to$ AFD (sous-ensembles) $\to$ AFD minimal
+  \mauvaise expression $\to$ AFD minimal $\to$ AFN-$\varepsilon$
+  \mauvaise expression $\to$ complémentaire $\to$ Thompson
+  \mauvaise expression $\to$ pompage $\to$ AFD
+\end{reponses}
+\begin{explication}
+Thompson donne un AFN-$\varepsilon$, la méthode des sous-ensembles le déterminise, et le partitionnement le minimise.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour tester si deux expressions rationnelles $r$ et $s$ sont équivalentes, on peut :
+\begin{reponses}
+  \bonne construire des AFD complets minimaux et vérifier qu'ils sont isomorphes (ou que $L(r)\setminus L(s)$ et $L(s)\setminus L(r)$ sont vides)
+  \mauvaise comparer leur nombre de symboles
+  \mauvaise comparer leurs premiers mots
+  \mauvaise tester seulement $\varepsilon$
+\end{reponses}
+\begin{explication}
+L'équivalence est décidable pour les langages rationnels : l'AFD minimal complet est unique.
+\end{explication}
+\end{question}
+
+\begin{question}
+Un AFD $A$ reconnaît le langage vide si et seulement si :
+\begin{reponses}
+  \bonne aucun état final n'est accessible depuis l'état initial
+  \mauvaise l'état initial n'est pas final
+  \mauvaise $A$ a un seul état
+  \mauvaise $A$ n'a aucune boucle
+\end{reponses}
+\begin{explication}
+Si un état final est accessible, un mot mène à lui et appartient au langage ; sinon aucun mot n'est accepté.
+\end{explication}
+\end{question}
+
+\begin{question}
+Tester l'appartenance d'un mot $w$ à $L(A)$ pour un AFD $A$ se fait en :
+\begin{reponses}
+  \bonne $|w|$ transitions (temps linéaire en $|w|$)
+  \mauvaise $2^{|w|}$ transitions
+  \mauvaise un temps non borné
+  \mauvaise un nombre de transitions indépendant de $w$
+\end{reponses}
+\begin{explication}
+On lit les lettres une par une en suivant l'unique transition possible : une lecture, sans retour en arrière.
+\end{explication}
+\end{question}
+
+\begin{question}
+Un système de contrôle (feu tricolore, distributeur, protocole simple) se modélise naturellement par un automate fini car :
+\begin{reponses}
+  \bonne il possède un nombre fini de situations (états) et réagit à des événements (lettres)
+  \mauvaise il ne change jamais d'état
+  \mauvaise il lit des entrées infinies sans mémoire
+  \mauvaise il nécessite une mémoire non bornée
+\end{reponses}
+\begin{explication}
+Les états représentent les situations, les transitions les réactions aux événements, et les états finaux les situations « acceptantes » (porte ouverte, paiement validé, \dots).
+\end{explication}
+\end{question}

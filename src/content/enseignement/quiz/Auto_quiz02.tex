@@ -1,0 +1,150 @@
+%% titre: Quiz 2 — Langages et opérations sur les langages
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 2
+%% description: Langage vide et $\{\varepsilon\}$, union, concaténation, puissance, étoile, complémentaire, propriétés algébriques.
+
+\begin{question}
+Soit $L=\{a,ab\}$ et $M=\{b,\varepsilon\}$. Le langage $LM$ est :
+\begin{reponses}
+  \bonne $\{a,ab,abb\}$
+  \mauvaise $\{ab,abb\}$
+  \mauvaise $\{a,b,ab,abb\}$
+  \mauvaise $\{ab,ba\}$
+\end{reponses}
+\begin{explication}
+On concatène chaque mot de $L$ avec chaque mot de $M$ : $a\cdot b=ab$, $a\cdot\varepsilon=a$, $ab\cdot b=abb$, $ab\cdot\varepsilon=ab$. On obtient $\{a,ab,abb\}$ (le mot $ab$ apparaît deux fois mais compte une fois).
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour tout langage $L$, le langage $L\cdot\{\varepsilon\}$ vaut :
+\begin{reponses}
+  \bonne $L$
+  \mauvaise $\emptyset$
+  \mauvaise $\{\varepsilon\}$
+  \mauvaise $L\cup\{\varepsilon\}$
+\end{reponses}
+\begin{explication}
+$\{\varepsilon\}$ est l'élément neutre de la concaténation des langages : $L\{\varepsilon\}=\{\varepsilon\}L=L$. En revanche $L\emptyset=\emptyset$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces égalités sont vraies pour tout langage $L$ ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $\emptyset^*=\{\varepsilon\}$
+  \bonne $\{\varepsilon\}^*=\{\varepsilon\}$
+  \bonne $\emptyset\cdot L=\emptyset$
+  \mauvaise $\emptyset\cup L=\emptyset$
+  \mauvaise $\{\varepsilon\}\cdot L=\emptyset$
+\end{reponses}
+\begin{explication}
+$L^*$ contient toujours $\varepsilon$ (puissance $0$), donc $\emptyset^*=\{\varepsilon\}$. Mais $\emptyset\cup L=L$ et $\{\varepsilon\}L=L$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Que vaut $L^0$ pour un langage $L$ quelconque ?
+\begin{reponses}
+  \bonne $\{\varepsilon\}$
+  \mauvaise $\emptyset$
+  \mauvaise $L$
+  \mauvaise $\Sigma^*$
+\end{reponses}
+\begin{explication}
+Par convention $L^0=\{\varepsilon\}$ (élément neutre de la concaténation), et $L^{n+1}=L^nL$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Sur $\Sigma=\{a,b\}$, le nombre de mots du langage $\Sigma^3=\{a,b\}\{a,b\}\{a,b\}$ est :
+\begin{reponses}
+  \bonne $8$
+  \mauvaise $6$
+  \mauvaise $9$
+  \mauvaise $3$
+\end{reponses}
+\begin{explication}
+Ce sont les mots de longueur $3$ : $2^3=8$. Ne pas confondre avec $\{aaa,bbb\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le langage $L^+$ contient le mot vide si et seulement si :
+\begin{reponses}
+  \bonne $\varepsilon\in L$
+  \mauvaise toujours
+  \mauvaise jamais
+  \mauvaise $L=\emptyset$
+\end{reponses}
+\begin{explication}
+$L^+=\bigcup_{n\ge1}L^n$ : $\varepsilon\in L^n$ pour un $n\ge1$ exige $\varepsilon\in L$. Ainsi $\emptyset^+=\emptyset$ alors que $\emptyset^*=\{\varepsilon\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Sur $\Sigma=\{a,b\}$, le complémentaire de $\{\varepsilon\}$ (dans $\Sigma^*$) est :
+\begin{reponses}
+  \bonne $\Sigma^+$
+  \mauvaise $\Sigma^*$
+  \mauvaise $\emptyset$
+  \mauvaise $\Sigma$
+\end{reponses}
+\begin{explication}
+Le complémentaire contient tous les mots sauf $\varepsilon$, c'est-à-dire tous les mots non vides : $\Sigma^+$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Laquelle de ces égalités est fausse en général ?
+\begin{reponses}
+  \bonne $LM=ML$
+  \mauvaise $L\cup M=M\cup L$
+  \mauvaise $(LM)N=L(MN)$
+  \mauvaise $L\cap M=M\cap L$
+\end{reponses}
+\begin{explication}
+La concaténation n'est pas commutative : avec $L=\{a\}$ et $M=\{b\}$, $LM=\{ab\}\ne\{ba\}=ML$. Les trois autres égalités sont vraies.
+\end{explication}
+\end{question}
+
+\begin{question}
+Laquelle de ces égalités est fausse en général ?
+\begin{reponses}
+  \bonne $L(M\cap N)=LM\cap LN$
+  \mauvaise $L(M\cup N)=LM\cup LN$
+  \mauvaise $(M\cup N)L=ML\cup NL$
+  \mauvaise $L\emptyset=\emptyset$
+\end{reponses}
+\begin{explication}
+La concaténation se distribue sur l'union, mais pas sur l'intersection. Contre-exemple : $L=\{a,\varepsilon\}$, $M=\{a\}$, $N=\{aa\}$ : $M\cap N=\emptyset$ donc $L(M\cap N)=\emptyset$, alors que $LM\cap LN=\{aa,a\}\cap\{aaa,aa\}=\{aa\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces égalités sont vraies pour tout langage $L$ ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $(L^*)^*=L^*$
+  \bonne $L^*L^*=L^*$
+  \bonne $L\subseteq L^*$
+  \mauvaise $L^*=L^+$
+\end{reponses}
+\begin{explication}
+L'étoile est idempotente et $L^*$ est stable par concaténation. En revanche $L^*=L^+\cup\{\varepsilon\}$ : $L^*=L^+$ seulement si $\varepsilon\in L$.
+\end{explication}
+\end{question}
+
+\begin{question}
+D'après la loi de De Morgan, pour des langages $L,M$ sur $\Sigma$, le complémentaire de $L\cup M$ est :
+\begin{reponses}
+  \bonne $\overline L\cap\overline M$
+  \mauvaise $\overline L\cup\overline M$
+  \mauvaise $\overline L\,\overline M$ (concaténation)
+  \mauvaise $\overline{L}\setminus\overline M$
+\end{reponses}
+\begin{explication}
+Un mot n'est pas dans $L\cup M$ si et seulement s'il n'est ni dans $L$ ni dans $M$ : il est dans $\overline L\cap\overline M$.
+\end{explication}
+\end{question}

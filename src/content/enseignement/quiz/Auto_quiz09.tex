@@ -1,0 +1,149 @@
+%% titre: Quiz 9 — Minimisation et théorème de Myhill-Nerode
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 9
+%% description: États accessibles, équivalence d'états, algorithmes de minimisation, relation de Nerode.
+
+\begin{question}
+Minimiser un AFD consiste à :
+\begin{reponses}
+  \bonne obtenir un AFD équivalent ayant le moins d'états possible
+  \mauvaise changer le langage reconnu pour le simplifier
+  \mauvaise passer à un AFN
+  \mauvaise supprimer l'état initial
+\end{reponses}
+\begin{explication}
+Le langage reconnu est inchangé ; seul le nombre d'états diminue.
+\end{explication}
+\end{question}
+
+\begin{question}
+Un état $q$ est coaccessible si :
+\begin{reponses}
+  \bonne on peut atteindre un état final à partir de $q$
+  \mauvaise on peut atteindre $q$ à partir de l'état initial
+  \mauvaise $q$ est final
+  \mauvaise $q$ possède une boucle
+\end{reponses}
+\begin{explication}
+Accessible : atteignable depuis $q_0$. Coaccessible : depuis $q$ on peut atteindre $F$. Un état utile est à la fois accessible et coaccessible.
+\end{explication}
+\end{question}
+
+\begin{question}
+Deux états $p,q$ sont distinguables s'il existe un mot $w$ tel que :
+\begin{reponses}
+  \bonne exactement un des deux états $\delta^*(p,w)$, $\delta^*(q,w)$ est final
+  \mauvaise $\delta^*(p,w)=\delta^*(q,w)$
+  \mauvaise $\delta^*(p,w)$ et $\delta^*(q,w)$ sont tous deux finaux
+  \mauvaise $|w|$ est pair
+\end{reponses}
+\begin{explication}
+Le mot $w$ « sépare » $p$ et $q$ : lu depuis l'un on accepte, depuis l'autre on refuse.
+\end{explication}
+\end{question}
+
+\begin{question}
+La partition initiale de l'algorithme de partitionnement est :
+\begin{reponses}
+  \bonne $\{F,\ Q\setminus F\}$
+  \mauvaise un bloc par état
+  \mauvaise un seul bloc contenant tous les états
+  \mauvaise $\{\{q_0\},Q\setminus\{q_0\}\}$
+\end{reponses}
+\begin{explication}
+Les états finaux et non finaux sont distingués par le mot vide : on raffine ensuite selon les transitions.
+\end{explication}
+\end{question}
+
+\begin{question}
+L'AFD d'états $0,1,2$ (initial $0$, finaux $1,2$) avec $\delta(0,a)=1$, $\delta(0,b)=0$, $\delta(1,a)=2$, $\delta(1,b)=0$, $\delta(2,a)=2$, $\delta(2,b)=0$ a un automate minimal de :
+\begin{reponses}
+  \bonne $2$ états
+  \mauvaise $3$ états
+  \mauvaise $1$ état
+  \mauvaise $4$ états
+\end{reponses}
+\begin{explication}
+Partition initiale $\{0\},\{1,2\}$. Pour $1$ et $2$ : avec $a$ on va dans $\{1,2\}$ dans les deux cas, avec $b$ en $0$ : ils sont équivalents. L'automate minimal reconnaît « se terminer par $a$ ».
+\end{explication}
+\end{question}
+
+\begin{question}
+La relation de Nerode d'un langage $L$ est définie par $u\sim_Lv$ si et seulement si :
+\begin{reponses}
+  \bonne pour tout mot $w$ : $uw\in L\iff vw\in L$
+  \mauvaise $u=v$
+  \mauvaise $|u|=|v|$
+  \mauvaise $u\in L\iff v\in L$
+\end{reponses}
+\begin{explication}
+Deux mots sont équivalents s'ils ont le même « avenir » : aucune suite $w$ ne permet de les séparer. Tester seulement $u,v\in L$ est insuffisant (ce serait $w=\varepsilon$).
+\end{explication}
+\end{question}
+
+\begin{question}
+Le théorème de Myhill-Nerode affirme que $L$ est rationnel si et seulement si :
+\begin{reponses}
+  \bonne la relation $\sim_L$ a un nombre fini de classes
+  \mauvaise $L$ est fini
+  \mauvaise $\sim_L$ n'a qu'une classe
+  \mauvaise $L$ est inclus dans $a^*$
+\end{reponses}
+\begin{explication}
+De plus, le nombre de classes est le nombre d'états de l'AFD minimal complet de $L$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour $L=\{a^nb^n\mid n\ge0\}$, on montre que $L$ n'est pas rationnel avec Nerode car :
+\begin{reponses}
+  \bonne les mots $a^i$ ($i\ge0$) sont deux à deux non équivalents : $a^ib^i\in L$ mais $a^jb^i\notin L$ pour $j\neq i$
+  \mauvaise tous les mots $a^i$ sont équivalents
+  \mauvaise $L$ est infini
+  \mauvaise $L$ contient $\varepsilon$
+\end{reponses}
+\begin{explication}
+Chaque $i$ définit une classe distincte, donc il y a une infinité de classes : $L$ n'est pas rationnel.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle affirmation sur l'AFD minimal d'un langage rationnel est vraie ?
+\begin{reponses}
+  \bonne l'AFD complet minimal est unique à isomorphisme (renommage des états) près
+  \mauvaise il existe plusieurs AFD minimaux non isomorphes
+  \mauvaise il est toujours à $2$ états
+  \mauvaise il est toujours plus gros qu'un AFN
+\end{reponses}
+\begin{explication}
+Les états de l'AFD minimal correspondent aux classes de Nerode.
+\end{explication}
+\end{question}
+
+\begin{question}
+Combien de classes la relation de Nerode du langage « mots sur $\{a,b\}$ se terminant par $a$ » possède-t-elle ?
+\begin{reponses}
+  \bonne $2$
+  \mauvaise $1$
+  \mauvaise $3$
+  \mauvaise une infinité
+\end{reponses}
+\begin{explication}
+Deux mots sont équivalents si et seulement s'ils ont la même « dernière lettre utile » : la classe des mots qui se terminent par $a$ (accepter $\varepsilon$ les sépare) et la classe des autres mots, $\varepsilon$ compris. Cela correspond aux deux états de l'AFD minimal.
+\end{explication}
+\end{question}
+
+\begin{question}
+L'algorithme de Hopcroft est :
+\begin{reponses}
+  \bonne un algorithme de minimisation par raffinement de partition, asymptotiquement plus efficace que celui de Moore
+  \mauvaise un algorithme de déterminisation
+  \mauvaise une méthode pour prouver la non-rationalité
+  \mauvaise un algorithme pour passer d'un automate à une expression
+\end{reponses}
+\begin{explication}
+Il évite de reconsidérer toutes les classes à chaque étape et atteint $O(n\log n)$ (alphabet fixé), contre $O(n^2)$ au pire pour l'algorithme de Moore.
+\end{explication}
+\end{question}

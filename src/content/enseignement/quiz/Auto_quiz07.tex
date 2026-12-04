@@ -1,0 +1,124 @@
+%% titre: Quiz 7 — Théorème de Kleene
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 7
+%% description: Langages rationnels, construction de Thompson, élimination d'états, équivalence d'automates.
+
+\begin{question}
+Le théorème de Kleene affirme qu'un langage $L$ est rationnel si et seulement si :
+\begin{reponses}
+  \bonne il est dénoté par une expression rationnelle, si et seulement s'il est reconnu par un automate fini
+  \mauvaise il est fini
+  \mauvaise il est reconnu par un automate à pile
+  \mauvaise son complémentaire est fini
+\end{reponses}
+\begin{explication}
+Langages rationnels, langages dénotés par des expressions rationnelles et langages reconnus par des automates finis forment une même famille.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquels de ces langages sont rationnels ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne tout langage fini
+  \bonne $\Sigma^*$
+  \bonne $\emptyset$
+  \mauvaise $\{a^nb^n\mid n\ge0\}$
+  \mauvaise $\{a^p\mid p\text{ premier}\}$
+\end{reponses}
+\begin{explication}
+Un langage fini est une union finie de mots, donc rationnel. $\{a^nb^n\}$ et $\{a^p\}$ ($p$ premier) sont non rationnels (chapitre sur le lemme de pompage).
+\end{explication}
+\end{question}
+
+\begin{question}
+La construction de Thompson associe à une expression rationnelle :
+\begin{reponses}
+  \bonne un AFN-$\varepsilon$ ayant un seul état initial et un seul état final
+  \mauvaise un AFD complet minimal
+  \mauvaise un automate à pile
+  \mauvaise une autre expression rationnelle plus courte
+\end{reponses}
+\begin{explication}
+Chaque opérateur est traduit par un petit automate à un état initial et un état final, assemblés par des $\varepsilon$-transitions.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour l'union $r+s$, la construction de Thompson ajoute :
+\begin{reponses}
+  \bonne un nouvel état initial avec des $\varepsilon$-transitions vers les états initiaux de $r$ et $s$, et un nouvel état final relié par $\varepsilon$ depuis les finaux de $r$ et $s$
+  \mauvaise une transition $a$ entre les deux automates
+  \mauvaise un état puits
+  \mauvaise une identification des états initiaux de $r$ et $s$ sans nouvel état
+\end{reponses}
+\begin{explication}
+On « branche » les deux automates en parallèle : choix par $\varepsilon$ au départ, regroupement par $\varepsilon$ à l'arrivée.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour l'étoile $r^*$, la construction de Thompson utilise :
+\begin{reponses}
+  \bonne un $\varepsilon$ de retour du final de $r$ vers son initial, et un $\varepsilon$ de contournement pour accepter le mot vide
+  \mauvaise uniquement une boucle sur chaque état de $r$
+  \mauvaise un état puits
+  \mauvaise une inversion de toutes les flèches
+\end{reponses}
+\begin{explication}
+Le retour permet de répéter $r$ autant de fois que l'on veut ; le contournement permet de ne le lire aucune fois (mot vide).
+\end{explication}
+\end{question}
+
+\begin{question}
+Dans l'élimination d'un état $q$ portant une boucle d'étiquette $r$, avec une transition entrante $p\xrightarrow{s}q$ et une sortante $q\xrightarrow{t}u$, on crée la transition :
+\begin{reponses}
+  \bonne $p\xrightarrow{sr^*t}u$ (réunie par $+$ à une éventuelle transition existante)
+  \mauvaise $p\xrightarrow{st}u$
+  \mauvaise $p\xrightarrow{srt}u$
+  \mauvaise $p\xrightarrow{r^*}u$
+\end{reponses}
+\begin{explication}
+Entre $p$ et $u$, on lit $s$, puis on boucle autant de fois qu'on veut sur $q$ ($r^*$), puis $t$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Un automate a pour transitions $0\xrightarrow{a}1$, une boucle $b$ sur $1$, et $1\xrightarrow{c}f$ (état final $f$). Une expression rationnelle du langage reconnu est :
+\begin{reponses}
+  \bonne $ab^*c$
+  \mauvaise $abc$
+  \mauvaise $ab c^*$
+  \mauvaise $(ab)^*c$
+\end{reponses}
+\begin{explication}
+On élimine l'état $1$ : $s=a$, $r=b$, $t=c$ donne $ab^*c$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Avant d'appliquer la méthode d'élimination des états, on commence par :
+\begin{reponses}
+  \bonne ajouter un nouvel état initial et un nouvel état final reliés par $\varepsilon$ à l'ancien initial et aux anciens finaux
+  \mauvaise complémenter l'automate
+  \mauvaise minimiser l'automate
+  \mauvaise supprimer les boucles
+\end{reponses}
+\begin{explication}
+On obtient un unique état initial sans transition entrante et un unique état final sans transition sortante : l'expression finale est l'étiquette de la flèche restante.
+\end{explication}
+\end{question}
+
+\begin{question}
+Deux automates sont équivalents si et seulement si :
+\begin{reponses}
+  \bonne ils reconnaissent le même langage
+  \mauvaise ils ont le même nombre d'états
+  \mauvaise leurs dessins sont identiques
+  \mauvaise ils ont le même alphabet seulement
+\end{reponses}
+\begin{explication}
+L'équivalence porte sur les langages reconnus, pas sur la forme du graphe : plusieurs automates très différents peuvent reconnaître le même langage.
+\end{explication}
+\end{question}

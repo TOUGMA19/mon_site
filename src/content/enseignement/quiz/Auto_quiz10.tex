@@ -1,0 +1,124 @@
+%% titre: Quiz 10 — Lemme de pompage et non-rationalité
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 10
+%% description: Énoncé, méthode de preuve, langages non rationnels classiques, limites du lemme.
+
+\begin{question}
+Dans le lemme de pompage pour un langage rationnel $L$ (de constante $p$), la décomposition $w=xyz$ d'un mot $w\in L$ de longueur $\ge p$ vérifie : (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $|xy|\le p$
+  \bonne $|y|\ge1$
+  \bonne $xy^nz\in L$ pour tout $n\ge0$
+  \mauvaise $|x|\ge p$
+\end{reponses}
+\begin{explication}
+On pompe un facteur non vide $y$ situé dans les $p$ premières lettres : le mot reste dans $L$ quel que soit le nombre de répétitions de $y$, y compris $n=0$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le lemme de pompage est :
+\begin{reponses}
+  \bonne une condition nécessaire mais non suffisante de rationalité
+  \mauvaise une condition suffisante mais non nécessaire de rationalité
+  \mauvaise une condition nécessaire et suffisante
+  \mauvaise valable seulement pour les langages finis
+\end{reponses}
+\begin{explication}
+Il sert à montrer qu'un langage n'est \emph{pas} rationnel. Des langages non rationnels peuvent le vérifier : l'échec de la réciproque interdit de conclure à la rationalité.
+\end{explication}
+\end{question}
+
+\begin{question}
+Dans une preuve de non-rationalité par pompage, qui choisit quoi ?
+\begin{reponses}
+  \bonne la constante $p$ et la décomposition $xyz$ sont imposées ; c'est nous qui choisissons le mot $w$ et l'exposant $n$
+  \mauvaise nous choisissons $p$ et la décomposition
+  \mauvaise nous choisissons seulement l'exposant $n$
+  \mauvaise tout est imposé
+\end{reponses}
+\begin{explication}
+On raisonne sur toute décomposition possible vérifiant $|xy|\le p$, $|y|\ge1$ : on doit aboutir à une contradiction pour chacune.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle erreur invalide une preuve par pompage ?
+\begin{reponses}
+  \bonne choisir une décomposition particulière $xyz$ au lieu de traiter toutes les décompositions possibles
+  \mauvaise choisir un mot $w$ dépendant de $p$
+  \mauvaise considérer une valeur de $n$ comme $0$ ou $2$
+  \mauvaise supposer par l'absurde que $L$ est rationnel
+\end{reponses}
+\begin{explication}
+La décomposition est donnée par le lemme, pas choisie par nous : il faut la contredire dans tous les cas.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour $L=\{a^nb^n\mid n\ge0\}$ avec le mot $w=a^pb^p$, que peut-on dire de $y$ ?
+\begin{reponses}
+  \bonne $y=a^k$ avec $k\ge1$, car $|xy|\le p$
+  \mauvaise $y$ contient au moins un $b$
+  \mauvaise $y=\varepsilon$
+  \mauvaise $y=b^p$
+\end{reponses}
+\begin{explication}
+Les $p$ premières lettres de $w$ sont des $a$. En pompant avec $n=2$, on obtient $a^{p+k}b^p\notin L$ ($k\ge1$) : contradiction.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquels de ces langages sont non rationnels ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne $\{a^nb^n\mid n\ge0\}$
+  \bonne $\{ww\mid w\in\{a,b\}^*\}$
+  \bonne $\{a^p\mid p\text{ premier}\}$
+  \mauvaise $a^*b^*$
+  \mauvaise $(a+b)^*ab$
+\end{reponses}
+\begin{explication}
+Les trois premiers se démontrent par pompage ; les deux derniers sont dénotés par des expressions rationnelles.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquels de ces langages sont rationnels ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne les mots sur $\{a,b\}$ ayant un nombre pair de $a$
+  \bonne $\{a^nb^m\mid n,m\ge0\}$
+  \mauvaise les mots sur $\{a,b\}$ ayant autant de $a$ que de $b$
+  \mauvaise $\{a^{n^2}\mid n\ge0\}$
+\end{reponses}
+\begin{explication}
+Le premier se reconnaît avec deux états (parité), le deuxième est $a^*b^*$. « Autant de $a$ que de $b$ » exige un compteur non borné ; les carrés ne sont pas rationnels non plus.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour $L=\{a^p\mid p\text{ premier}\}$, soit $q\ge p$ premier, $w=a^q$ et $y=a^k$ ($k\ge1$). La longueur du mot pompé avec $n=q+1$ est :
+\begin{reponses}
+  \bonne $q(1+k)$, qui n'est pas premier
+  \mauvaise $q+k$
+  \mauvaise $q^2$
+  \mauvaise $q+1$
+\end{reponses}
+\begin{explication}
+$|xy^{q+1}z|=q+qk=q(1+k)$ avec $q\ge2$ et $1+k\ge2$ : ce n'est pas un nombre premier, donc le mot pompé n'est pas dans $L$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour montrer que $\{ww\mid w\in\{a,b\}^*\}$ n'est pas rationnel, un bon choix de mot est :
+\begin{reponses}
+  \bonne $a^pba^pb$
+  \mauvaise $a^{2p}$
+  \mauvaise $(ab)^p$
+  \mauvaise $a^pb^p$
+\end{reponses}
+\begin{explication}
+Avec $a^pba^pb$, $y$ ne contient que des $a$ du premier bloc : pomper le décale et le mot n'est plus un carré. Le choix $a^{2p}$ est mauvais : pomper avec $|y|$ pair garde un carré, donc aucune contradiction.
+\end{explication}
+\end{question}

@@ -1,0 +1,110 @@
+%% titre: Quiz 5 — Automates non déterministes et transitions $\varepsilon$
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 5
+%% description: AFN, $\delta^*$ ensembliste, acceptation, $\varepsilon$-fermeture, comparaison avec les AFD.
+
+\begin{question}
+Dans un AFN, la fonction de transition est de la forme :
+\begin{reponses}
+  \bonne $\delta:Q\times\Sigma\to\mathcal P(Q)$
+  \mauvaise $\delta:Q\times\Sigma\to Q$
+  \mauvaise $\delta:Q\to\mathcal P(\Sigma)$
+  \mauvaise $\delta:Q\times Q\to\Sigma$
+\end{reponses}
+\begin{explication}
+De $q$ avec la lettre $a$, on peut aller vers plusieurs états, voire aucun (ensemble vide).
+\end{explication}
+\end{question}
+
+\begin{question}
+Un mot $w$ est accepté par un AFN si :
+\begin{reponses}
+  \bonne il existe au moins un chemin étiqueté $w$ de l'état initial à un état final
+  \mauvaise tous les chemins étiquetés $w$ finissent dans un état final
+  \mauvaise le premier chemin trouvé finit dans un état final
+  \mauvaise exactement un chemin finit dans un état final
+\end{reponses}
+\begin{explication}
+L'acceptation est existentielle : un seul chemin réussi suffit, même si d'autres échouent ou se bloquent.
+\end{explication}
+\end{question}
+
+\begin{question}
+On considère l'AFN sur $\{a,b\}$ d'états $0,1,2$, d'état initial $0$, d'état final $2$, avec $\delta(0,a)=\{0,1\}$, $\delta(0,b)=\{0\}$, $\delta(1,b)=\{2\}$ et toutes les autres transitions vides. Il reconnaît :
+\begin{reponses}
+  \bonne les mots qui se terminent par $ab$
+  \mauvaise les mots qui contiennent $ab$
+  \mauvaise les mots qui commencent par $ab$
+  \mauvaise les mots qui se terminent par $b$
+\end{reponses}
+\begin{explication}
+On reste en $0$ jusqu'à « deviner » le dernier $a$, puis $a$ mène en $1$ et $b$ en $2$. Depuis $2$ il n'y a aucune transition : $ab$ doit être la fin du mot.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour l'AFN précédent, l'ensemble $\delta^*(0,ab)$ est :
+\begin{reponses}
+  \bonne $\{0,2\}$
+  \mauvaise $\{2\}$
+  \mauvaise $\{0\}$
+  \mauvaise $\{0,1,2\}$
+\end{reponses}
+\begin{explication}
+$\delta^*(0,a)=\{0,1\}$ ; puis avec $b$ : $\delta(0,b)\cup\delta(1,b)=\{0\}\cup\{2\}=\{0,2\}$. Cet ensemble contient l'état final $2$ : $ab$ est accepté.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quelle affirmation est vraie ?
+\begin{reponses}
+  \bonne tout AFD est un cas particulier d'AFN
+  \mauvaise tout AFN est un AFD
+  \mauvaise les AFN reconnaissent strictement plus de langages que les AFD
+  \mauvaise un AFN ne peut pas reconnaître un langage fini
+\end{reponses}
+\begin{explication}
+Un AFD est un AFN dont chaque ensemble $\delta(q,a)$ est un singleton. Les deux modèles reconnaissent exactement les langages rationnels (chapitre sur la déterminisation).
+\end{explication}
+\end{question}
+
+\begin{question}
+L'$\varepsilon$-fermeture d'un état $q$ est :
+\begin{reponses}
+  \bonne l'ensemble des états atteignables depuis $q$ en suivant uniquement des $\varepsilon$-transitions, $q$ compris
+  \mauvaise l'ensemble des états atteignables depuis $q$ en lisant une lettre
+  \mauvaise l'ensemble des successeurs directs de $q$, $q$ exclu
+  \mauvaise l'ensemble des états finaux
+\end{reponses}
+\begin{explication}
+On suit zéro, une ou plusieurs $\varepsilon$-transitions. Zéro transition incluse : $q$ appartient toujours à sa fermeture.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour un AFN-$\varepsilon$, le mot vide est accepté si et seulement si :
+\begin{reponses}
+  \bonne l'$\varepsilon$-fermeture de $q_0$ contient un état final
+  \mauvaise $q_0\in F$ (uniquement)
+  \mauvaise $F=\emptyset$
+  \mauvaise il existe une transition $\delta(q_0,a)\ne\emptyset$
+\end{reponses}
+\begin{explication}
+Sans lire de lettre, on peut suivre des $\varepsilon$-transitions : il suffit d'atteindre un état final ainsi. Par exemple $q_0\xrightarrow{\varepsilon}f$ avec $f$ final.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lesquelles de ces affirmations sont vraies ? (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne AFD, AFN et AFN-$\varepsilon$ reconnaissent exactement les mêmes langages
+  \bonne un AFN peut avoir beaucoup moins d'états que l'AFD équivalent
+  \mauvaise un AFN-$\varepsilon$ peut reconnaître des langages non rationnels
+  \mauvaise un AFD ne peut pas reconnaître un langage infini
+\end{reponses}
+\begin{explication}
+Les trois modèles sont équivalents en pouvoir d'expression (langages rationnels) ; le non-déterminisme permet seulement des automates plus concis. Un AFD à un état avec boucles reconnaît $\Sigma^*$, infini.
+\end{explication}
+\end{question}

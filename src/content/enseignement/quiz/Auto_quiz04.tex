@@ -1,0 +1,149 @@
+%% titre: Quiz 4 — Automates finis déterministes
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 4
+%% description: Définition d'un AFD, $\delta^*$, langage reconnu, lecture d'un mot, constructions classiques.
+
+\begin{question}
+Un AFD est un quintuplet $(Q,\Sigma,\delta,q_0,F)$ où la fonction de transition est :
+\begin{reponses}
+  \bonne $\delta:Q\times\Sigma\to Q$
+  \mauvaise $\delta:Q\times\Sigma\to\mathcal P(Q)$
+  \mauvaise $\delta:Q\to\Sigma$
+  \mauvaise $\delta:\Sigma^*\to Q$
+\end{reponses}
+\begin{explication}
+Pour chaque état et chaque lettre, il y a exactement un état d'arrivée. La version $\mathcal P(Q)$ est celle des automates non déterministes.
+\end{explication}
+\end{question}
+
+\begin{question}
+Dans un AFD (complet), la lecture d'un mot $w$ de longueur $n$ depuis $q_0$ correspond à :
+\begin{reponses}
+  \bonne exactement un calcul de $n$ transitions
+  \mauvaise plusieurs calculs possibles
+  \mauvaise au plus un calcul, éventuellement bloqué
+  \mauvaise aucun calcul si $w\notin L$
+\end{reponses}
+\begin{explication}
+Le déterminisme et la complétude garantissent qu'à chaque lettre on sait où aller : le calcul est unique et ne se bloque jamais.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour un AFD $A$, le mot vide $\varepsilon$ appartient à $L(A)$ si et seulement si :
+\begin{reponses}
+  \bonne $q_0\in F$
+  \mauvaise $F=\emptyset$
+  \mauvaise $\delta(q_0,a)\in F$ pour une lettre $a$
+  \mauvaise jamais
+\end{reponses}
+\begin{explication}
+$\delta^*(q_0,\varepsilon)=q_0$ (aucune lettre lue, on n'a pas bougé) : $\varepsilon$ est accepté si et seulement si l'état initial est final.
+\end{explication}
+\end{question}
+
+\begin{question}
+Si l'ensemble des états finaux est vide, le langage reconnu est :
+\begin{reponses}
+  \bonne $\emptyset$
+  \mauvaise $\{\varepsilon\}$
+  \mauvaise $\Sigma^*$
+  \mauvaise $\Sigma^+$
+\end{reponses}
+\begin{explication}
+Aucun calcul ne peut finir dans $F=\emptyset$. Ne pas confondre $\emptyset$ (aucun mot accepté) et $\{\varepsilon\}$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Soit l'AFD sur $\{a,b\}$ d'états $0,1$, d'état initial $0$, d'unique état final $1$, avec $\delta(0,a)=1$, $\delta(0,b)=0$, $\delta(1,a)=1$, $\delta(1,b)=0$. Il reconnaît :
+\begin{reponses}
+  \bonne les mots qui se terminent par $a$
+  \mauvaise les mots qui commencent par $a$
+  \mauvaise les mots contenant au moins un $a$
+  \mauvaise les mots qui se terminent par $b$
+\end{reponses}
+\begin{explication}
+L'état $1$ signifie « la dernière lettre lue est $a$ » : $a$ envoie toujours en $1$, $b$ toujours en $0$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour l'automate précédent, la valeur de $\delta^*(0,abba)$ est :
+\begin{reponses}
+  \bonne $1$
+  \mauvaise $0$
+  \mauvaise $\{0,1\}$
+  \mauvaise elle n'est pas définie
+\end{reponses}
+\begin{explication}
+$0\xrightarrow{a}1\xrightarrow{b}0\xrightarrow{b}0\xrightarrow{a}1$. L'état $1$ est final : $abba$ est accepté.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le nombre minimal d'états d'un AFD complet reconnaissant les mots de $\{a,b\}^*$ dont le nombre de $a$ est multiple de $3$ est :
+\begin{reponses}
+  \bonne $3$
+  \mauvaise $2$
+  \mauvaise $1$
+  \mauvaise $4$
+\end{reponses}
+\begin{explication}
+Il faut mémoriser le nombre de $a$ modulo $3$ : trois valeurs $0,1,2$, que l'on ne peut pas confondre.
+\end{explication}
+\end{question}
+
+\begin{question}
+Dans l'AFD des nombres binaires divisibles par $3$ ($\delta(r,x)=(2r+x)\bmod3$, états $0,1,2$), la valeur de $\delta(2,0)$ est :
+\begin{reponses}
+  \bonne $1$
+  \mauvaise $0$
+  \mauvaise $2$
+  \mauvaise $4$
+\end{reponses}
+\begin{explication}
+$2\cdot2+0=4\equiv1\pmod 3$. Lire un $0$ à droite double la valeur, donc le reste devient $2r\bmod3$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le mot binaire $1011$ (valeur $11$) est-il accepté par l'AFD des nombres divisibles par $3$ ?
+\begin{reponses}
+  \bonne non : le calcul termine en l'état $2$
+  \mauvaise oui : il termine en $0$
+  \mauvaise oui : il termine par $1$
+  \mauvaise non : il termine en l'état $1$
+\end{reponses}
+\begin{explication}
+$0\xrightarrow{1}1\xrightarrow{0}2\xrightarrow{1}2\xrightarrow{1}2$. Reste $2$ car $11=3\cdot3+2$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le nombre minimal d'états d'un AFD complet reconnaissant les mots sur $\{a,b\}$ qui ne contiennent pas le facteur $aa$ est :
+\begin{reponses}
+  \bonne $3$
+  \mauvaise $2$
+  \mauvaise $4$
+  \mauvaise $1$
+\end{reponses}
+\begin{explication}
+États : « dernière lettre différente de $a$ (ou mot vide) », « dernière lettre $a$ », et un puits « $aa$ déjà vu ». Ces trois états sont deux à deux distinguables.
+\end{explication}
+\end{question}
+
+\begin{question}
+Quel est le rôle d'un état puits dans un AFD ?
+\begin{reponses}
+  \bonne absorber les mots déjà perdus : état non final dont on ne sort plus, ce qui complète l'automate
+  \mauvaise accepter tous les mots
+  \mauvaise remplacer l'état initial
+  \mauvaise augmenter le langage reconnu
+\end{reponses}
+\begin{explication}
+Ajouter un puits rend la fonction $\delta$ totale sans changer le langage : un mot qui y tombe est refusé.
+\end{explication}
+\end{question}

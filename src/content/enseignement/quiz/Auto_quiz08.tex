@@ -1,0 +1,111 @@
+%% titre: Quiz 8 — Propriétés de fermeture
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 8
+%% description: Union, intersection, complémentaire, différence, miroir, homomorphisme et image réciproque.
+
+\begin{question}
+Les langages rationnels sont fermés par : (plusieurs réponses possibles)
+\begin{reponses}
+  \bonne union
+  \bonne intersection
+  \bonne complémentaire
+  \mauvaise sous-ensemble quelconque
+  \mauvaise réunion infinie quelconque
+\end{reponses}
+\begin{explication}
+Un sous-langage d'un langage rationnel n'est pas forcément rationnel : $\{a^nb^n\}\subseteq\{a,b\}^*$. De même, tout langage est la réunion (infinie) de ses mots, qui sont rationnels.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour construire un automate reconnaissant $L_1\cap L_2$ à partir de deux AFD, on utilise :
+\begin{reponses}
+  \bonne l'automate produit, d'états $Q_1\times Q_2$ et d'états finaux $F_1\times F_2$
+  \mauvaise l'automate produit avec états finaux $(F_1\times Q_2)\cup(Q_1\times F_2)$
+  \mauvaise la réunion disjointe des deux automates
+  \mauvaise la concaténation des deux automates
+\end{reponses}
+\begin{explication}
+On lit le mot simultanément dans les deux automates ; il est accepté si les deux composantes sont finales. Pour l'union, les finaux sont $(F_1\times Q_2)\cup(Q_1\times F_2)$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour reconnaître le complémentaire de $L(A)$, on peut :
+\begin{reponses}
+  \bonne compléter l'AFD $A$ puis échanger états finaux et non finaux
+  \mauvaise échanger états finaux et non finaux d'un AFN quelconque
+  \mauvaise inverser toutes les flèches de l'automate
+  \mauvaise supprimer l'état initial
+\end{reponses}
+\begin{explication}
+L'échange n'est correct que pour un AFD \emph{complet}. Pour un AFN, un mot peut avoir des chemins finissant à la fois dans $F$ et dans $Q\setminus F$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Pour des langages rationnels $L_1,L_2$, la différence $L_1\setminus L_2$ est rationnelle car :
+\begin{reponses}
+  \bonne $L_1\setminus L_2=L_1\cap\overline{L_2}$
+  \mauvaise $L_1\setminus L_2=L_1\cup\overline{L_2}$
+  \mauvaise $L_1\setminus L_2=\overline{L_1}\cap L_2$
+  \mauvaise elle est toujours finie
+\end{reponses}
+\begin{explication}
+Un mot est dans $L_1\setminus L_2$ s'il est dans $L_1$ et pas dans $L_2$, c'est-à-dire dans $L_1\cap\overline{L_2}$ : intersection et complémentaire préservent la rationalité.
+\end{explication}
+\end{question}
+
+\begin{question}
+Soit $h:\{a,b\}^*\to\{0,1\}^*$ l'homomorphisme défini par $h(a)=01$ et $h(b)=1$. L'image $h\big((ab)^*\big)$ est :
+\begin{reponses}
+  \bonne $(011)^*$
+  \mauvaise $(01)^*1^*$
+  \mauvaise $(0+1)^*$
+  \mauvaise $(01)^*(1)^*$
+\end{reponses}
+\begin{explication}
+$h(ab)=h(a)h(b)=011$, et un homomorphisme transforme l'étoile en étoile : $h((ab)^*)=(011)^*$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Avec le même $h$, l'image réciproque $h^{-1}(\{011\})=\{w\in\{a,b\}^*\mid h(w)=011\}$ est :
+\begin{reponses}
+  \bonne $\{ab\}$
+  \mauvaise $\{ba\}$
+  \mauvaise $\{a,b\}$
+  \mauvaise $\emptyset$
+\end{reponses}
+\begin{explication}
+$h(ab)=011$. Les autres mots donnent d'autres images : $h(ba)=101$, $h(bbb)=111$, $h(a)=01$, etc.
+\end{explication}
+\end{question}
+
+\begin{question}
+Lequel de ces raisonnements est valide ?
+\begin{reponses}
+  \bonne si $R$ est rationnel et $L\cap R$ ne l'est pas, alors $L$ n'est pas rationnel
+  \mauvaise si $L\cap R$ est rationnel, alors $L$ est rationnel
+  \mauvaise si $L$ et $M$ sont non rationnels, alors $L\cup M$ est non rationnel
+  \mauvaise si $L\cup M$ est rationnel, alors $L$ et $M$ sont rationnels
+\end{reponses}
+\begin{explication}
+Contraposée de la fermeture par intersection. Les autres sont faux : $L=\{a^nb^n\}$ et son complémentaire sont non rationnels mais leur union est $\Sigma^*$ ; et $L\cap\emptyset=\emptyset$ est rationnel pour tout $L$.
+\end{explication}
+\end{question}
+
+\begin{question}
+Le produit de deux automates complets à $n_1$ et $n_2$ états a :
+\begin{reponses}
+  \bonne $n_1\times n_2$ états
+  \mauvaise $n_1+n_2$ états
+  \mauvaise $2^{n_1+n_2}$ états
+  \mauvaise $\max(n_1,n_2)$ états
+\end{reponses}
+\begin{explication}
+Les états du produit sont les couples $(q_1,q_2)\in Q_1\times Q_2$.
+\end{explication}
+\end{question}

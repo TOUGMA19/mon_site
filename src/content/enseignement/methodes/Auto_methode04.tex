@@ -1,0 +1,51 @@
+%% titre: Méthodes — Calculer le langage reconnu par un automate
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 4
+%% description: Conjecturer puis prouver le langage reconnu par un AFD en donnant un sens aux états.
+
+\section{Démarche}
+
+\begin{methode}[Déterminer $L(A)$ pour un AFD $A$]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Tester des mots courts} : $\varepsilon$, $a$, $b$, $aa$, $ab$, $ba$, $bb$, \dots{} en notant le chemin et le verdict.
+
+    \item \textbf{Donner un sens à chaque état} : quels mots y mènent ? que « sait » l'automate dans cet état ?
+
+    \item \textbf{Conjecturer} le langage en français ou par une expression rationnelle, en regardant les états finaux.
+
+    \item \textbf{Prouver} l'invariant « $\delta^*(q_0,w)=q$ si et seulement si $w$ a la propriété de $q$ » par récurrence sur $|w|$.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Les tests ne prouvent rien : la conjecture doit être démontrée.
+    \item Si un état n'est pas accessible depuis $q_0$, il ne joue aucun rôle dans le langage.
+    \item Pour un langage défini par plusieurs états finaux, l'union des propriétés des états finaux donne le langage.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Un automate à trois états]
+Soit l'AFD d'états $0,1,2$, initial $0$, final $2$, avec
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to 0$ & $1$ & $0$\\
+$1$ & $2$ & $1$\\
+$*\,2$ & $2$ & $2$
+\end{tabular}
+\end{center}
+
+\emph{Tests.} $\varepsilon$ : $0$, refusé. $a$ : $0,1$, refusé. $aa$ : $0,1,2$, accepté. $bab$ : $0,0,1,1$, refusé. $abab$ : $0,1,1,2,2$, accepté.
+
+\emph{Sens des états.} $0$ : aucun $a$ lu ; $1$ : exactement un $a$ lu ; $2$ : au moins deux $a$ lus (état absorbant).
+
+\emph{Conjecture.} $L(A)=\{w\in\{a,b\}^*\mid w\text{ contient au moins deux }a\}$, c'est-à-dire $b^*ab^*a(a+b)^*$.
+
+\emph{Preuve.} On montre par récurrence sur $|w|$ que $\delta^*(0,w)=\min(|w|_a,2)$. Pour $w=\varepsilon$ : état $0$. Si c'est vrai pour $w$ : lire $b$ ne change ni l'état ni $|w|_a$ (états $0,1$ bouclent sur $b$, l'état $2$ aussi) ; lire $a$ fait passer de $0$ à $1$, de $1$ à $2$ et reste en $2$, ce qui correspond à $\min(|w|_a+1,2)$. Un mot est accepté si et seulement si $\min(|w|_a,2)=2$, donc si et seulement s'il contient au moins deux $a$.
+\end{exemple}

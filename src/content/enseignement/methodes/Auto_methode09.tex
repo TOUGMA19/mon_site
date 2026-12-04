@@ -1,0 +1,49 @@
+%% titre: Méthodes — Démontrer qu'un langage n'est pas rationnel
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 9
+%% description: Utiliser le lemme de pompage (et les propriétés de fermeture) pour prouver la non-rationalité.
+
+\section{Démarche}
+
+\begin{methode}[Preuve de non-rationalité par le lemme de pompage]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Supposer} par l'absurde que $L$ est rationnel ; soit $p\ge1$ la constante du lemme de pompage.
+
+    \item \textbf{Choisir un mot} $w\in L$ avec $|w|\ge p$, qui \emph{dépend de $p$} et qui force la position de $y$.
+
+    \item \textbf{Considérer toutes les décompositions} $w=xyz$ avec $|xy|\le p$ et $|y|\ge1$, et décrire $y$ grâce à la condition $|xy|\le p$.
+
+    \item \textbf{Choisir l'exposant} $n$ (souvent $0$ ou $2$) tel que $xy^nz\notin L$, pour \emph{toutes} les décompositions.
+
+    \item \textbf{Conclure} : contradiction avec le lemme, donc $L$ n'est pas rationnel.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item La constante $p$ et la décomposition ne sont \emph{pas} choisies par nous : on doit traiter toutes les décompositions possibles.
+    \item Le lemme de pompage est une condition nécessaire, jamais suffisante : il ne prouve jamais qu'un langage est rationnel.
+    \item Un mauvais choix de $w$ peut empêcher toute contradiction (par exemple $a^{2p}$ pour $\{ww\}$).
+    \item On peut aussi utiliser la fermeture : si $R$ est rationnel et $L\cap R$ ne l'est pas, alors $L$ ne l'est pas.
+\end{itemize}
+\end{attention}
+
+\section{Exemples}
+
+\begin{exemple}[Le langage $\{a^nb^n\mid n\ge0\}$]
+Supposons $L$ rationnel, de constante $p$. On prend $w=a^pb^p\in L$, $|w|=2p\ge p$.
+
+Soit $w=xyz$ avec $|xy|\le p$ et $|y|\ge1$. Les $p$ premières lettres de $w$ sont des $a$, donc $y=a^k$ avec $k\ge1$.
+
+Alors $xy^2z=a^{p+k}b^p$ n'est pas dans $L$ car $p+k\ne p$. Contradiction. Donc $L$ n'est pas rationnel.
+\end{exemple}
+
+\begin{exemple}[Les mots ayant autant de $a$ que de $b$]
+Soit $M=\{w\in\{a,b\}^*\mid |w|_a=|w|_b\}$. Le langage $a^*b^*$ est rationnel et
+\[
+M\cap a^*b^*=\{a^nb^n\mid n\ge0\},
+\]
+qui n'est pas rationnel. Par fermeture par intersection, $M$ n'est pas rationnel.
+\end{exemple}

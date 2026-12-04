@@ -1,0 +1,54 @@
+%% titre: Méthodes — Construire un AFD à partir d'une propriété
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 3
+%% description: Choisir la mémoire minimale, définir les états et les transitions, puis vérifier l'automate.
+
+\section{Démarche}
+
+\begin{methode}[Construire un AFD pour un langage défini par une propriété]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Comprendre le langage} : écrire des mots acceptés et des mots refusés, sans oublier $\varepsilon$.
+
+    \item \textbf{Choisir la mémoire} : quelle information minimale sur le début du mot permet de répondre à la fin ? (dernière lettre, compteur borné, parité, reste modulo $k$, « erreur définitive »)
+
+    \item \textbf{Créer un état par valeur} possible de cette information, et lui donner un sens écrit en français.
+
+    \item \textbf{Définir les transitions} : pour chaque état et \emph{chaque} lettre, déterminer la nouvelle valeur de l'information ; ajouter un état puits si une erreur est irréversible.
+
+    \item \textbf{Fixer l'état initial et les états finaux} : l'état initial correspond au mot vide ; les états finaux sont ceux où la propriété est vraie.
+
+    \item \textbf{Vérifier} sur des mots acceptés, refusés et sur $\varepsilon$ ; si possible, prouver un invariant (voir la méthode sur la preuve de correction).
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item L'automate doit être \emph{complet} : relire le tableau état $\times$ lettre.
+    \item L'état initial doit être cohérent avec $\varepsilon$ : $\varepsilon\in L\iff q_0\in F$.
+    \item Pour « au moins $k$ », l'état atteint à $k$ est final et absorbant ; pour « exactement $k$ », l'état « trop » est un puits non final.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Les mots contenant le facteur $ab$]
+\emph{Mémoire} : a-t-on déjà vu $ab$ ? sinon, la dernière lettre est-elle un $a$ ?
+
+\emph{États} : $0$ = « pas de $ab$, et dernière lettre différente de $a$ (ou mot vide) » ; $1$ = « pas de $ab$, dernière lettre $a$ » ; $2$ = « $ab$ déjà vu ».
+
+\emph{Transitions} :
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to 0$ & $1$ & $0$\\
+$1$ & $1$ & $2$\\
+$*\,2$ & $2$ & $2$
+\end{tabular}
+\end{center}
+L'état initial est $0$ et l'unique état final est $2$ (absorbant : une fois $ab$ vu, tout mot est accepté).
+
+\emph{Vérifications.} $bab$ : $0,0,1,2$ : accepté. $ba$ : $0,0,1$ : refusé. $aab$ : $0,1,1,2$ : accepté. $\varepsilon$ : état $0\notin F$ : refusé.
+\end{exemple}

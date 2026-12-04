@@ -1,0 +1,60 @@
+%% titre: Méthodes — Déterminiser un automate
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 5
+%% description: Appliquer la méthode des sous-ensembles à un AFN (ou AFN-$\varepsilon$).
+
+\section{Démarche}
+
+\begin{methode}[Déterminiser un AFN par sous-ensembles]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{État initial} : $\{q_0\}$ (ou l'$\varepsilon$-fermeture de $\{q_0\}$ pour un AFN-$\varepsilon$).
+
+    \item \textbf{Table de transitions} : pour chaque ensemble $S$ découvert et chaque lettre $a$, calculer
+    \[
+    \delta'(S,a)=\bigcup_{q\in S}\delta(q,a)
+    \]
+    (suivie de l'$\varepsilon$-fermeture pour un AFN-$\varepsilon$).
+
+    \item \textbf{Nouveaux états} : tout ensemble obtenu et pas encore traité est ajouté à la table ; s'arrêter quand plus aucun ensemble nouveau n'apparaît.
+
+    \item \textbf{États finaux} : les ensembles qui contiennent au moins un état final de l'AFN.
+
+    \item \textbf{Renommer et dessiner} l'AFD obtenu ; l'ensemble vide, s'il apparaît, est un puits non final.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Ne construire que les ensembles \emph{accessibles} : inutile de lister les $2^n$ sous-ensembles.
+    \item Un ensemble est final dès qu'il \emph{contient} un état final (pas besoin qu'il ne contienne que des états finaux).
+    \item Pour un AFN-$\varepsilon$, ne pas oublier la fermeture, à l'état initial et après chaque transition.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[« L'avant-dernière lettre est $a$ »]
+Soit l'AFN d'états $0,1,2$, initial $0$, final $2$ :
+\[
+\delta(0,a)=\{0,1\},\ \delta(0,b)=\{0\},\ \delta(1,a)=\delta(1,b)=\{2\},\ \delta(2,\cdot)=\emptyset.
+\]
+
+\emph{Table.} On part de $A=\{0\}$.
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to A=\{0\}$ & $\{0,1\}$ & $\{0\}$\\
+$B=\{0,1\}$ & $\{0,1,2\}$ & $\{0,2\}$\\
+$*\,C=\{0,1,2\}$ & $\{0,1,2\}$ & $\{0,2\}$\\
+$*\,D=\{0,2\}$ & $\{0,1\}$ & $\{0\}$
+\end{tabular}
+\end{center}
+Par exemple $\delta'(B,a)=\delta(0,a)\cup\delta(1,a)=\{0,1\}\cup\{2\}=\{0,1,2\}$ et $\delta'(D,a)=\delta(0,a)\cup\delta(2,a)=\{0,1\}\cup\emptyset=\{0,1\}$.
+
+\emph{Résultat.} Les états finaux sont $C$ et $D$ (ils contiennent $2$). On obtient un AFD à $4$ états sur les $2^3=8$ ensembles possibles.
+
+\emph{Vérification.} $aa$ : $A\to B\to C$, accepté (avant-dernière lettre $a$). $ab$ : $A\to B\to D$, accepté. $ba$ : $A\to A\to B$, refusé (avant-dernière lettre $b$).
+\end{exemple}

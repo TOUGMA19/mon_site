@@ -1,0 +1,53 @@
+%% titre: Méthodes — Transformer une expression rationnelle en automate
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 6
+%% description: Construire un AFN-$\varepsilon$ par la méthode de Thompson.
+
+\section{Démarche}
+
+\begin{methode}[Construction de Thompson]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Analyser la structure} de l'expression : la décomposer en arbre (union, concaténation, étoile, lettres).
+
+    \item \textbf{Construire les automates élémentaires}, chacun avec un état initial et un état final :
+    \begin{itemize}
+        \item lettre $a$ : $i\xrightarrow{a}f$ ;
+        \item mot vide $\varepsilon$ : $i\xrightarrow{\varepsilon}f$ ;
+        \item langage vide $\emptyset$ : deux états $i,f$ sans transition.
+    \end{itemize}
+
+    \item \textbf{Assembler} en remontant dans l'arbre :
+    \begin{itemize}
+        \item union $r+s$ : nouvel initial avec deux $\varepsilon$ vers les initiaux de $r$ et $s$, nouveau final avec deux $\varepsilon$ depuis les finaux ;
+        \item concaténation $rs$ : un $\varepsilon$ du final de $r$ vers l'initial de $s$ ;
+        \item étoile $r^*$ : nouvel initial et nouveau final, avec $\varepsilon$ de l'initial vers l'initial de $r$ et vers le final, et $\varepsilon$ du final de $r$ vers son initial et vers le nouveau final.
+    \end{itemize}
+
+    \item \textbf{Vérifier} sur un mot accepté, un mot refusé et sur $\varepsilon$ ; éliminer éventuellement les $\varepsilon$-transitions ou déterminiser ensuite.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Chaque brique garde \emph{un seul} état initial et \emph{un seul} état final : c'est ce qui permet de les assembler.
+    \item Dans l'étoile, il faut les deux $\varepsilon$ de contournement, sinon le mot vide n'est pas accepté ; il faut aussi l'$\varepsilon$ de retour, sinon on ne peut pas répéter.
+    \item L'automate obtenu est non déterministe en général.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[L'expression $ab^*$]
+\emph{Arbre.} $ab^*=a\cdot(b^*)$.
+
+\emph{Briques.} Pour $a$ : $0\xrightarrow{a}1$. Pour $b$ : $2\xrightarrow{b}3$. Pour $b^*$ : on ajoute un initial $4$ et un final $5$ avec
+\[
+4\xrightarrow{\varepsilon}2,\quad 4\xrightarrow{\varepsilon}5,\quad 3\xrightarrow{\varepsilon}2,\quad 3\xrightarrow{\varepsilon}5.
+\]
+
+\emph{Assemblage.} On relie $a$ à $b^*$ par $1\xrightarrow{\varepsilon}4$. L'état initial est $0$, le final est $5$.
+
+\emph{Vérifications.} $a$ : $0\xrightarrow{a}1\xrightarrow{\varepsilon}4\xrightarrow{\varepsilon}5$, accepté. $abb$ : $0\xrightarrow{a}1\to4\to2\xrightarrow{b}3\to2\xrightarrow{b}3\to5$, accepté. $\varepsilon$ : de $0$ on ne peut pas atteindre $5$ sans lire $a$ : refusé. $ba$ : aucune transition $b$ depuis $0$ : refusé.
+\end{exemple}

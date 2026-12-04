@@ -1,0 +1,45 @@
+%% titre: Méthodes — Transformer un automate en expression rationnelle
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 7
+%% description: Appliquer la méthode d'élimination des états pour obtenir une expression du langage reconnu.
+
+\section{Démarche}
+
+\begin{methode}[Élimination des états]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Normaliser} : ajouter un nouvel état initial $i$ (avec $i\xrightarrow{\varepsilon}q_0$) et un nouvel état final $f$ (avec $q\xrightarrow{\varepsilon}f$ pour tout $q\in F$). Regrouper les transitions parallèles en une seule étiquette par union $+$.
+
+    \item \textbf{Éliminer un état $q$} (différent de $i$ et $f$) : pour chaque entrée $p\xrightarrow{s}q$ et chaque sortie $q\xrightarrow{t}u$, ajouter $p\xrightarrow{s\,r^*\,t}u$, où $r$ est l'étiquette de la boucle sur $q$ ($r^*$ vaut $\varepsilon$ s'il n'y en a pas) ; si une transition $p\to u$ existe déjà, faire l'union.
+
+    \item \textbf{Répéter} jusqu'à ce qu'il ne reste que $i$ et $f$.
+
+    \item \textbf{Conclure} : l'étiquette de la transition $i\to f$ est l'expression cherchée ; la simplifier si possible.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Penser aux cas où $p=u$ : la nouvelle transition devient une boucle sur $p$.
+    \item Ne pas oublier les transitions entre états éliminés et eux-mêmes (boucles), qui produisent des étoiles.
+    \item L'ordre d'élimination change l'expression obtenue mais pas le langage.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Les mots qui se terminent par $a$]
+Soit l'AFD d'états $0$ (initial) et $1$ (final) avec $\delta(0,a)=1$, $\delta(0,b)=0$, $\delta(1,a)=1$, $\delta(1,b)=0$.
+
+\emph{Normalisation.} On ajoute $i\xrightarrow{\varepsilon}0$ et $1\xrightarrow{\varepsilon}f$.
+
+\emph{Élimination de $1$.} Boucle $r=a$ ; entrée $0\xrightarrow{a}1$ ; sorties $1\xrightarrow{\varepsilon}f$ et $1\xrightarrow{b}0$. On crée $0\xrightarrow{aa^*\varepsilon}f$, soit $0\xrightarrow{aa^*}f$, et $0\xrightarrow{aa^*b}0$. La boucle sur $0$ devient $b+aa^*b$.
+
+\emph{Élimination de $0$.} Entrée $i\xrightarrow{\varepsilon}0$, boucle $b+aa^*b$, sortie $0\xrightarrow{aa^*}f$. On obtient
+\[
+i\xrightarrow{\ (b+aa^*b)^*\,aa^*\ }f .
+\]
+
+\emph{Conclusion.} Le langage est $\mathcal L\big((b+aa^*b)^*aa^*\big)=\mathcal L\big((a^*b)^*a^+\big)$ : les mots qui se terminent par $a$, équivalent à $(a+b)^*a$.
+\end{exemple}

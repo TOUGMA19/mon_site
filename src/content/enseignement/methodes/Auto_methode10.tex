@@ -1,0 +1,42 @@
+%% titre: Méthodes — Calculer l'$\varepsilon$-fermeture et lire un mot dans un AFN-$\varepsilon$
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 10
+%% description: Calculer les fermetures et suivre l'ensemble des états possibles après chaque lettre.
+
+\section{Démarche}
+
+\begin{methode}[Lire un mot dans un AFN-$\varepsilon$]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Calculer les $\varepsilon$-fermetures} : pour chaque état $q$, $\operatorname{cl}(q)$ est l'ensemble des états atteignables depuis $q$ par $\varepsilon$-transitions, $q$ compris.
+
+    \item \textbf{Initialiser} : $S_0=\operatorname{cl}(\{q_0\})$.
+
+    \item \textbf{Lire chaque lettre $a$} : $S_{k+1}=\operatorname{cl}\Big(\bigcup_{q\in S_k}\delta(q,a)\Big)$.
+
+    \item \textbf{Conclure} : le mot est accepté si et seulement si le dernier ensemble contient un état final.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item $q\in\operatorname{cl}(q)$ toujours, même sans $\varepsilon$-transition.
+    \item Appliquer la fermeture \emph{après} chaque lettre, et à l'initialisation.
+    \item Le mot vide est accepté si et seulement si $\operatorname{cl}(\{q_0\})$ contient un état final.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Un AFN-$\varepsilon$ pour $a^*b^*$]
+États $0,1,2$ ; initial $0$ ; final $2$ ; transitions $0\xrightarrow{a}0$, $0\xrightarrow{\varepsilon}1$, $1\xrightarrow{b}1$, $1\xrightarrow{\varepsilon}2$.
+
+\emph{Fermetures.} $\operatorname{cl}(0)=\{0,1,2\}$, $\operatorname{cl}(1)=\{1,2\}$, $\operatorname{cl}(2)=\{2\}$.
+
+\emph{Mot $ab$.} $S_0=\{0,1,2\}$. Lettre $a$ : $\delta(0,a)=\{0\}$, $\delta(1,a)=\delta(2,a)=\emptyset$, puis $\operatorname{cl}(\{0\})=\{0,1,2\}$. Lettre $b$ : $\delta(1,b)=\{1\}$, les autres vides, puis $\operatorname{cl}(\{1\})=\{1,2\}$. Cet ensemble contient $2$ : $ab$ est accepté.
+
+\emph{Mot $ba$.} $S_0=\{0,1,2\}$, après $b$ : $\{1,2\}$, après $a$ : $\emptyset$. Aucun état final : refusé.
+
+\emph{Mot vide.} $S_0=\{0,1,2\}\ni2$ : $\varepsilon$ est accepté.
+\end{exemple}

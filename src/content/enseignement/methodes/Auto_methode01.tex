@@ -1,0 +1,51 @@
+%% titre: Méthodes — Savoir si un mot appartient à un langage
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 1
+%% description: Tester l'appartenance d'un mot à un langage donné par une propriété, une expression rationnelle ou un automate.
+
+\section{Démarche}
+
+\begin{methode}[Décider si $w\in L$]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Identifier la description de $L$} : propriété sur les mots, expression rationnelle ou automate.
+
+    \item \textbf{Appliquer le test adapté.}
+    \begin{itemize}
+        \item \emph{Propriété} : calculer la quantité utile (longueur, nombre de $a$, premier et dernier symbole, facteurs) et vérifier la condition.
+        \item \emph{Expression rationnelle} : découper $w$ selon la structure de l'expression (union : essayer chaque branche ; concaténation : chercher une coupure $w=uv$ ; étoile : découper en blocs).
+        \item \emph{Automate} : partir de l'état initial, lire $w$ lettre par lettre, puis regarder si l'état atteint est final (pour un AFN : l'ensemble des états atteints contient-il un état final ?).
+    \end{itemize}
+
+    \item \textbf{Traiter le mot vide à part} : $\varepsilon\in L$ si l'expression « accepte zéro répétition » ou si $q_0\in F$.
+
+    \item \textbf{Conclure} en citant le découpage ou le chemin qui justifie la réponse.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Pour montrer $w\notin L$ avec une expression rationnelle, il faut examiner \emph{tous} les découpages possibles, pas seulement un.
+    \item Avec un AFN, un seul chemin réussi suffit pour accepter ; un chemin qui échoue ne prouve rien.
+    \item Ne pas oublier que $\emptyset\neq\{\varepsilon\}$ : le mot vide n'appartient pas au langage vide.
+\end{itemize}
+\end{attention}
+
+\section{Exemples}
+
+\begin{exemple}[Avec une expression rationnelle]
+Soit $L=\mathcal L\big((ab+b)^*a\big)$ sur $\{a,b\}$.
+
+\emph{Le mot $abba$.} Il se termine par $a$ : on essaie $w=u\,a$ avec $u=abb\in\mathcal L((ab+b)^*)$. On découpe $abb=ab\cdot b$ : deux blocs de $\{ab,b\}$. Donc $abba\in L$.
+
+\emph{Le mot $aab$.} Il se termine par $b$, alors que tout mot de $L$ se termine par $a$ (dernière lettre imposée par le facteur final $a$). Donc $aab\notin L$.
+
+\emph{Le mot $aa$.} On a $w=ua$ avec $u=a$ ; or $a$ n'est pas une concaténation de blocs $ab$ ou $b$ (le bloc $ab$ exige un $b$ après le $a$). Le seul découpage possible est impossible : $aa\notin L$.
+\end{exemple}
+
+\begin{exemple}[Avec un automate]
+Soit l'AFD d'états $0,1$, initial $0$, final $1$, avec $\delta(0,a)=1$, $\delta(0,b)=0$, $\delta(1,a)=1$, $\delta(1,b)=0$.
+
+Le mot $abba$ donne $0\xrightarrow{a}1\xrightarrow{b}0\xrightarrow{b}0\xrightarrow{a}1$ : l'état final est $1\in F$, donc le mot est accepté. Le mot $abab$ donne $0,1,0,1,0$ : état final $0\notin F$, mot refusé.
+\end{exemple}

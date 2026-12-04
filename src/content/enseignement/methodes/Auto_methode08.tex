@@ -1,0 +1,66 @@
+%% titre: Méthodes — Minimiser un automate déterministe
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 8
+%% description: Supprimer les états inutiles, partitionner les états, construire l'automate quotient.
+
+\section{Démarche}
+
+\begin{methode}[Minimisation par partitionnement (Moore)]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Supprimer les états inaccessibles} depuis $q_0$ (et compléter l'automate si nécessaire).
+
+    \item \textbf{Partition initiale} : $\{F,\ Q\setminus F\}$.
+
+    \item \textbf{Raffiner} : séparer deux états d'un même bloc s'il existe une lettre $a$ pour laquelle $\delta(p,a)$ et $\delta(q,a)$ sont dans des blocs différents ; répéter jusqu'à stabilité.
+
+    \item \textbf{Construire l'automate quotient} : un état par bloc, transitions définies à partir d'un représentant, bloc initial contenant $q_0$, blocs finaux contenus dans $F$.
+
+    \item \textbf{Vérifier} sur quelques mots que le langage n'a pas changé.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Minimiser n'a de sens que sur un AFD \emph{complet} ; pour un AFN, il faut d'abord déterminiser.
+    \item On supprime d'abord les états inaccessibles : ils pourraient fausser le décompte.
+    \item Deux états sont équivalents uniquement s'ils ne sont séparés par \emph{aucun} mot : on raffine jusqu'à stabilité, pas une seule fois.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Un automate à quatre états]
+Soit l'AFD d'états $0,1,2,3$, initial $0$, final $2$ :
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to0$ & $1$ & $3$\\
+$1$ & $1$ & $2$\\
+$*\,2$ & $1$ & $0$\\
+$3$ & $1$ & $0$
+\end{tabular}
+\end{center}
+
+\emph{Accessibilité.} $0\to1,3$ ; $1\to2$ ; tous les états sont accessibles.
+
+\emph{Partition initiale} : $P_0=\{0,1,3\}\mid\{2\}$.
+
+\emph{Raffinement.} Avec $a$ : $0,1,3\mapsto1$, tous dans le bloc $\{0,1,3\}$. Avec $b$ : $0\mapsto3$ et $3\mapsto0$ (bloc $\{0,1,3\}$), mais $1\mapsto2$ (bloc $\{2\}$). L'état $1$ est séparé : $P_1=\{0,3\}\mid\{1\}\mid\{2\}$.
+
+\emph{Stabilité.} Pour $0$ et $3$ : avec $a$ vers $1$ dans les deux cas ; avec $b$ vers $3$ et $0$, tous deux dans $\{0,3\}$. La partition est stable.
+
+\emph{Automate minimal.} Trois états $[03],1,2$ :
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to[03]$ & $1$ & $[03]$\\
+$1$ & $1$ & $2$\\
+$*\,2$ & $1$ & $[03]$
+\end{tabular}
+\end{center}
+C'est l'automate des mots qui se terminent par $ab$ ; on vérifie par exemple $aab$ : $[03],1,1,2$ accepté, et $abb$ : $[03],1,2,[03]$ refusé.
+\end{exemple}

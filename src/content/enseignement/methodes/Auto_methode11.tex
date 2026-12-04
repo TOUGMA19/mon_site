@@ -1,0 +1,53 @@
+%% titre: Méthodes — Construire un automate pour le complémentaire ou l'intersection
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 11
+%% description: Utiliser le complémentaire et l'automate produit pour combiner deux automates déterministes.
+
+\section{Démarche}
+
+\begin{methode}[Complémentaire et intersection d'AFD]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Compléter} chaque AFD (ajouter un puits si nécessaire).
+
+    \item \textbf{Complémentaire} : conserver les états et les transitions, et remplacer $F$ par $Q\setminus F$.
+
+    \item \textbf{Intersection (produit)} : états $Q_1\times Q_2$, état initial $(q_1,q_2)$ des états initiaux, transitions $\delta\big((p,q),x\big)=\big(\delta_1(p,x),\delta_2(q,x)\big)$, états finaux $F_1\times F_2$.
+
+    \item \textbf{Union} : même produit, mais avec les états finaux $(F_1\times Q_2)\cup(Q_1\times F_2)$ ; \textbf{différence} : $L_1\cap\overline{L_2}$.
+
+    \item \textbf{Vérifier} sur quelques mots.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Échanger états finaux et non finaux ne donne le complémentaire que pour un AFD \emph{complet}, jamais directement sur un AFN.
+    \item Dans le produit, ne dessiner que les couples accessibles.
+    \item Ne pas confondre $F_1\times F_2$ (intersection) et $(F_1\times Q_2)\cup(Q_1\times F_2)$ (union).
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Un nombre pair de $a$ \emph{et} se terminant par $b$]
+Premier automate (parité de $a$) : états $P$ (initial, final), $I$ ; $a$ échange $P$ et $I$, $b$ ne change rien.
+
+Second automate (« finit par $b$ ») : états $0$ (initial), $1$ (final) ; $a$ envoie en $0$, $b$ envoie en $1$.
+
+\emph{Produit.}
+\begin{center}
+\begin{tabular}{c|cc}
+état & $a$ & $b$\\
+\hline
+$\to(P,0)$ & $(I,0)$ & $(P,1)$\\
+$(I,0)$ & $(P,0)$ & $(I,1)$\\
+$*\,(P,1)$ & $(I,0)$ & $(P,1)$\\
+$(I,1)$ & $(P,0)$ & $(I,1)$
+\end{tabular}
+\end{center}
+L'unique état final est $(P,1)$ (parité paire et dernière lettre $b$).
+
+\emph{Vérification.} $abab$ : $(P,0)\to(I,0)\to(I,1)\to(P,0)\to(P,1)$ : accepté (deux $a$, se termine par $b$). $abb$ : $(P,0),(I,0),(I,1),(I,1)$ : refusé (un seul $a$).
+\end{exemple}

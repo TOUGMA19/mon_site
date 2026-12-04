@@ -1,0 +1,56 @@
+%% titre: Méthodes — Construire une expression rationnelle à partir d'une description
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 2
+%% description: Traduire une propriété en langage naturel en expression rationnelle, puis la vérifier sur des mots.
+
+\section{Démarche}
+
+\begin{methode}[Passer d'une description à une expression rationnelle]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Reformuler la description} en la découpant en morceaux : début, milieu, fin, répétitions.
+
+    \item \textbf{Traduire chaque morceau} avec les briques de base :
+    \begin{itemize}
+        \item « n'importe quel mot » $\longrightarrow(a+b)^*$ ;
+        \item « contient le facteur $u$ » $\longrightarrow(a+b)^*\,u\,(a+b)^*$ ;
+        \item « commence par $u$ » $\longrightarrow u\,(a+b)^*$ ; « finit par $u$ » $\longrightarrow(a+b)^*u$ ;
+        \item « répétition d'un motif $m$ » $\longrightarrow m^*$ ; « au moins une fois » $\longrightarrow mm^*$ ;
+        \item « un choix » $\longrightarrow$ union $+$.
+    \end{itemize}
+
+    \item \textbf{Assembler} les morceaux par concaténation, avec les parenthèses nécessaires.
+
+    \item \textbf{Vérifier} sur au moins deux mots du langage, deux mots hors du langage, et sur $\varepsilon$.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item « Exactement $k$ lettres $a$ » se traduit en entourant chaque $a$ de $b^*$ : $b^*ab^*ab^*$ pour $k=2$ ; « au moins $k$ » se traduit en ajoutant $(a+b)^*$.
+    \item Une expression qui n'engendre que des mots du langage n'est pas forcément complète : vérifier que \emph{tous} les mots du langage sont obtenus.
+    \item Les priorités sont : étoile, puis concaténation, puis union. Écrire $ab^*$ n'est pas $(ab)^*$.
+\end{itemize}
+\end{attention}
+
+\section{Exemples}
+
+\begin{exemple}[Exactement deux $a$]
+Sur $\{a,b\}$, on cherche les mots contenant exactement deux $a$.
+
+\emph{Découpage.} Un mot de ce langage s'écrit $b^{i}\,a\,b^{j}\,a\,b^{k}$ avec $i,j,k\ge0$. D'où
+\[
+\boxed{b^*ab^*ab^*}.
+\]
+
+\emph{Vérifications.} $abab=\varepsilon\cdot a\cdot b\cdot a\cdot b$ : accepté (deux $a$). $aa$ : accepté avec $i=j=k=0$. $aaa$ : trois $a$, aucun découpage ne convient. $bbb$ : aucun $a$, refusé. $\varepsilon$ : refusé.
+\end{exemple}
+
+\begin{exemple}[Sans deux $b$ consécutifs]
+Chaque $b$ doit être suivi d'un $a$, sauf peut-être un $b$ final. On lit donc le mot par blocs $a$ ou $ba$, puis on autorise un $b$ à la fin :
+\[
+\boxed{(a+ba)^*(\varepsilon+b)}.
+\]
+Vérifications : $abab=a\cdot ba\cdot b$ est accepté ; $bb$ est refusé (le premier $b$ n'est pas suivi d'un $a$ et le mot ne peut pas se terminer par $bb$) ; $\varepsilon$ est accepté.
+\end{exemple}

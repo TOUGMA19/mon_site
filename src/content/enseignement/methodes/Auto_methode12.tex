@@ -1,0 +1,50 @@
+%% titre: Méthodes — Prouver qu'un automate reconnaît bien un langage
+%% matiere: Automates et langages rationnels
+%% niveau: Licence 3
+%% annee: 2026-2027
+%% ordre: 12
+%% description: Démontrer la correction d'un AFD par un invariant sur $\delta^*$ et une récurrence sur la longueur du mot.
+
+\section{Démarche}
+
+\begin{methode}[Preuve de correction par invariant]
+\begin{enumerate}[label=\textbf{Étape \arabic*.}]
+    \item \textbf{Énoncer l'invariant} : pour chaque état $q$, une propriété $\mathcal P_q$ des mots telle que
+    \[
+    \delta^*(q_0,w)=q\iff w\text{ vérifie }\mathcal P_q.
+    \]
+
+    \item \textbf{Initialisation} : vérifier que $w=\varepsilon$ conduit à $q_0$ et que $\varepsilon$ vérifie $\mathcal P_{q_0}$.
+
+    \item \textbf{Hérédité} : supposer l'invariant pour $w$ ; pour chaque état $q$ et chaque lettre $x$, vérifier que la propriété de $\delta(q,x)$ est vraie pour $wx$ lorsque la propriété de $q$ est vraie pour $w$.
+
+    \item \textbf{Conclure} : $w\in L(A)\iff\delta^*(q_0,w)\in F\iff w$ vérifie la propriété de l'un des états finaux.
+\end{enumerate}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}
+    \item Les propriétés $\mathcal P_q$ doivent \emph{partitionner} l'ensemble des mots : tout mot est dans exactement un état.
+    \item Il faut traiter \emph{toutes} les lettres pour \emph{chaque} état (tableau complet).
+    \item Quelques exemples qui marchent ne remplacent pas la récurrence.
+\end{itemize}
+\end{attention}
+
+\section{Exemple}
+
+\begin{exemple}[Parité du nombre de $a$]
+Soit l'AFD d'états $P$ (initial et final) et $I$, avec $\delta(P,a)=I$, $\delta(I,a)=P$, $\delta(P,b)=P$, $\delta(I,b)=I$.
+
+\emph{Invariant.} $\delta^*(P,w)=P\iff|w|_a$ est pair, et $\delta^*(P,w)=I\iff|w|_a$ est impair.
+
+\emph{Initialisation.} $\delta^*(P,\varepsilon)=P$ et $|\varepsilon|_a=0$ est pair.
+
+\emph{Hérédité.} Supposons l'invariant pour $w$.
+\begin{itemize}
+    \item Si $|w|_a$ est pair ($\delta^*(P,w)=P$) : $wa$ a un nombre impair de $a$ et $\delta(P,a)=I$ ; $wb$ a un nombre pair de $a$ et $\delta(P,b)=P$.
+    \item Si $|w|_a$ est impair ($\delta^*(P,w)=I$) : $wa$ a un nombre pair de $a$ et $\delta(I,a)=P$ ; $wb$ a un nombre impair de $a$ et $\delta(I,b)=I$.
+\end{itemize}
+Les quatre cas confirment l'invariant pour $wa$ et $wb$.
+
+\emph{Conclusion.} Comme $F=\{P\}$, $w\in L(A)\iff\delta^*(P,w)=P\iff|w|_a$ est pair.
+\end{exemple}
